@@ -111,8 +111,8 @@ section{scroll-margin-top:20px}
 .entete p{margin:0;color:var(--gris);font-size:19px}
 
 /* ================= PAR OÙ COMMENCER ================= */
-.parcours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:etape;position:relative}
-.parcours::before{content:"";position:absolute;top:38px;left:12.5%;right:12.5%;height:2px;
+.parcours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:etape;position:relative}
+.parcours::before{content:"";position:absolute;top:38px;left:10%;right:10%;height:2px;
   background:linear-gradient(90deg,var(--brique),var(--or),var(--brique))}
 .parcours li{position:relative;text-align:center;padding:0 14px}
 .parcours .rond{position:relative;z-index:1;width:78px;height:78px;margin:0 auto 18px;border-radius:50%;
@@ -287,7 +287,23 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
   *,*::before,*::after{animation:none!important;transition:none!important}
   .carte:hover{transform:none}
 }
+
+/* Corrections v4 (contrôle du site en ligne) */
+@media (max-width:480px){ .famille-titre h3{white-space:normal} }
+@media (min-width:761px) and (max-width:1100px){ main .grille:has(> :only-child) .carte .deux-boutons{grid-template-columns:1fr} }
+html,body{overflow-x:clip}                                   /* plus de glissement de côté sous 389 px */
+.bouton{max-width:100%}
+.deux-boutons .bouton{white-space:normal;text-align:center}  /* boutons jamais coupés (761-850 px) */
+.grille:has(> :only-child) .deux-boutons{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.grille:has(> :only-child) .carte .bouton{width:100%}
+.grille:has(> :only-child) .couv-cadre img{top:0;left:50%;right:auto;width:auto;max-width:none;height:205%;transform:translateX(-50%)} /* on ne montre que la photo du jeu de la couverture */
+.carte:hover .grille:has(> :only-child) .couv-cadre img{transform:translateX(-50%) scale(1.04)}
+.bouton small{white-space:nowrap}
+@media (max-width:760px){ .grille:has(> :only-child) .couv-cadre img{position:static;transform:none;height:auto;width:100%;max-width:100%} }
+@media (min-width:761px) and (max-width:1100px){ .parcours{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px} .parcours::before{display:none} }
 </style>
+<link rel="stylesheet" href="v4/v4.css">
+<link rel="stylesheet" href="quoi-de-neuf.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -304,7 +320,7 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
       <li><a href="#commencer">COMMENCER</a></li>
       <li><a href="#guides">LES GUIDES</a></li>
       <li><a href="#apropos">À PROPOS</a></li>
-      <li class="idee"><a href="#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSEZ VOS IDÉES</a></li>
+      <li class="idee"><a href="#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
     </ul>
   </nav>
   <div class="haut-centre">
@@ -325,7 +341,7 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
   <ul>
     <li><strong>5</strong><span>guides prêts</span></li>
     <li><strong>85</strong><span>pages à lire</span></li>
-    <li><strong>26</strong><span>guides prévus</span></li>
+    <li><strong>33</strong><span>guides prévus</span></li>
     <li><strong>0.8.117</strong><span>version du jeu</span></li>
   </ul>
 </div>
@@ -337,14 +353,27 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
     <div class="entete">
       <p class="petit-titre">LE PARCOURS CONSEILLÉ</p>
       <h2 id="t-commencer">Par où commencer&nbsp;?</h2>
-      <p>Suis les guides dans cet ordre. Jamais ouvert le jeu&nbsp;? Lis d’abord le <a href="#g4">guide 4</a>, sur l’écran et les touches.</p>
+      <p>Suis les guides dans cet ordre, du premier lancement du jeu à ton village qui prospère.</p>
     </div>
     <ol class="parcours">
-      <li><div class="rond">1</div><div><span class="quand">PRINTEMPS ET ÉTÉ</span><a href="#g1">Bien démarrer sa première année</a><p>Quoi construire, dans quel ordre.</p></div></li>
-      <li><div class="rond">2</div><div><span class="quand">AUTOMNE ET HIVER</span><a href="#g2">Passer son premier hiver</a><p>Bois, réserves, maisons.</p></div></li>
-      <li><div class="rond">3</div><div><span class="quand">TOUTE L’ANNÉE</span><a href="#g3">Les 15 erreurs de débutant</a><p>Les éviter, ou les rattraper.</p></div></li>
-      <li><div class="rond">26</div><div><span class="quand">POUR ALLER PLUS LOIN</span><a href="#techniques">Les techniques de jeu</a><p>Tenir deux ans, puis s’enrichir.</p></div></li>
+      <li><div class="rond">1</div><div><span class="quand">AVANT DE JOUER</span><a href="#g4">Comprendre le jeu et l’écran</a><p>Ce que tu vois à l’écran, où cliquer et quelles touches utiliser.</p></div></li>
+      <li><div class="rond">2</div><div><span class="quand">PRINTEMPS ET ÉTÉ</span><a href="#g1">Bien démarrer sa première année</a><p>Quoi construire en premier, et dans quel ordre.</p></div></li>
+      <li><div class="rond">3</div><div><span class="quand">AUTOMNE ET HIVER</span><a href="#g2">Passer son premier hiver</a><p>Du bois, des réserves et des maisons pour ne perdre personne.</p></div></li>
+      <li><div class="rond">4</div><div><span class="quand">TOUTE L’ANNÉE</span><a href="#g3">Les 15 erreurs de débutant</a><p>Les repérer à temps, ou les rattraper.</p></div></li>
+      <li><div class="rond">5</div><div><span class="quand">POUR ALLER PLUS LOIN</span><a href="#techniques">Les techniques de jeu</a><p>Les astuces pour tenir deux ans, puis faire grandir ton domaine.</p></div></li>
     </ol>
+  </section>
+
+  <!-- ================= L'ARBRE DE LA SÉRIE ================= -->
+  <section class="serie" aria-labelledby="t-serie">
+    <div class="entete">
+      <p class="petit-titre">L’ARBRE DE LA SÉRIE</p>
+      <h2 id="t-serie">Une feuille par guide</h2>
+      <p>Chaque feuille dorée est un guide prêt à lire. L’arbre se remplit à chaque nouveau guide.</p>
+    </div>
+    <div class="serie-arbre" id="serie-arbre"></div>
+    <p class="serie-compte" id="serie-compte"></p>
+    <ul class="serie-legende" aria-hidden="true"><li><i class="l-prete"></i>Prêt</li><li><i class="l-bientot"></i>Bientôt</li><li><i class="l-avenir"></i>À venir</li></ul>
   </section>
 
   <!-- ================= LES GUIDES PAR FAMILLE ================= -->
@@ -377,8 +406,8 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
             <p class="resume">De tes cinq premières familles à ton premier hiver passé : quoi faire, dans quel ordre, et pourquoi.</p>
             <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 1 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 1</span> <small>3,4 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 1 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 1 (3,4 Mo)</span> <small aria-hidden="true">3,4 Mo</small></a>
           </div>
           </div>
         </article>
@@ -389,8 +418,8 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
             <p class="resume">Se chauffer, manger et ne perdre personne : quoi préparer, combien, et quand.</p>
             <ul class="infos"><li>18 pages</li><li>Version 0.8.117</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 2 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 2</span> <small>2,8 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 2 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 2 (2,8 Mo)</span> <small aria-hidden="true">2,8 Mo</small></a>
           </div>
           </div>
         </article>
@@ -401,8 +430,8 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
             <p class="resume">Les reconnaître, les éviter, et les rattraper quand elles sont déjà faites.</p>
             <ul class="infos"><li>16 pages</li><li>Version 0.8.117</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-03-15-erreurs.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 3 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-03-15-erreurs.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 3</span> <small>2,6 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-03-15-erreurs.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 3 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-03-15-erreurs.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 3 (2,6 Mo)</span> <small aria-hidden="true">2,6 Mo</small></a>
           </div>
           </div>
         </article>
@@ -413,8 +442,8 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
             <p class="resume">Pour qui ouvre Manor Lords pour la première fois : quoi regarder, où cliquer, quelles touches.</p>
             <ul class="infos"><li>20 pages</li><li>Version 0.8.117</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 4 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 4</span> <small>3,1 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 4 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 4 (3,1 Mo)</span> <small aria-hidden="true">3,1 Mo</small></a>
           </div>
           </div>
         </article>
@@ -439,8 +468,8 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
         <article class="carte">
           <div class="couv-cadre"><span class="badge bientot">BIENTÔT</span><img src="images/Guide-Manor-Lords-09-culture.jpg" alt="Couverture du guide 9 : des moutons près d’un moulin à vent" width="620" height="877" loading="lazy"><span class="numero-rond">9</span></div>
           <div class="carte-corps">
-            <h4>La culture</h4>
-            <p class="resume">Les graines, la ferme, les champs, le fumier, les potagers et les vergers.</p>
+            <h4>Les champs et les cultures</h4>
+            <p class="resume">Les graines, la ferme, les champs, la fertilité et le fumier.</p>
             <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li></ul>
             <span class="bouton bientot">Bientôt disponible</span>
           </div>
@@ -499,21 +528,30 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
 
     <!-- 🎯 LES TECHNIQUES DE JEU -->
     <div class="famille" id="techniques">
-      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🎯</span> Les techniques de jeu</h3><span class="compte">1 guide prêt</span></div>
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🎯</span> Les techniques de jeu</h3><span class="compte">1 guide prêt · 7 à venir</span></div>
       <div class="grille">
         <article class="carte">
           <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-26-techniques-de-jeu.jpg" alt="Couverture du guide 26 : un village entouré de champs et de forêts" width="620" height="877" loading="lazy"><span class="numero-rond">26</span></div>
           <div class="carte-corps">
             <h4>Les techniques de jeu</h4>
-            <p class="resume">Les trucs et astuces qui font la différence : tenir deux ans, puis s’enrichir.</p>
+            <p class="resume">Les trucs et astuces qui font la différence&nbsp;: tenir deux ans, puis faire grandir ton domaine.</p>
             <ul class="infos"><li>8 pages</li><li>Version 0.8.117</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 26 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 26</span> <small>1,2 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 26 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 26 (1,2 Mo)</span> <small aria-hidden="true">1,2 Mo</small></a>
           </div>
           </div>
         </article>
       </div>
+      <ol class="a-venir">
+        <li><b>27</b>Sauver un village en crise</li>
+        <li><b>28</b>Devenir riche vite</li>
+        <li><b>29</b>Gagner du temps de marche</li>
+        <li><b>30</b>Le jardin qui rapporte</li>
+        <li><b>31</b>Répartir les familles selon la saison</li>
+        <li><b>32</b>Gagner avec une petite milice</li>
+        <li><b>33</b>Le marché bien rempli</li>
+      </ol>
     </div>
   </section>
 
@@ -525,10 +563,10 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
         <div>
           <p class="petit-titre">LA LISTE DES GUIDES</p>
           <h2 id="t-liste">Toute la série, dans l’ordre</h2>
-          <p>Les 26 guides prévus, avec ceux qui sont déjà prêts. 2 pages à imprimer.</p>
+          <p>Les 33 guides prévus, avec ceux qui sont déjà prêts. 2 pages à imprimer.</p>
           <div class="deux-boutons">
             <a class="bouton" href="guides/Liste-des-guides-Manor-Lords.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> la liste des guides (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Liste-des-guides-Manor-Lords.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> la liste des guides</span> <small>0,8 Mo</small></a>
+            <a class="bouton second" href="guides/Liste-des-guides-Manor-Lords.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> la liste des guides (0,8 Mo)</span> <small aria-hidden="true">0,8 Mo</small></a>
           </div>
         </div>
       </div>
@@ -537,8 +575,33 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
       <div class="sceau"><img src="images/icone-180.png" alt="" width="180" height="180"></div>
       <p class="petit-titre">À PROPOS</p>
       <h2 id="t-apropos">Hitmano</h2>
-      <blockquote>Joueur passionné de Manor Lords, j’écris les guides que j’aurais aimé lire à mes débuts. Chaque guide cite ses sources, signale ce qui reste à vérifier en jeu, et suit les mises à jour du jeu.</blockquote>
+      <blockquote>Joueur passionné de Manor Lords, j’écris les guides que j’aurais aimé lire à mes débuts. Chaque guide cite ses sources et signale ce qui reste à vérifier en jeu. Chaque guide indique la version du jeu pour laquelle il est écrit.</blockquote>
       <p class="signe">— HITMANO</p>
+    </section>
+  </div>
+
+  <!-- ================= QUOI DE NEUF + AILLEURS (v4) ================= -->
+  <div class="nouvelles">
+    <section class="panneau" id="nouveau" aria-labelledby="t-nouveau">
+      <p class="petit-titre">LE JOURNAL DU SITE</p>
+      <h2 id="t-nouveau">Quoi de neuf&nbsp;?</h2>
+      <ol class="fil-neuf">
+        <li><time datetime="2026-11-27">27 NOVEMBRE 2026</time><p>Nouveau parcours «&nbsp;Par où commencer&nbsp;?&nbsp;»&nbsp;: les guides dans l’ordre conseillé.</p></li>
+        <li><time datetime="2026-11-27">27 NOVEMBRE 2026</time><p>Chaque guide a maintenant deux boutons&nbsp;: «&nbsp;Lire en ligne&nbsp;» pour le feuilleter tout de suite, «&nbsp;Télécharger&nbsp;» pour le garder.</p></li>
+        <li><time datetime="2026-11-27">27 NOVEMBRE 2026</time><p>Le site ouvre ses portes, avec 5 guides en PDF&nbsp;: les guides 1 à 4 pour bien débuter, et le guide 26 sur les techniques de jeu. La liste de toute la série est à télécharger.</p></li>
+        <li class="a-venir-neuf"><time>À VENIR</time><p>Les guides 9 (Les champs et les cultures) et 17 (La conquête) arrivent bientôt.</p></li>
+      </ol>
+      <p class="version-jeu">Les guides sont écrits pour la <b>version 0.8.117</b> du jeu.</p>
+    </section>
+    <section class="panneau" id="ailleurs" aria-labelledby="t-ailleurs">
+      <p class="petit-titre">AILLEURS</p>
+      <h2 id="t-ailleurs">Retrouve les guides ailleurs</h2>
+      <ul class="ailleurs">
+        <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 26c1-4 4-6 8-6s7 2 8 6M15 26c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div><b>Rejoins le groupe Facebook</b><span>Pose tes questions, montre ton village et découvre les nouveaux guides dès leur sortie.</span><br><span class="bientot-lien">Lien bientôt</span></div></li>
+        <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8v18" stroke="currentColor" stroke-width="2"/></svg></span>
+          <div><b>Lis le guide sur Steam</b><span>Le guide grandit chapitre par chapitre, directement dans la communauté Steam du jeu.</span><br><span class="bientot-lien">Lien bientôt</span></div></li>
+      </ul>
     </section>
   </div>
 
@@ -546,8 +609,8 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
   <section class="idees" id="idees" aria-labelledby="t-idees">
     <div class="idees-texte">
       <p class="petit-titre">LA BOÎTE À IDÉES</p>
-      <h2 id="t-idees"><span class="emoji" aria-hidden="true">💡</span> Proposez vos idées</h2>
-      <p>Un guide qui manque, une erreur repérée, une astuce à partager&nbsp;? Écris-la ici : chaque idée est lue.</p>
+      <h2 id="t-idees"><span class="emoji" aria-hidden="true">💡</span> Propose tes idées</h2>
+      <p>Un guide qui manque, une erreur repérée, une astuce à partager&nbsp;? Écris-le ici&nbsp;: chaque idée est lue.</p>
       <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> On ne te demande pas d’adresse mail. Ton idée sert seulement à améliorer les guides.</p>
     </div>
     <!-- Formulaire : à relier à un service gratuit (voir LISEZMOI-site.md). Tant que l’adresse contient A-RELIER, rien n’est envoyé. -->
@@ -591,7 +654,7 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
         <li><a href="#terre">La terre</a></li>
         <li><a href="#domaine">Le domaine</a></li>
         <li><a href="#techniques">Les techniques</a></li>
-        <li><a href="#idees">Proposez vos idées</a></li>
+        <li><a href="#idees">Propose tes idées</a></li>
       </ul>
     </div>
   </div>
@@ -619,5 +682,6 @@ footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translat
   });
 })();
 </script>
+<script src="v4/v4.js"></script>
 </body>
 </html>

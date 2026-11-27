@@ -25,7 +25,7 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | 🎯 | **26 · Les techniques de jeu** | 8 | [Lire en ligne](guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf) | [Télécharger](guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf) |
 | 📜 | **La liste des guides** (toute la série) | 2 | [Lire en ligne](guides/Liste-des-guides-Manor-Lords.pdf) | [Télécharger](guides/Liste-des-guides-Manor-Lords.pdf) |
 
-**Bientôt :** 9 · La culture, 17 · La conquête, puis les autres guides de la série.
+**Bientôt :** 9 · Les champs et les cultures, 17 · La conquête, puis les autres guides de la série (33 prévus).
 
 💡 Une idée, une erreur repérée ? La boîte à idées sera bientôt ouverte sur le site.
 
