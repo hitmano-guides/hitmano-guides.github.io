@@ -1,0 +1,4 @@
+Polices du site, libres (SIL Open Font License 1.1) :
+- cinzel.woff2 : Cinzel, Copyright 2020 The Cinzel Project Authors. Licence : OFL-cinzel.txt
+- eb-garamond.woff2 et eb-garamond-italique.woff2 : EB Garamond, Copyright 2017 The EB Garamond Project Authors. Licence : OFL-eb-garamond.txt
+Fichiers web (jeu de caractères latin) tirés de Google Fonts, rangés ici pour que le site ne contacte pas Google.
