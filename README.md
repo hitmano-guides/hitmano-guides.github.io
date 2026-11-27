@@ -16,16 +16,18 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 
 ## Les guides disponibles
 
-| | Guide | Pages | PDF |
-|---|---|---|---|
-| 🌱 | **1 · Bien démarrer sa première année** | 23 | [Télécharger](guides/Guide-Manor-Lords-01-premiere-annee.pdf) |
-| 🌱 | **2 · Passer son premier hiver** | 18 | [Télécharger](guides/Guide-Manor-Lords-02-premier-hiver.pdf) |
-| 🌱 | **3 · Les 15 erreurs de débutant** | 16 | [Télécharger](guides/Guide-Manor-Lords-03-15-erreurs.pdf) |
-| 🌱 | **4 · Comprendre le jeu et l’écran** | 20 | [Télécharger](guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf) |
-| 🎯 | **26 · Les techniques de jeu** | 8 | [Télécharger](guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf) |
-| 📜 | **La liste des guides** (toute la série) | 2 | [Télécharger](guides/Liste-des-guides-Manor-Lords.pdf) |
+| | Guide | Pages | Lire | Télécharger |
+|---|---|---|---|---|
+| 🌱 | **1 · Bien démarrer sa première année** | 23 | [Lire en ligne](guides/Guide-Manor-Lords-01-premiere-annee.pdf) | [Télécharger](guides/Guide-Manor-Lords-01-premiere-annee.pdf) |
+| 🌱 | **2 · Passer son premier hiver** | 18 | [Lire en ligne](guides/Guide-Manor-Lords-02-premier-hiver.pdf) | [Télécharger](guides/Guide-Manor-Lords-02-premier-hiver.pdf) |
+| 🌱 | **3 · Les 15 erreurs de débutant** | 16 | [Lire en ligne](guides/Guide-Manor-Lords-03-15-erreurs.pdf) | [Télécharger](guides/Guide-Manor-Lords-03-15-erreurs.pdf) |
+| 🌱 | **4 · Comprendre le jeu et l’écran** | 20 | [Lire en ligne](guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf) | [Télécharger](guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf) |
+| 🎯 | **26 · Les techniques de jeu** | 8 | [Lire en ligne](guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf) | [Télécharger](guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf) |
+| 📜 | **La liste des guides** (toute la série) | 2 | [Lire en ligne](guides/Liste-des-guides-Manor-Lords.pdf) | [Télécharger](guides/Liste-des-guides-Manor-Lords.pdf) |
 
-**Bientôt :** le guide complet (114 pages), 9 · La culture, 17 · La conquête, puis les autres guides de la série.
+**Bientôt :** 9 · La culture, 17 · La conquête, puis les autres guides de la série.
+
+💡 Une idée, une erreur repérée ? La boîte à idées sera bientôt ouverte sur le site.
 
 ## À savoir
 

@@ -6,10 +6,9 @@
 <title>Les guides Manor Lords en français · par Hitmano</title>
 <meta name="description" content="Guides de joueur gratuits pour Manor Lords, en français et en PDF : bien démarrer, passer le premier hiver, éviter les erreurs de débutant, comprendre l'écran, les techniques de jeu.">
 <meta name="author" content="Hitmano">
-<meta name="theme-color" content="#0d0907">
+<meta name="theme-color" content="#0b0806">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
 <link rel="apple-touch-icon" href="images/icone-180.png">
-<!-- Aperçu de partage (Facebook et autres). Adresse à changer si le site n'est pas sur hitmano-guides.github.io -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Les guides Manor Lords">
@@ -25,369 +24,600 @@
 <link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Polices libres (SIL Open Font License), rangées dans le site : rien n'est demandé à Google. */
-@font-face{font-family:"Cinzel";src:url("polices/cinzel.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Cinzel";src:url("polices/cinzel.woff2") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url("polices/eb-garamond.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url("polices/eb-garamond-italique.woff2") format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
 
 :root{
-  --noir:#0d0907; --noir2:#17100c; --carte:#1d1410;
-  --brique:#9b3622; --brique-fonce:#6e2416; --brique-clair:#d0664c;
-  --or:#d9ab52; --or-pale:#f0d9a2; --texte:#efe4d2; --gris:#c2b097;
-  --bord:rgba(217,171,82,.28);
+  --noir:#0b0806; --noir2:#140d0a; --carte:#1a120e; --carte2:#21160f;
+  --brique:#9b3622; --brique-fonce:#5e1e12; --brique-clair:#d36a4f;
+  --or:#d9ab52; --or-vif:#f1c66b; --or-pale:#f3dfb0; --texte:#efe4d2; --gris:#c3b199;
+  --bord:rgba(217,171,82,.24); --bord-fort:rgba(217,171,82,.55);
+  --titre:"Cinzel","Trajan Pro",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--noir);color:var(--texte);
-  font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.55;
-  -webkit-font-smoothing:antialiased}
+  font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--or)}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.aller{position:absolute;left:12px;top:-60px;background:var(--or);color:#1a0f08;padding:10px 16px;border-radius:6px;z-index:5;font-weight:600}
+.aller{position:absolute;left:12px;top:-60px;background:var(--or);color:#1a0f08;padding:10px 16px;border-radius:6px;z-index:20;font-weight:600}
 .aller:focus{top:12px}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-style:normal;letter-spacing:0}
 
-/* ---------- Bannière ---------- */
-.banniere{position:relative;min-height:520px;display:flex;align-items:flex-end;justify-content:center;
-  text-align:center;overflow:hidden;
-  background:#000 url("images/arbre-de-vie.jpg") center 30%/cover no-repeat}
-.banniere::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(13,9,7,.15) 0%,rgba(13,9,7,.4) 45%,rgba(13,9,7,.93) 82%,var(--noir) 100%)}
-.banniere-texte{position:relative;padding:0 16px 56px;max-width:900px}
-.surtitre{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:15px;letter-spacing:.38em;color:var(--or-pale);margin:0 0 10px;
-  text-shadow:0 0 12px #000,0 0 4px #000}
-.banniere h1{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(38px,7vw,78px);line-height:1.05;
-  margin:0;color:#fff7e6;letter-spacing:.05em;text-shadow:0 3px 24px rgba(0,0,0,.8)}
-.signature{margin:14px 0 0;font-size:22px;font-style:italic;color:var(--or-pale)}
-.filet{display:flex;align-items:center;gap:14px;justify-content:center;margin:22px auto 0;color:var(--or)}
-.filet::before,.filet::after{content:"";height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--or))}
-.filet::after{transform:scaleX(-1)}
+/* ================= EN-TÊTE PLEIN ÉCRAN ================= */
+.haut{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
+  background:#000 url("images/arbre-de-vie.jpg") center 32%/cover no-repeat}
+.haut::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 55% at 50% 62%,rgba(11,8,6,.25),rgba(11,8,6,.75) 70%),
+             linear-gradient(180deg,rgba(11,8,6,.55) 0%,rgba(11,8,6,0) 22%,rgba(11,8,6,.2) 55%,var(--noir) 100%)}
+.barre{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:1240px;width:100%;margin:0 auto;padding:22px 24px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--or-pale);font-family:var(--titre);font-weight:700;letter-spacing:.14em;font-size:15px}
+.marque img{width:30px;height:30px;border-radius:50%;border:1px solid var(--bord-fort)}
+.menu{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--or-pale);text-decoration:none;
+  font-family:var(--titre);font-size:13px;letter-spacing:.14em;border-radius:999px;transition:background .2s}
+.menu a:hover,.menu a:focus-visible{background:rgba(217,171,82,.14)}
+.haut-centre{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  text-align:center;padding:0 16px 13vh}
+.surtitre{font-family:var(--titre);font-weight:700;font-size:15px;letter-spacing:.5em;color:var(--or-pale);margin:0 0 14px;
+  text-shadow:0 0 14px #000,0 0 4px #000}
+.haut h1{font-family:var(--titre);font-weight:700;font-size:clamp(44px,9vw,112px);line-height:1;margin:0;color:#fff8e8;
+  letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.85)}
+.devise{margin:18px auto 0;max-width:620px;font-size:clamp(19px,2.2vw,23px);font-style:italic;color:var(--or-pale);
+  text-shadow:0 2px 12px #000}
+.ornement{display:flex;align-items:center;gap:14px;justify-content:center;margin:22px 0 30px;color:var(--or)}
+.ornement::before,.ornement::after{content:"";height:1px;width:110px;background:linear-gradient(90deg,transparent,var(--or))}
+.ornement::after{transform:scaleX(-1)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.defiler{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);color:var(--or);font-size:13px;
+  font-family:var(--titre);letter-spacing:.3em;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.85}
+.defiler span{width:1px;height:34px;background:linear-gradient(180deg,var(--or),transparent);animation:goutte 2.2s ease-in-out infinite}
+@keyframes goutte{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
 
-/* ---------- Intro et sommaire ---------- */
-.intro{max-width:780px;margin:0 auto;padding:8px 16px 8px;text-align:center}
-.intro p{margin:0 0 12px}
-.intro .petit{font-size:16px;color:var(--gris)}
-.sommaire{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 0;padding:0;list-style:none}
-.sommaire a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--bord);border-radius:999px;padding:6px 16px;
-  font-size:16px;color:var(--or-pale);background:rgba(155,54,34,.18);text-decoration:none;transition:background .15s,border-color .15s}
-.sommaire a:hover,.sommaire a:focus-visible{background:rgba(155,54,34,.4);border-color:var(--or)}
-
-/* ---------- Sections ---------- */
-main{max-width:1180px;margin:0 auto;padding:0 16px 40px}
-.famille{scroll-margin-top:16px}
-.section-titre{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(22px,3vw,30px);color:var(--or);text-align:center;
-  margin:60px 0 6px;letter-spacing:.06em}
-.section-titre .emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;letter-spacing:0;margin-right:.3em}
-.section-sous{text-align:center;color:var(--gris);margin:0 0 26px;font-size:17px}
-
-/* ---------- Grande carte : guide complet ---------- */
-.vedette{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:36px;align-items:center;
-  background:linear-gradient(135deg,var(--brique-fonce) 0%,#2a1510 55%,var(--carte) 100%);
-  border:1px solid var(--bord);border-radius:14px;padding:32px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
-.vedette .couv{border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.6);border:1px solid rgba(240,217,162,.25)}
-.vedette h2{font-family:Cinzel,Georgia,serif;font-size:clamp(26px,3.4vw,38px);margin:4px 0 10px;color:#fff3dc;line-height:1.15}
-.vedette .resume{font-size:20px;margin:0 0 16px}
-
-/* ---------- Grille des guides ---------- */
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,265px));justify-content:center;gap:26px}
-.carte{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--bord);border-radius:12px;
-  overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.carte:hover{transform:translateY(-4px);border-color:rgba(217,171,82,.6);box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.carte .couv-cadre{background:#0a0705;aspect-ratio:620/877;overflow:hidden;border-bottom:3px solid var(--brique)}
-.carte .couv{width:100%;height:100%;object-fit:cover;object-position:top}
-.carte-corps{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
-.numero{font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--brique-clair);margin:0 0 4px;font-weight:700}
-.carte h3{font-family:Cinzel,Georgia,serif;font-size:21px;line-height:1.2;margin:0 0 8px;color:#fff3dc;overflow-wrap:break-word}
-.carte .resume{margin:0 0 14px;font-size:17.5px;flex:1}
-.infos{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:15px;color:var(--gris);margin:0 0 14px;padding:0;list-style:none}
-.infos li::before{content:"◆ ";color:var(--or);font-size:11px}
-
-/* ---------- Guides à venir ---------- */
-.a-venir{margin:22px 0 0;background:var(--noir2);border:1px dashed rgba(217,171,82,.3);border-radius:12px;padding:16px 22px}
-.a-venir h3{font-family:Cinzel,Georgia,serif;font-size:14px;letter-spacing:.18em;color:var(--gris);margin:0 0 8px;font-weight:700}
-.a-venir ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 24px}
-.a-venir li{color:var(--texte);font-size:17px;padding:3px 0}
-.a-venir li b{font-family:Cinzel,Georgia,serif;color:var(--or);font-size:14px;margin-right:6px;display:inline-block;min-width:24px}
-.grille + .a-venir{margin-top:22px}
-
-/* ---------- Boutons ---------- */
-.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
-  font-family:Cinzel,Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.03em;white-space:nowrap;
-  color:#1a0f08;background:linear-gradient(180deg,#f0cf7f 0%,var(--or) 55%,#b98a35 100%);
-  border:1px solid #f3dc9c;border-radius:8px;padding:12px 18px;min-height:48px;
-  box-shadow:0 4px 0 #7a5520,0 8px 18px rgba(0,0,0,.4);transition:filter .15s,transform .1s}
+/* ================= BOUTONS ================= */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;white-space:nowrap;
+  font-family:var(--titre);font-weight:700;font-size:14px;letter-spacing:.06em;
+  color:#1a0f08;background:linear-gradient(180deg,#f6d88f 0%,var(--or) 55%,#b6852f 100%);
+  border:1px solid #f6e2a8;border-radius:8px;padding:13px 22px;min-height:50px;
+  box-shadow:0 4px 0 #74501d,0 10px 24px rgba(0,0,0,.45);transition:filter .15s,transform .12s,box-shadow .12s}
 .bouton:hover{filter:brightness(1.08)}
-.bouton:active{transform:translateY(2px);box-shadow:0 2px 0 #7a5520,0 4px 10px rgba(0,0,0,.4)}
-.bouton:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
+.bouton:active{transform:translateY(2px);box-shadow:0 2px 0 #74501d,0 5px 12px rgba(0,0,0,.45)}
+.bouton:focus-visible,.menu a:focus-visible,.carte a:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
 .bouton svg{width:18px;height:18px;flex:none}
-.bouton.bientot{background:transparent;color:var(--gris);border:1px dashed rgba(194,176,151,.6);box-shadow:none;cursor:default;font-weight:500}
+.bouton.clair{background:rgba(11,8,6,.45);color:var(--or-pale);border:1px solid var(--bord-fort);box-shadow:none;backdrop-filter:blur(4px)}
+.bouton.clair:hover{background:rgba(155,54,34,.45);filter:none}
+.bouton.bientot{background:transparent;color:var(--gris);border:1px dashed rgba(195,177,153,.55);box-shadow:none;cursor:default;font-weight:500}
 .bouton.bientot:hover{filter:none}
+
+/* ================= CHIFFRES-CLÉS ================= */
+.chiffres{position:relative;z-index:3;max-width:1060px;margin:-46px auto 0;padding:0 16px}
+.chiffres ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);
+  background:linear-gradient(180deg,var(--carte2),var(--noir2));border:1px solid var(--bord);border-radius:16px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.chiffres li{padding:22px 12px;text-align:center;position:relative}
+.chiffres li+li::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--bord)}
+.chiffres strong{display:block;font-family:var(--titre);font-size:clamp(28px,3.4vw,40px);line-height:1.1;color:var(--or-vif);font-weight:700}
+.chiffres span{font-size:16px;color:var(--gris)}
+
+/* ================= SECTIONS ================= */
+main{max-width:1240px;margin:0 auto;padding:0 16px 30px}
+section{scroll-margin-top:20px}
+.entete{text-align:center;margin:96px auto 34px;max-width:720px}
+.entete .petit-titre{font-family:var(--titre);font-size:13px;letter-spacing:.32em;color:var(--brique-clair);margin:0 0 10px;font-weight:700}
+.entete h2{font-family:var(--titre);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.15;color:#fff3dc;margin:0 0 12px;letter-spacing:.03em}
+.entete p{margin:0;color:var(--gris);font-size:19px}
+
+/* ================= PAR OÙ COMMENCER ================= */
+.parcours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:etape;position:relative}
+.parcours::before{content:"";position:absolute;top:38px;left:12.5%;right:12.5%;height:2px;
+  background:linear-gradient(90deg,var(--brique),var(--or),var(--brique))}
+.parcours li{position:relative;text-align:center;padding:0 14px}
+.parcours .rond{position:relative;z-index:1;width:78px;height:78px;margin:0 auto 18px;border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#7a2a19,var(--brique-fonce));
+  border:2px solid var(--or);box-shadow:0 0 0 6px var(--noir),0 0 28px rgba(217,171,82,.25);
+  font-family:var(--titre);font-weight:700;font-size:30px;color:var(--or-pale)}
+.parcours .quand{display:block;font-family:var(--titre);font-size:12px;letter-spacing:.24em;color:var(--brique-clair);font-weight:700;margin-bottom:4px}
+.parcours a{font-family:var(--titre);font-weight:700;font-size:19px;color:#fff3dc;text-decoration:none;line-height:1.25;display:inline-block}
+.parcours a:hover{color:var(--or-vif)}
+.parcours p{margin:6px 0 0;font-size:16.5px;color:var(--gris)}
+
+/* ================= FAMILLES ================= */
+.familles-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;margin:0 0 10px;padding:0}
+.familles-nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px;border-radius:999px;
+  border:1px solid var(--bord);background:var(--noir2);color:var(--or-pale);text-decoration:none;font-size:17px;transition:border-color .2s,background .2s}
+.familles-nav a:hover,.familles-nav a:focus-visible{border-color:var(--or);background:rgba(155,54,34,.3)}
+.famille{margin-top:58px}
+.famille-titre{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.famille-titre h3{font-family:var(--titre);font-weight:700;font-size:clamp(21px,2.4vw,26px);color:var(--or);margin:0;letter-spacing:.05em;white-space:nowrap}
+.famille-titre::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bord-fort),transparent)}
+.famille-titre .compte{font-size:15px;color:var(--gris);white-space:nowrap}
+
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.carte{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--carte2),var(--carte));
+  border:1px solid var(--bord);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.carte:hover{transform:translateY(-6px);border-color:var(--bord-fort);
+  box-shadow:0 22px 46px rgba(0,0,0,.6),0 0 0 1px rgba(217,171,82,.25),0 0 40px rgba(217,171,82,.12)}
+.couv-cadre{position:relative;aspect-ratio:620/430;overflow:hidden;background:#0a0705}
+.couv-cadre::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,transparent,rgba(26,18,14,.95))}
+.couv-cadre img{width:100%;height:auto;transition:transform .6s ease}
+.carte:hover .couv-cadre img{transform:scale(1.04)}
+.badge{position:absolute;z-index:2;bottom:14px;left:16px;font-family:var(--titre);font-size:11px;font-weight:700;letter-spacing:.18em;
+  padding:6px 11px;border-radius:999px;color:#1a0f08;background:var(--or);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.badge.nouveau{background:var(--brique-clair);color:#fff6ea}
+.badge.bientot{background:rgba(11,8,6,.75);color:var(--or-pale);border:1px solid var(--bord-fort)}
+.numero-rond{position:absolute;z-index:2;right:16px;bottom:12px;width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;background:var(--brique-fonce);border:2px solid var(--or);color:var(--or-pale);
+  font-family:var(--titre);font-weight:700;font-size:20px;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.carte-corps{display:flex;flex-direction:column;flex:1;padding:22px 22px 22px}
+.carte h4{font-family:var(--titre);font-size:20px;line-height:1.25;margin:0 0 8px;color:#fff3dc;padding-right:52px}
+.carte .resume{margin:0 0 16px;font-size:17.5px;flex:1}
+.infos{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:15px;color:var(--gris);margin:0 0 16px;padding:12px 0 0;list-style:none;border-top:1px solid var(--bord)}
+.infos li::before{content:"◆ ";color:var(--or);font-size:10px}
+.deux-boutons{display:grid;gap:10px}
+.deux-boutons .bouton{width:100%}
+.bouton.second{background:rgba(217,171,82,.08);color:var(--or-pale);border:1px solid var(--bord-fort);box-shadow:none;min-height:46px}
+.bouton.second:hover{background:rgba(155,54,34,.4);filter:none}
+.bouton.second small{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:0;font-size:14px;color:var(--gris);text-transform:none}
 .carte .bouton{width:100%}
+/* Famille avec un seul guide : carte en largeur */
+.grille:has(> :only-child){grid-template-columns:minmax(0,820px)}
+.grille:has(> :only-child) .carte{flex-direction:row}
+.grille:has(> :only-child) .couv-cadre{flex:0 0 42%;aspect-ratio:auto;min-height:330px}
+.grille:has(> :only-child) .numero-rond{display:none}
+.grille:has(> :only-child) .carte-corps{justify-content:center}
+.grille:has(> :only-child) .couv-cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.grille:has(> :only-child) .couv-cadre::after{inset:0 0 0 auto;width:30%;height:auto;background:linear-gradient(90deg,transparent,rgba(26,18,14,.95))}
+.grille:has(> :only-child) .carte-corps{padding:28px}
+.grille:has(> :only-child) .deux-boutons{grid-template-columns:auto auto;justify-content:start}
+.grille:has(> :only-child) .carte .bouton{width:auto}
 
-/* ---------- Liste des guides ---------- */
-.bandeau-liste{display:grid;grid-template-columns:150px 1fr auto;gap:26px;align-items:center;margin-top:60px;
-  background:var(--noir2);border:1px solid var(--bord);border-left:4px solid var(--brique);border-radius:12px;padding:20px 24px}
-.bandeau-liste img{border-radius:4px;border:1px solid rgba(240,217,162,.2)}
-.bandeau-liste h2{font-family:Cinzel,Georgia,serif;margin:0 0 6px;font-size:22px;color:#fff3dc}
-.bandeau-liste p{margin:0}
+.a-venir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.a-venir li{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;background:var(--noir2);
+  border:1px dashed rgba(217,171,82,.22);color:var(--texte);font-size:17px;line-height:1.35}
+.a-venir b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--titre);font-size:14px;
+  color:var(--or);border:1px solid var(--bord-fort)}
+.grille + .a-venir{margin-top:18px}
+.a-venir-titre{font-family:var(--titre);font-size:12px;letter-spacing:.24em;color:var(--gris);margin:22px 0 10px;font-weight:700}
 
-/* ---------- Pied de page ---------- */
-footer{border-top:1px solid var(--bord);margin-top:60px;background:linear-gradient(180deg,var(--noir2),#080504);
-  padding:36px 16px 44px;text-align:center;color:var(--gris);font-size:16px}
-footer .mention{color:var(--or-pale);font-size:18px;margin:0 auto 10px}
-footer p{max-width:760px;margin:0 auto 8px}
+/* ================= LISTE + À PROPOS ================= */
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;margin-top:96px}
+.panneau{border:1px solid var(--bord);border-radius:18px;padding:30px;background:linear-gradient(180deg,var(--carte2),var(--noir2))}
+.panneau .petit-titre{font-family:var(--titre);font-size:12px;letter-spacing:.3em;color:var(--brique-clair);margin:0 0 8px;font-weight:700}
+.panneau h2{font-family:var(--titre);font-size:26px;margin:0 0 10px;color:#fff3dc;line-height:1.2}
+.panneau p{margin:0 0 18px}
+.liste{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center}
+.liste img{border-radius:5px;border:1px solid rgba(243,223,176,.2);box-shadow:0 10px 24px rgba(0,0,0,.5);transform:rotate(2deg)}
+.apropos{position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,rgba(155,54,34,.4),transparent 60%),linear-gradient(180deg,var(--carte2),var(--noir2))}
+.apropos .sceau{float:right;width:74px;height:74px;margin:0 0 10px 16px;border-radius:50%;border:2px solid var(--or);overflow:hidden;box-shadow:0 0 24px rgba(217,171,82,.3)}
+.apropos .sceau img{width:100%;height:100%;object-fit:cover}
+.apropos blockquote{margin:0;font-size:20px;font-style:italic;color:var(--or-pale)}
+.apropos .signe{margin:12px 0 0;font-family:var(--titre);letter-spacing:.2em;font-size:14px;color:var(--or)}
 
-/* ---------- Petit écran ---------- */
+/* ================= BOÎTE À IDÉES ================= */
+.idees{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start;margin-top:96px;
+  border:1px solid var(--bord);border-radius:20px;padding:40px;
+  background:radial-gradient(ellipse at 0% 100%,rgba(155,54,34,.35),transparent 60%),linear-gradient(180deg,var(--carte2),var(--noir2))}
+.idees .petit-titre{font-family:var(--titre);font-size:12px;letter-spacing:.3em;color:var(--brique-clair);margin:0 0 8px;font-weight:700}
+.idees h2{font-family:var(--titre);font-size:clamp(26px,3vw,34px);margin:0 0 12px;color:#fff3dc;line-height:1.2}
+.idees p{margin:0 0 14px}
+.vie-privee{font-size:16.5px;color:var(--gris);border-left:2px solid var(--or);padding-left:12px}
+.fiche{display:grid;gap:8px}
+.fiche label{font-family:var(--titre);font-size:13px;letter-spacing:.12em;color:var(--or-pale);font-weight:700;margin-top:6px}
+.fiche .facultatif{font-family:"EB Garamond",Georgia,serif;letter-spacing:0;font-weight:400;color:var(--gris);font-size:15px}
+.fiche input,.fiche textarea{width:100%;font:inherit;font-size:18px;color:var(--texte);background:#0f0a08;border:1px solid var(--bord-fort);
+  border-radius:10px;padding:12px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.fiche textarea{resize:vertical;min-height:140px;line-height:1.5}
+.fiche input::placeholder,.fiche textarea::placeholder{color:#8f7f6a}
+.fiche input:focus,.fiche textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(217,171,82,.25)}
+.fiche .bouton{justify-self:start;margin-top:10px;padding:13px 34px;cursor:pointer}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fiche .message{margin:4px 0 0;min-height:1.5em;font-size:16.5px;color:var(--or-pale)}
+
+/* ================= PIED DE PAGE ================= */
+footer{margin-top:110px;background:linear-gradient(180deg,var(--noir2),#060403);border-top:1px solid var(--bord);position:relative}
+footer::before{content:"✦";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:var(--noir);color:var(--or);
+  padding:0 16px;font-size:18px}
+.pied{max-width:1180px;margin:0 auto;padding:56px 16px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.pied h2{font-family:var(--titre);font-size:14px;letter-spacing:.24em;color:var(--or);margin:0 0 14px;font-weight:700}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li{margin:0 0 8px}
+.pied a{color:var(--texte);text-decoration:none;font-size:17px}
+.pied a:hover{color:var(--or-vif);text-decoration:underline}
+.pied .marque{font-size:17px;margin-bottom:12px}
+.pied p{margin:0;color:var(--gris);font-size:16.5px}
+.mentions{border-top:1px solid rgba(217,171,82,.14);max-width:1180px;margin:0 auto;padding:22px 16px 36px;text-align:center;color:var(--gris);font-size:15.5px}
+.mentions .mention{color:var(--or-pale);font-size:17px;margin:0 0 6px}
+.mentions p{margin:0 auto 4px;max-width:820px}
+
+/* ================= ÉCRANS MOYENS ET PETITS ================= */
 @media (min-width:761px) and (max-width:1179px){
-  .grille:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(240px,300px))}
+  .grille:has(> :nth-child(4)){grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .idees{grid-template-columns:minmax(0,1fr);gap:20px}
+  .pied{grid-template-columns:1fr 1fr}
+  .pied > div:first-child{grid-column:1 / -1}
 }
 @media (max-width:760px){
   body{font-size:18px}
-  .banniere{min-height:380px}
-  .banniere-texte{padding-bottom:36px}
-  .signature{font-size:19px}
-  .vedette{grid-template-columns:1fr;padding:20px;gap:20px}
-  .vedette .couv{max-width:240px;margin:0 auto}
-  .bandeau-liste{grid-template-columns:90px 1fr;gap:16px;padding:16px}
-  .bandeau-liste .bouton{grid-column:1 / -1}
-  .grille{gap:20px;grid-template-columns:1fr}
-  .a-venir{padding:14px 16px}
+  .menu li{display:none}
+  .menu li.idee{display:block}
+  .menu a{font-size:12px;padding:0 12px;border:1px solid var(--bord-fort);background:rgba(11,8,6,.5)}
+  .barre{padding:16px}
+  .haut-centre{padding-bottom:16vh}
+  .ornement{margin:18px 0 24px}
+  .ornement::before,.ornement::after{width:60px}
+  .actions .bouton{width:100%;max-width:320px}
+  .chiffres{margin-top:-30px}
+  .chiffres ul{grid-template-columns:1fr 1fr}
+  .chiffres li:nth-child(3)::before{display:none}
+  .chiffres li:nth-child(n+3){border-top:1px solid var(--bord)}
+  .entete{margin:70px auto 26px}
+  .parcours{grid-template-columns:1fr;gap:26px;text-align:left}
+  .parcours::before{top:20px;bottom:20px;left:38px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--brique),var(--or),var(--brique))}
+  .parcours li{display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:center;text-align:left;padding:0}
+  .parcours .rond{margin:0}
+  .grille,.grille:has(> :only-child){grid-template-columns:1fr;gap:22px}
+  .grille:has(> :only-child) .carte{flex-direction:column}
+  .grille:has(> :only-child) .couv-cadre{flex:none;aspect-ratio:620/430;min-height:0}
+  .grille:has(> :only-child) .couv-cadre img{position:static;height:auto}
+  .grille:has(> :only-child) .numero-rond{display:grid}
+  .grille:has(> :only-child) .couv-cadre::after{inset:auto 0 0 0;width:auto;height:40%;background:linear-gradient(180deg,transparent,rgba(26,18,14,.95))}
+  .grille:has(> :only-child) .carte .bouton{width:100%}
+  .grille:has(> :only-child) .deux-boutons{grid-template-columns:1fr}
+  .famille-titre .compte{display:none}
+  .liste{grid-template-columns:84px minmax(0,1fr);gap:16px}
+  .liste .bouton{white-space:normal;width:100%;padding:12px 14px}
+  .liste{display:block}
+  .liste img{float:left;width:84px;margin:4px 16px 10px 0}
+  .liste .deux-boutons{clear:both;padding-top:8px}
+  .liste .bouton{white-space:nowrap}
+  .panneau{padding:22px}
+  .idees{padding:22px}
+  .fiche .bouton{justify-self:stretch}
+  .pied{grid-template-columns:1fr;gap:28px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carte,.bouton,.sommaire a{transition:none}.carte:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .carte:hover{transform:none}
+}
 </style>
 </head>
 <body>
-<a class="aller" href="#contenu">Aller aux guides</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lire" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="telecharger" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="aller" href="#guides">Aller aux guides</a>
 
-<header class="banniere">
-  <div class="banniere-texte">
-    <p class="surtitre">LES GUIDES</p>
-    <h1>Manor Lords</h1>
-    <p class="signature">par Hitmano</p>
-    <div class="filet" aria-hidden="true">✦</div>
-  </div>
-</header>
-
-<section class="intro" aria-label="Présentation">
-  <p>Bienvenue, seigneur ! Voici des guides de joueur en français, simples et illustrés, pour bien gérer ton village dans <em>Manor Lords</em>.
-  Chaque guide se télécharge gratuitement en PDF, à lire à l’écran ou à imprimer.</p>
-  <p class="petit">À jour pour la version 0.8.117 du jeu · novembre 2026</p>
-  <nav aria-label="Les familles de guides">
-    <ul class="sommaire">
-      <li><a href="#debuter">🌱 Débuter</a></li>
-      <li><a href="#village">🏠 Village</a></li>
-      <li><a href="#terre">🌾 Terre</a></li>
-      <li><a href="#domaine">💰 Domaine</a></li>
-      <li><a href="#guerre">⚔️ Guerre</a></li>
-      <li><a href="#references">📚 Références</a></li>
-      <li><a href="#techniques">🎯 Techniques</a></li>
+<!-- ================= EN-TÊTE PLEIN ÉCRAN ================= -->
+<header class="haut">
+  <nav class="barre" aria-label="Navigation principale">
+    <a class="marque" href="#"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <ul class="menu">
+      <li><a href="#commencer">COMMENCER</a></li>
+      <li><a href="#guides">LES GUIDES</a></li>
+      <li><a href="#apropos">À PROPOS</a></li>
+      <li class="idee"><a href="#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSEZ VOS IDÉES</a></li>
     </ul>
   </nav>
-</section>
-
-<main id="contenu">
-
-  <!-- ===== LE GUIDE COMPLET ===== -->
-  <h2 class="section-titre">Le guide complet</h2>
-  <p class="section-sous">Tout le jeu dans un seul livre</p>
-  <article class="vedette">
-    <img class="couv" src="images/Guide-Manor-Lords-complet.jpg" alt="Couverture du guide complet : un village enneigé autour d’une église en bois" width="620" height="877" loading="lazy">
-    <div>
-      <p class="numero">LE GUIDE COMPLET</p>
-      <h2>De ta première famille à un village prospère</h2>
-      <p class="resume">Démarrer sans mourir, nourrir, chauffer, élever, commercer et se défendre : tous les bâtiments,
-      tous les aliments, tous les animaux, les erreurs de débutant, sept parties types, les touches et un lexique.</p>
-      <ul class="infos"><li>114 pages</li><li>Version 0.8.117</li><li>PDF</li></ul>
-      <span class="bouton bientot">Bientôt disponible</span>
+  <div class="haut-centre">
+    <p class="surtitre">LES GUIDES</p>
+    <h1>Manor Lords</h1>
+    <p class="devise">Des guides de joueur en français, clairs et illustrés, pour faire grandir ton village. Gratuits, en PDF.</p>
+    <div class="ornement" aria-hidden="true">✦</div>
+    <div class="actions">
+      <a class="bouton" href="#guides">Voir les guides</a>
+      <a class="bouton clair" href="#commencer">Par où commencer&nbsp;?</a>
     </div>
-  </article>
+  </div>
+  <a class="defiler" href="#chiffres" aria-label="Descendre"><span></span></a>
+</header>
 
-  <!-- ===== 🌱 POUR DÉBUTER ===== -->
-  <section class="famille" id="debuter" aria-labelledby="t-debuter">
-    <h2 class="section-titre" id="t-debuter"><span class="emoji" aria-hidden="true">🌱</span>Pour débuter</h2>
-    <p class="section-sous">Les quatre guides à lire en premier, dans l’ordre</p>
-    <div class="grille">
+<!-- ================= CHIFFRES-CLÉS ================= -->
+<div class="chiffres" id="chiffres">
+  <ul>
+    <li><strong>5</strong><span>guides prêts</span></li>
+    <li><strong>85</strong><span>pages à lire</span></li>
+    <li><strong>26</strong><span>guides prévus</span></li>
+    <li><strong>0.8.117</strong><span>version du jeu</span></li>
+  </ul>
+</div>
 
-      <article class="carte">
-        <div class="couv-cadre"><img class="couv" src="images/Guide-Manor-Lords-01-premiere-annee.jpg" alt="Couverture du guide 1 : un village vu du ciel, au milieu des champs" width="620" height="877" loading="lazy"></div>
-        <div class="carte-corps">
-          <p class="numero">GUIDE 1</p>
-          <h3>Bien démarrer sa première année</h3>
-          <p class="resume">De tes cinq premières familles à ton premier hiver passé : quoi faire, dans quel ordre, et pourquoi.</p>
-          <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li></ul>
-          <a class="bouton" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger le PDF<span class="cache"> du guide 1 (3,4 Mo)</span></a>
-        </div>
-      </article>
+<main>
 
-      <article class="carte">
-        <div class="couv-cadre"><img class="couv" src="images/Guide-Manor-Lords-02-premier-hiver.jpg" alt="Couverture du guide 2 : un village sous la neige" width="620" height="877" loading="lazy"></div>
-        <div class="carte-corps">
-          <p class="numero">GUIDE 2</p>
-          <h3>Passer son premier hiver</h3>
-          <p class="resume">Se chauffer, manger et ne perdre personne : quoi préparer, combien, et quand.</p>
-          <ul class="infos"><li>18 pages</li><li>Version 0.8.117</li></ul>
-          <a class="bouton" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger le PDF<span class="cache"> du guide 2 (2,8 Mo)</span></a>
-        </div>
-      </article>
-
-      <article class="carte">
-        <div class="couv-cadre"><img class="couv" src="images/Guide-Manor-Lords-03-15-erreurs.jpg" alt="Couverture du guide 3 : un paysan devant un champ en automne" width="620" height="877" loading="lazy"></div>
-        <div class="carte-corps">
-          <p class="numero">GUIDE 3</p>
-          <h3>Les 15 erreurs de débutant</h3>
-          <p class="resume">Les reconnaître, les éviter, et les rattraper quand elles sont déjà faites.</p>
-          <ul class="infos"><li>16 pages</li><li>Version 0.8.117</li></ul>
-          <a class="bouton" href="guides/Guide-Manor-Lords-03-15-erreurs.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger le PDF<span class="cache"> du guide 3 (2,6 Mo)</span></a>
-        </div>
-      </article>
-
-      <article class="carte">
-        <div class="couv-cadre"><img class="couv" src="images/Guide-Manor-Lords-04-jeu-et-ecran.jpg" alt="Couverture du guide 4 : une vallée avec un village et des champs" width="620" height="877" loading="lazy"></div>
-        <div class="carte-corps">
-          <p class="numero">GUIDE 4</p>
-          <h3>Comprendre le jeu et l’écran</h3>
-          <p class="resume">Pour qui ouvre Manor Lords pour la première fois : quoi regarder, où cliquer, quelles touches.</p>
-          <ul class="infos"><li>20 pages</li><li>Version 0.8.117</li></ul>
-          <a class="bouton" href="guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger le PDF<span class="cache"> du guide 4 (3,1 Mo)</span></a>
-        </div>
-      </article>
-
+  <!-- ================= PAR OÙ COMMENCER ================= -->
+  <section id="commencer" aria-labelledby="t-commencer">
+    <div class="entete">
+      <p class="petit-titre">LE PARCOURS CONSEILLÉ</p>
+      <h2 id="t-commencer">Par où commencer&nbsp;?</h2>
+      <p>Suis les guides dans cet ordre. Jamais ouvert le jeu&nbsp;? Lis d’abord le <a href="#g4">guide 4</a>, sur l’écran et les touches.</p>
     </div>
+    <ol class="parcours">
+      <li><div class="rond">1</div><div><span class="quand">PRINTEMPS ET ÉTÉ</span><a href="#g1">Bien démarrer sa première année</a><p>Quoi construire, dans quel ordre.</p></div></li>
+      <li><div class="rond">2</div><div><span class="quand">AUTOMNE ET HIVER</span><a href="#g2">Passer son premier hiver</a><p>Bois, réserves, maisons.</p></div></li>
+      <li><div class="rond">3</div><div><span class="quand">TOUTE L’ANNÉE</span><a href="#g3">Les 15 erreurs de débutant</a><p>Les éviter, ou les rattraper.</p></div></li>
+      <li><div class="rond">26</div><div><span class="quand">POUR ALLER PLUS LOIN</span><a href="#techniques">Les techniques de jeu</a><p>Tenir deux ans, puis s’enrichir.</p></div></li>
+    </ol>
   </section>
 
-  <!-- ===== 🏠 LA VIE DU VILLAGE ===== -->
-  <section class="famille" id="village" aria-labelledby="t-village">
-    <h2 class="section-titre" id="t-village"><span class="emoji" aria-hidden="true">🏠</span>La vie du village</h2>
-    <p class="section-sous">Les habitants, la nourriture, la production et le plan du village</p>
-    <div class="a-venir">
-      <h3>À VENIR</h3>
-      <ol>
+  <!-- ================= LES GUIDES PAR FAMILLE ================= -->
+  <section id="guides" aria-labelledby="t-guides">
+    <div class="entete">
+      <p class="petit-titre">LA BIBLIOTHÈQUE</p>
+      <h2 id="t-guides">Les guides, un sujet à la fois</h2>
+      <p>Courts, pratiques, à garder à côté du jeu.</p>
+    </div>
+    <nav aria-label="Les familles de guides">
+      <ul class="familles-nav">
+        <li><a href="#debuter"><span class="emoji">🌱</span> Débuter</a></li>
+        <li><a href="#village"><span class="emoji">🏠</span> Village</a></li>
+        <li><a href="#terre"><span class="emoji">🌾</span> Terre</a></li>
+        <li><a href="#domaine"><span class="emoji">💰</span> Domaine</a></li>
+        <li><a href="#guerre"><span class="emoji">⚔️</span> Guerre</a></li>
+        <li><a href="#references"><span class="emoji">📚</span> Références</a></li>
+        <li><a href="#techniques"><span class="emoji">🎯</span> Techniques</a></li>
+      </ul>
+    </nav>
+
+    <!-- 🌱 POUR DÉBUTER -->
+    <div class="famille" id="debuter">
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🌱</span> Pour débuter</h3><span class="compte">4 guides prêts</span></div>
+      <div class="grille">
+        <article class="carte" id="g1">
+          <div class="couv-cadre"><span class="badge">DÉBUTANT</span><img src="images/Guide-Manor-Lords-01-premiere-annee.jpg" alt="Couverture du guide 1 : un village vu du ciel, au milieu des champs" width="620" height="877" loading="lazy"><span class="numero-rond">1</span></div>
+          <div class="carte-corps">
+            <h4>Bien démarrer sa première année</h4>
+            <p class="resume">De tes cinq premières familles à ton premier hiver passé : quoi faire, dans quel ordre, et pourquoi.</p>
+            <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 1 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 1</span> <small>3,4 Mo</small></a>
+          </div>
+          </div>
+        </article>
+        <article class="carte" id="g2">
+          <div class="couv-cadre"><span class="badge">DÉBUTANT</span><img src="images/Guide-Manor-Lords-02-premier-hiver.jpg" alt="Couverture du guide 2 : un village sous la neige" width="620" height="877" loading="lazy"><span class="numero-rond">2</span></div>
+          <div class="carte-corps">
+            <h4>Passer son premier hiver</h4>
+            <p class="resume">Se chauffer, manger et ne perdre personne : quoi préparer, combien, et quand.</p>
+            <ul class="infos"><li>18 pages</li><li>Version 0.8.117</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 2 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 2</span> <small>2,8 Mo</small></a>
+          </div>
+          </div>
+        </article>
+        <article class="carte" id="g3">
+          <div class="couv-cadre"><span class="badge">DÉBUTANT</span><img src="images/Guide-Manor-Lords-03-15-erreurs.jpg" alt="Couverture du guide 3 : un paysan devant un champ en automne" width="620" height="877" loading="lazy"><span class="numero-rond">3</span></div>
+          <div class="carte-corps">
+            <h4>Les 15 erreurs de débutant</h4>
+            <p class="resume">Les reconnaître, les éviter, et les rattraper quand elles sont déjà faites.</p>
+            <ul class="infos"><li>16 pages</li><li>Version 0.8.117</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-03-15-erreurs.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 3 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-03-15-erreurs.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 3</span> <small>2,6 Mo</small></a>
+          </div>
+          </div>
+        </article>
+        <article class="carte" id="g4">
+          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-04-jeu-et-ecran.jpg" alt="Couverture du guide 4 : une vallée avec un village et des champs" width="620" height="877" loading="lazy"><span class="numero-rond">4</span></div>
+          <div class="carte-corps">
+            <h4>Comprendre le jeu et l’écran</h4>
+            <p class="resume">Pour qui ouvre Manor Lords pour la première fois : quoi regarder, où cliquer, quelles touches.</p>
+            <ul class="infos"><li>20 pages</li><li>Version 0.8.117</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 4 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-04-jeu-et-ecran.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 4</span> <small>3,1 Mo</small></a>
+          </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 🏠 LA VIE DU VILLAGE -->
+    <div class="famille" id="village">
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🏠</span> La vie du village</h3><span class="compte">4 à venir</span></div>
+      <ol class="a-venir">
         <li><b>5</b>Les habitants, les maisons et l’approbation</li>
         <li><b>6</b>La nourriture et les boissons</li>
         <li><b>7</b>Les chaînes de production</li>
         <li><b>8</b>Tracer son village : parcelles, routes et marché</li>
       </ol>
     </div>
-  </section>
 
-  <!-- ===== 🌾 LA TERRE ET LES RESSOURCES ===== -->
-  <section class="famille" id="terre" aria-labelledby="t-terre">
-    <h2 class="section-titre" id="t-terre"><span class="emoji" aria-hidden="true">🌾</span>La terre et les ressources</h2>
-    <p class="section-sous">Les champs, les animaux, la forêt et les mines</p>
-    <div class="grille">
-      <article class="carte">
-        <div class="couv-cadre"><img class="couv" src="images/Guide-Manor-Lords-09-culture.jpg" alt="Couverture du guide 9 : des moutons près d’un moulin à vent" width="620" height="877" loading="lazy"></div>
-        <div class="carte-corps">
-          <p class="numero">GUIDE 9</p>
-          <h3>La culture</h3>
-          <p class="resume">Les graines, la ferme, les champs, le fumier, les potagers et les vergers.</p>
-          <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li></ul>
-          <span class="bouton bientot">Bientôt disponible</span>
-        </div>
-      </article>
-    </div>
-    <div class="a-venir">
-      <h3>À VENIR</h3>
-      <ol>
+    <!-- 🌾 LA TERRE ET LES RESSOURCES -->
+    <div class="famille" id="terre">
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🌾</span> La terre et les ressources</h3><span class="compte">1 bientôt · 4 à venir</span></div>
+      <div class="grille">
+        <article class="carte">
+          <div class="couv-cadre"><span class="badge bientot">BIENTÔT</span><img src="images/Guide-Manor-Lords-09-culture.jpg" alt="Couverture du guide 9 : des moutons près d’un moulin à vent" width="620" height="877" loading="lazy"><span class="numero-rond">9</span></div>
+          <div class="carte-corps">
+            <h4>La culture</h4>
+            <p class="resume">Les graines, la ferme, les champs, le fumier, les potagers et les vergers.</p>
+            <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li></ul>
+            <span class="bouton bientot">Bientôt disponible</span>
+          </div>
+        </article>
+      </div>
+      <ol class="a-venir">
         <li><b>10</b>Potagers, vergers et ruchers</li>
         <li><b>11</b>L’élevage</li>
         <li><b>12</b>La forêt par secteurs</li>
         <li><b>13</b>Mines, pierre, argile, fer et sel</li>
       </ol>
     </div>
-  </section>
 
-  <!-- ===== 💰 FAIRE GRANDIR SON DOMAINE ===== -->
-  <section class="famille" id="domaine" aria-labelledby="t-domaine">
-    <h2 class="section-titre" id="t-domaine"><span class="emoji" aria-hidden="true">💰</span>Faire grandir son domaine</h2>
-    <p class="section-sous">Le commerce, le manoir, l’influence et les nouvelles régions</p>
-    <div class="grille">
-      <article class="carte">
-        <div class="couv-cadre"><img class="couv" src="images/Guide-Manor-Lords-17-conquete.jpg" alt="Couverture du guide 17 : une troupe de soldats avec leurs boucliers" width="620" height="877" loading="lazy"></div>
-        <div class="carte-corps">
-          <p class="numero">GUIDE 17</p>
-          <h3>La conquête</h3>
-          <p class="resume">Prendre un territoire : gagner l’influence, revendiquer, combattre et garder.</p>
-          <ul class="infos"><li>26 pages</li><li>Version 0.8.117</li></ul>
-          <span class="bouton bientot">Bientôt disponible</span>
-        </div>
-      </article>
-    </div>
-    <div class="a-venir">
-      <h3>À VENIR</h3>
-      <ol>
+    <!-- 💰 FAIRE GRANDIR SON DOMAINE -->
+    <div class="famille" id="domaine">
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">💰</span> Faire grandir son domaine</h3><span class="compte">1 bientôt · 4 à venir</span></div>
+      <div class="grille">
+        <article class="carte">
+          <div class="couv-cadre"><span class="badge bientot">BIENTÔT</span><img src="images/Guide-Manor-Lords-17-conquete.jpg" alt="Couverture du guide 17 : une troupe de soldats avec leurs boucliers" width="620" height="877" loading="lazy"><span class="numero-rond">17</span></div>
+          <div class="carte-corps">
+            <h4>La conquête</h4>
+            <p class="resume">Prendre un territoire : gagner l’influence, revendiquer, combattre et garder.</p>
+            <ul class="infos"><li>26 pages</li><li>Version 0.8.117</li></ul>
+            <span class="bouton bientot">Bientôt disponible</span>
+          </div>
+        </article>
+      </div>
+      <ol class="a-venir">
         <li><b>14</b>Le commerce et l’argent</li>
         <li><b>15</b>Le développement et les bonus</li>
         <li><b>16</b>Le manoir, les impôts et l’influence</li>
         <li><b>18</b>Gérer plusieurs régions</li>
       </ol>
     </div>
-  </section>
 
-  <!-- ===== ⚔️ LA GUERRE ===== -->
-  <section class="famille" id="guerre" aria-labelledby="t-guerre">
-    <h2 class="section-titre" id="t-guerre"><span class="emoji" aria-hidden="true">⚔️</span>La guerre</h2>
-    <p class="section-sous">L’armée, les bandits et les batailles</p>
-    <div class="a-venir">
-      <h3>À VENIR</h3>
-      <ol>
+    <!-- ⚔️ LA GUERRE -->
+    <div class="famille" id="guerre">
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">⚔️</span> La guerre</h3><span class="compte">3 à venir</span></div>
+      <ol class="a-venir">
         <li><b>19</b>L’armée : milice, armes et mercenaires</li>
         <li><b>20</b>Les bandits</li>
         <li><b>21</b>Les batailles : tactiques et terrain</li>
       </ol>
     </div>
-  </section>
 
-  <!-- ===== 📚 LES RÉFÉRENCES ===== -->
-  <section class="famille" id="references" aria-labelledby="t-references">
-    <h2 class="section-titre" id="t-references"><span class="emoji" aria-hidden="true">📚</span>Les références</h2>
-    <p class="section-sous">Les fiches à garder sous la main</p>
-    <div class="a-venir">
-      <h3>À VENIR</h3>
-      <ol>
+    <!-- 📚 LES RÉFÉRENCES -->
+    <div class="famille" id="references">
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">📚</span> Les références</h3><span class="compte">4 à venir</span></div>
+      <ol class="a-venir">
         <li><b>22</b>Tous les bâtiments, fiche par fiche</li>
         <li><b>23</b>Les stratégies et parties types</li>
         <li><b>24</b>Les problèmes fréquents</li>
         <li><b>25</b>Les touches du clavier</li>
       </ol>
     </div>
+
+    <!-- 🎯 LES TECHNIQUES DE JEU -->
+    <div class="famille" id="techniques">
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🎯</span> Les techniques de jeu</h3><span class="compte">1 guide prêt</span></div>
+      <div class="grille">
+        <article class="carte">
+          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-26-techniques-de-jeu.jpg" alt="Couverture du guide 26 : un village entouré de champs et de forêts" width="620" height="877" loading="lazy"><span class="numero-rond">26</span></div>
+          <div class="carte-corps">
+            <h4>Les techniques de jeu</h4>
+            <p class="resume">Les trucs et astuces qui font la différence : tenir deux ans, puis s’enrichir.</p>
+            <ul class="infos"><li>8 pages</li><li>Version 0.8.117</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> du guide 26 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> du guide 26</span> <small>1,2 Mo</small></a>
+          </div>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <!-- ===== 🎯 LES TECHNIQUES DE JEU ===== -->
-  <section class="famille" id="techniques" aria-labelledby="t-techniques">
-    <h2 class="section-titre" id="t-techniques"><span class="emoji" aria-hidden="true">🎯</span>Les techniques de jeu</h2>
-    <p class="section-sous">Les trucs et astuces des joueurs</p>
-    <div class="grille">
-      <article class="carte">
-        <div class="couv-cadre"><img class="couv" src="images/Guide-Manor-Lords-26-techniques-de-jeu.jpg" alt="Couverture du guide 26 : un village entouré de champs et de forêts" width="620" height="877" loading="lazy"></div>
-        <div class="carte-corps">
-          <p class="numero">GUIDE 26</p>
-          <h3>Les techniques de jeu</h3>
-          <p class="resume">Les trucs et astuces qui font la différence : tenir deux ans, puis s’enrichir.</p>
-          <ul class="infos"><li>8 pages</li><li>Version 0.8.117</li></ul>
-          <a class="bouton" href="guides/Guide-Manor-Lords-26-techniques-de-jeu.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger le PDF<span class="cache"> du guide 26 (1,2 Mo)</span></a>
+  <!-- ================= LISTE + À PROPOS ================= -->
+  <div class="duo">
+    <section class="panneau" aria-labelledby="t-liste">
+      <div class="liste">
+        <img src="images/Liste-des-guides-Manor-Lords.jpg" alt="Couverture de la liste des guides" width="620" height="877" loading="lazy">
+        <div>
+          <p class="petit-titre">LA LISTE DES GUIDES</p>
+          <h2 id="t-liste">Toute la série, dans l’ordre</h2>
+          <p>Les 26 guides prévus, avec ceux qui sont déjà prêts. 2 pages à imprimer.</p>
+          <div class="deux-boutons">
+            <a class="bouton" href="guides/Liste-des-guides-Manor-Lords.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> la liste des guides (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Liste-des-guides-Manor-Lords.pdf" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> la liste des guides</span> <small>0,8 Mo</small></a>
+          </div>
         </div>
-      </article>
-    </div>
-  </section>
+      </div>
+    </section>
+    <section class="panneau apropos" id="apropos" aria-labelledby="t-apropos">
+      <div class="sceau"><img src="images/icone-180.png" alt="" width="180" height="180"></div>
+      <p class="petit-titre">À PROPOS</p>
+      <h2 id="t-apropos">Hitmano</h2>
+      <blockquote>Joueur passionné de Manor Lords, j’écris les guides que j’aurais aimé lire à mes débuts. Chaque guide cite ses sources, signale ce qui reste à vérifier en jeu, et suit les mises à jour du jeu.</blockquote>
+      <p class="signe">— HITMANO</p>
+    </section>
+  </div>
 
-  <!-- ===== LA LISTE DES GUIDES ===== -->
-  <section class="bandeau-liste" aria-labelledby="t-liste">
-    <img src="images/Liste-des-guides-Manor-Lords.jpg" alt="Couverture de la liste des guides" width="620" height="877" loading="lazy">
-    <div>
-      <p class="numero">LA LISTE DES GUIDES</p>
-      <h2 id="t-liste">Toute la série, dans l’ordre</h2>
-      <p>Les 26 guides prévus, avec ceux qui sont déjà prêts. 2 pages.</p>
+  <!-- ================= PROPOSEZ VOS IDÉES ================= -->
+  <section class="idees" id="idees" aria-labelledby="t-idees">
+    <div class="idees-texte">
+      <p class="petit-titre">LA BOÎTE À IDÉES</p>
+      <h2 id="t-idees"><span class="emoji" aria-hidden="true">💡</span> Proposez vos idées</h2>
+      <p>Un guide qui manque, une erreur repérée, une astuce à partager&nbsp;? Écris-la ici : chaque idée est lue.</p>
+      <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> On ne te demande pas d’adresse mail. Ton idée sert seulement à améliorer les guides.</p>
     </div>
-    <a class="bouton" href="guides/Liste-des-guides-Manor-Lords.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger le PDF<span class="cache"> de la liste des guides (0,8 Mo)</span></a>
+    <!-- Formulaire : à relier à un service gratuit (voir LISEZMOI-site.md). Tant que l’adresse contient A-RELIER, rien n’est envoyé. -->
+    <form class="fiche" id="fiche-idee" action="https://formspree.io/f/A-RELIER" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="Nouvelle idée pour les guides Manor Lords">
+      <div class="piege" aria-hidden="true">
+        <label for="site-web">Ne pas remplir ce champ</label>
+        <input type="text" id="site-web" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+      <label for="pseudo">Ton pseudo <span class="facultatif">(facultatif)</span></label>
+      <input type="text" id="pseudo" name="pseudo" maxlength="40" autocomplete="nickname" placeholder="Par exemple : Seigneur de Bohême">
+      <label for="idee">Ton idée</label>
+      <textarea id="idee" name="idee" required minlength="5" maxlength="2000" rows="5" placeholder="Écris ton idée, ta question ou l’erreur repérée…"></textarea>
+      <button class="bouton" type="submit">Envoyer</button>
+      <p class="message" id="message-fiche" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
 </main>
 
+<!-- ================= PIED DE PAGE ================= -->
 <footer>
-  <p class="mention">Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse.</p>
-  <p>Ces guides ne sont pas liés à Slavic Magic ni à Hooded Horse. Les images du jeu restent à leurs auteurs ; chaque image est signée dans les guides.</p>
-  <p>Guides écrits par Hitmano · gratuits · novembre 2026</p>
+  <div class="pied">
+    <div>
+      <a class="marque" href="#"><img src="images/icone-32.png" alt="" width="32" height="32">LES GUIDES MANOR LORDS</a>
+      <p>Des guides de joueur gratuits, en français, écrits par Hitmano. À lire à l’écran ou à imprimer.</p>
+    </div>
+    <div>
+      <h2>Commencer</h2>
+      <ul>
+        <li><a href="#commencer">Par où commencer&nbsp;?</a></li>
+        <li><a href="#g1">La première année</a></li>
+        <li><a href="#g2">Le premier hiver</a></li>
+        <li><a href="#g3">Les 15 erreurs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Les familles</h2>
+      <ul>
+        <li><a href="#debuter">Débuter</a></li>
+        <li><a href="#terre">La terre</a></li>
+        <li><a href="#domaine">Le domaine</a></li>
+        <li><a href="#techniques">Les techniques</a></li>
+        <li><a href="#idees">Proposez vos idées</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mentions">
+    <p class="mention">Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse.</p>
+    <p>Ces guides ne sont pas liés à Slavic Magic ni à Hooded Horse. Les images du jeu restent à leurs auteurs ; chaque image est signée dans les guides.</p>
+    <p>© 2026 Hitmano · guides gratuits · à jour pour la version 0.8.117</p>
+  </div>
 </footer>
 
+<script>
+/* Boîte à idées : envoi par le service relié (voir LISEZMOI-site.md). Tant que l’adresse contient A-RELIER, rien ne part. */
+(function(){
+  var f=document.getElementById("fiche-idee"), m=document.getElementById("message-fiche");
+  if(!f) return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(f.action.indexOf("A-RELIER")!==-1){ m.textContent="La boîte à idées n’est pas encore ouverte. Reviens bientôt !"; return; }
+    if(f.querySelector("[name=_gotcha]").value){ return; }
+    var b=f.querySelector("button"); b.disabled=true; m.textContent="Envoi en cours…";
+    fetch(f.action,{method:"POST",body:new FormData(f),headers:{"Accept":"application/json"}})
+      .then(function(r){ if(!r.ok) throw 0; f.reset(); m.textContent="Merci ! Ton idée est bien arrivée."; })
+      .catch(function(){ m.textContent="L’envoi n’a pas marché. Réessaie un peu plus tard."; })
+      .then(function(){ b.disabled=false; });
+  });
+})();
+</script>
 </body>
 </html>
