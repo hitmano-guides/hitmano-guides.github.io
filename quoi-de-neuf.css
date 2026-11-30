@@ -26,8 +26,7 @@
 @media (max-width:980px){ .nouvelles{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:760px){ .ailleurs li{grid-template-columns:44px 1fr} .ailleurs .rond-or{width:44px;height:44px} }
 
-/* Bouton « Rejoins le Discord » (en haut et en bas). Caché tant que le lien n'est pas mis :
-   pour l'activer, mettre le lien dans href (à la place de « # »), retirer data-lien et l'attribut data-discord-attente (2 endroits). */
+/* Bouton « Rejoins le Discord » (en haut et en bas), lien donné le 30/11/2026.
 [data-discord-attente]{display:none!important}
 .discord-haut{display:flex;justify-content:center;margin-top:16px}
 .bouton-discord{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;
