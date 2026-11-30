@@ -25,3 +25,16 @@
 
 @media (max-width:980px){ .nouvelles{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:760px){ .ailleurs li{grid-template-columns:44px 1fr} .ailleurs .rond-or{width:44px;height:44px} }
+
+/* Bouton « Rejoins le Discord » (en haut et en bas). Caché tant que le lien n'est pas mis :
+   pour l'activer, mettre le lien dans href (à la place de « # »), retirer data-lien et l'attribut data-discord-attente (2 endroits). */
+[data-discord-attente]{display:none!important}
+.discord-haut{display:flex;justify-content:center;margin-top:16px}
+.bouton-discord{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;
+  font-family:var(--titre);font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;color:var(--or-pale);
+  background:rgba(11,8,6,.55);border:1px solid var(--or);box-shadow:0 0 18px rgba(217,171,82,.25);transition:background .2s,box-shadow .2s}
+.bouton-discord:hover{background:rgba(155,54,34,.45);box-shadow:0 0 26px rgba(217,171,82,.45)}
+.bouton-discord:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
+.bouton-discord svg{width:20px;height:20px;flex:none}
+.bouton-discord.dc-bas{margin-top:16px}
+@media (max-width:760px){ .discord-haut .bouton-discord{width:100%;max-width:320px} }
