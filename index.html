@@ -624,7 +624,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
       <p>Un guide qui manque, une erreur repérée, une astuce à partager&nbsp;? Écris-le ici&nbsp;: chaque idée est lue.</p>
       <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> On ne te demande pas d’adresse mail. Ton idée sert seulement à améliorer les guides.</p>
     </div>
-    <!-- Formulaire : à relier à un service gratuit (voir LISEZMOI-site.md). Tant que l’adresse contient A-RELIER, rien n’est envoyé. -->
+    <!-- Formulaire : à relier à un service gratuit. Tant que l’adresse contient A-RELIER, rien n’est envoyé. -->
     <form class="fiche" id="fiche-idee" action="https://formspree.io/f/A-RELIER" method="POST" accept-charset="UTF-8">
       <input type="hidden" name="_subject" value="Nouvelle idée pour les guides Manor Lords">
       <div class="piege" aria-hidden="true">
@@ -677,7 +677,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
 </footer>
 
 <script>
-/* Boîte à idées : envoi par le service relié (voir LISEZMOI-site.md). Tant que l’adresse contient A-RELIER, rien ne part. */
+/* Boîte à idées : envoi par le service relié. Tant que l’adresse contient A-RELIER, rien ne part. */
 (function(){
   var f=document.getElementById("fiche-idee"), m=document.getElementById("message-fiche");
   if(!f) return;
