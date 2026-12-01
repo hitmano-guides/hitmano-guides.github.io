@@ -40,3 +40,22 @@
 /* Famille de 5 guides prêts ou plus (Débuter, 01/12/2026) : rangées de 3 cartes, jamais une carte seule. */
 @media (min-width:1100px){ main .famille .grille:has(> :nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (min-width:761px) and (max-width:1099px){ main .famille .grille:has(> :nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* Cartes des guides (01/12/2026, oui de Solo 22:01) : même cadrage « scène seule » partout,
+   le niveau + « Nouveau » côte à côte, et la pastille du numéro sur toutes les cartes. */
+main .famille .carte .couv-cadre img.cg-scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transform:none}
+main .famille .carte:hover .couv-cadre img.cg-scene{transform:scale(1.04)}
+main .famille .carte .numero-rond{display:grid}
+.cg-etiquettes{position:absolute;z-index:2;left:16px;right:84px;bottom:14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px}
+.cg-etiquettes .badge{position:static}
+
+/* Parcours « Par où commencer ? » en 7 étapes (01/12/2026) */
+@media (min-width:1101px){
+  .parcours.cg-sept{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .parcours.cg-sept::before{left:7%;right:7%}
+  .parcours.cg-sept li{padding:0 8px}
+  .parcours.cg-sept a{font-size:17px}
+  .parcours.cg-sept p{font-size:15.5px}
+}
+.parcours p a.cg-lien{font-family:inherit;font-size:inherit;font-weight:700;color:var(--or-pale);display:inline;text-decoration:underline;text-underline-offset:3px}
+.parcours .cg-et{color:var(--gris);font-size:16px;margin:0 4px}

@@ -303,7 +303,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
 @media (min-width:761px) and (max-width:1100px){ .parcours{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px} .parcours::before{display:none} }
 </style>
 <link rel="stylesheet" href="v4/v4.css">
-<link rel="stylesheet" href="quoi-de-neuf.css">
+<link rel="stylesheet" href="quoi-de-neuf.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -356,12 +356,14 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
       <h2 id="t-commencer">Par où commencer&nbsp;?</h2>
       <p>Suis les guides dans cet ordre, du premier lancement du jeu à ton village qui prospère.</p>
     </div>
-    <ol class="parcours">
-      <li><div class="rond">1</div><div><span class="quand">AVANT DE JOUER</span><a href="#g5">Comprendre le jeu et l’écran</a><p>Ce que tu vois à l’écran, où cliquer et quelles touches utiliser.</p></div></li>
-      <li><div class="rond">2</div><div><span class="quand">PRINTEMPS ET ÉTÉ</span><a href="#g1">Bien démarrer sa première année</a><p>Quoi construire en premier, et dans quel ordre.</p></div></li>
-      <li><div class="rond">3</div><div><span class="quand">AUTOMNE ET HIVER</span><a href="#g2">Passer son premier hiver&nbsp;: les bases</a><p>Du bois, des réserves et des maisons pour ne perdre personne.</p></div></li>
-      <li><div class="rond">4</div><div><span class="quand">TOUTE L’ANNÉE</span><a href="#g4">Les 15 erreurs de débutant</a><p>Les repérer à temps, ou les rattraper.</p></div></li>
-      <li><div class="rond">5</div><div><span class="quand">POUR ALLER PLUS LOIN</span><a href="#techniques">Les techniques de jeu</a><p>Les astuces pour tenir deux ans, puis faire grandir ton domaine.</p></div></li>
+    <ol class="parcours cg-sept">
+      <li><div class="rond">1</div><div><span class="quand">AVANT DE JOUER</span><a href="#g6">Choisir sa partie</a><p>Réglages, carte, emplacement et origine&nbsp;: les bons choix avant la première maison.</p></div></li>
+      <li><div class="rond">2</div><div><span class="quand">LES PREMIÈRES MINUTES</span><a href="#g5">Comprendre le jeu et l’écran</a><p>Ce que tu vois à l’écran, où cliquer et quelles touches utiliser.</p></div></li>
+      <li><div class="rond">3</div><div><span class="quand">PRINTEMPS ET ÉTÉ</span><a href="#g1">Bien démarrer sa première année</a><p>Quoi construire en premier, et dans quel ordre.</p></div></li>
+      <li><div class="rond">4</div><div><span class="quand">AUTOMNE ET HIVER</span><a href="#g2">Passer son premier hiver&nbsp;: les bases</a><p>Du bois, des réserves et des maisons pour ne perdre personne. En mode difficile&nbsp;: <a class="cg-lien" href="#g3">guide&nbsp;3</a>.</p></div></li>
+      <li><div class="rond">5</div><div><span class="quand">TOUTE L’ANNÉE</span><a href="#g4">Les 15 erreurs de débutant</a><p>Les repérer à temps, ou les rattraper.</p></div></li>
+      <li><div class="rond">6</div><div><span class="quand">QUAND LE VILLAGE GRANDIT</span><a href="#g12">Les ateliers</a><span class="cg-et">et</span><a href="#g16">La culture</a><p>Produire plus avec les mêmes familles, et bien nourrir ses champs.</p></div></li>
+      <li><div class="rond">7</div><div><span class="quand">POUR ALLER PLUS LOIN</span><a href="#g35">Les techniques de jeu</a><p>Les astuces pour tenir deux ans, puis faire grandir ton domaine.</p></div></li>
     </ol>
   </section>
 
@@ -401,7 +403,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
       <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🌱</span> Pour débuter</h3><span class="compte">6 guides prêts</span></div>
       <div class="grille">
         <article class="carte" id="g1">
-          <div class="couv-cadre"><span class="badge">DÉBUTANT</span><img src="images/Guide-Manor-Lords-01-premiere-annee.jpg?v=2" alt="Couverture du guide 1 : un jeune village de chaumières au bord des champs, au printemps" width="620" height="877" loading="lazy"><span class="numero-rond">1</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-01-premiere-annee-carte.jpg" alt="Couverture du guide 1 : un jeune village de chaumières au bord des champs, au printemps" width="800" height="555" loading="lazy"><span class="numero-rond">1</span></div>
           <div class="carte-corps">
             <h4>Bien démarrer sa première année</h4>
             <p class="resume">De tes cinq premières familles à ton premier hiver passé : quoi faire, dans quel ordre, et pourquoi.</p>
@@ -413,7 +415,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
           </div>
         </article>
         <article class="carte" id="g2">
-          <div class="couv-cadre"><span class="badge">DÉBUTANT</span><img src="images/Guide-Manor-Lords-02-premier-hiver.jpg?v=2" alt="Couverture du guide 2 : des villageois rentrent le bois avant l’hiver, sous les premiers flocons" width="620" height="877" loading="lazy"><span class="numero-rond">2</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-02-premier-hiver-carte.jpg" alt="Couverture du guide 2 : des villageois rentrent le bois avant l’hiver, sous les premiers flocons" width="800" height="555" loading="lazy"><span class="numero-rond">2</span></div>
           <div class="carte-corps">
             <h4>Passer son premier hiver&nbsp;: les bases</h4>
             <p class="resume">Se chauffer, manger et ne perdre personne : quoi préparer, combien, et quand.</p>
@@ -425,7 +427,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
           </div>
         </article>
         <article class="carte" id="g3">
-          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-03-hiver-difficile.jpg?v=3" alt="Couverture du guide 3 : un hameau sous la neige, des villageois tirent du bois avec un bœuf" width="620" height="877" loading="lazy"><span class="numero-rond">3</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-03-hiver-difficile-carte.jpg" alt="Couverture du guide 3 : un hameau sous la neige, des villageois tirent du bois avec un bœuf" width="800" height="555" loading="lazy"><span class="numero-rond">3</span></div>
           <div class="carte-corps">
             <h4>Passer son premier hiver&nbsp;: en mode difficile</h4>
             <p class="resume">La partie commence dans la neige&nbsp;: quoi faire d’abord, et comment atteindre le printemps.</p>
@@ -437,7 +439,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
           </div>
         </article>
         <article class="carte" id="g4">
-          <div class="couv-cadre"><span class="badge">DÉBUTANT</span><img src="images/Guide-Manor-Lords-04-15-erreurs.jpg?v=2" alt="Couverture du guide 4 : un hameau sous un ciel gris, un chemin boueux et un enclos" width="620" height="877" loading="lazy"><span class="numero-rond">4</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-04-15-erreurs-carte.jpg" alt="Couverture du guide 4 : un hameau sous un ciel gris, un chemin boueux et un enclos" width="800" height="555" loading="lazy"><span class="numero-rond">4</span></div>
           <div class="carte-corps">
             <h4>Les 15 erreurs de débutant</h4>
             <p class="resume">Les reconnaître, les éviter, et les rattraper quand elles sont déjà faites.</p>
@@ -449,7 +451,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
           </div>
         </article>
         <article class="carte" id="g5">
-          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-05-jeu-et-ecran.jpg?v=2" alt="Couverture du guide 5 : un village et ses champs vus de haut, comme dans le jeu" width="620" height="877" loading="lazy"><span class="numero-rond">5</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-05-jeu-et-ecran-carte.jpg" alt="Couverture du guide 5 : un village et ses champs vus de haut, comme dans le jeu" width="800" height="555" loading="lazy"><span class="numero-rond">5</span></div>
           <div class="carte-corps">
             <h4>Comprendre le jeu et l’écran</h4>
             <p class="resume">Pour qui ouvre Manor Lords pour la première fois : quoi regarder, où cliquer, quelles touches.</p>
@@ -461,7 +463,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
           </div>
         </article>
         <article class="carte" id="g6">
-          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-06-choisir-sa-partie.jpg?v=3" alt="Couverture du guide 6 : une famille et sa charrette regardent une vallée où s’installer" width="620" height="877" loading="lazy"><span class="numero-rond">6</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-06-choisir-sa-partie-carte.jpg" alt="Couverture du guide 6 : une famille et sa charrette regardent une vallée où s’installer" width="800" height="555" loading="lazy"><span class="numero-rond">6</span></div>
           <div class="carte-corps">
             <h4>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</h4>
             <p class="resume">Les bons choix à faire avant de poser la première maison.</p>
@@ -480,7 +482,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
       <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🏠</span> La vie du village</h3><span class="compte">1 guide prêt · 8 à venir</span></div>
       <div class="grille">
         <article class="carte" id="g12">
-          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-12-atelier-efficace.jpg?v=2" alt="Couverture du guide 12 : un quartier d’ateliers, avec une forge, des étals et des charrettes" width="620" height="877" loading="lazy"><span class="numero-rond">12</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-12-atelier-efficace-carte.jpg" alt="Couverture du guide 12 : un quartier d’ateliers, avec une forge, des étals et des charrettes" width="800" height="555" loading="lazy"><span class="numero-rond">12</span></div>
           <div class="carte-corps">
             <h4>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</h4>
             <p class="resume">Produire plus avec les mêmes familles&nbsp;: mesurer, calculer, placer, régler.</p>
@@ -509,7 +511,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
       <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🌾</span> La terre et les ressources</h3><span class="compte">1 guide prêt · 5 à venir</span></div>
       <div class="grille">
         <article class="carte" id="g16">
-          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-16-culture.jpg?v=2" alt="Couverture du guide 16 : des paysans labourent et moissonnent autour d’une ferme" width="620" height="877" loading="lazy"><span class="numero-rond">16</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-16-culture-carte.jpg" alt="Couverture du guide 16 : des paysans labourent et moissonnent autour d’une ferme" width="800" height="555" loading="lazy"><span class="numero-rond">16</span></div>
           <div class="carte-corps">
             <h4>La culture&nbsp;: champs, graines, fertilité, fumier</h4>
             <p class="resume">Les graines, la ferme, les champs, la fertilité et le fumier.</p>
@@ -535,7 +537,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
       <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">💰</span> Faire grandir son domaine</h3><span class="compte">1 guide prêt · 5 à venir</span></div>
       <div class="grille">
         <article class="carte" id="g26">
-          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-26-conquete.jpg?v=2" alt="Couverture du guide 26 : une troupe en marche sur un chemin, derrière une charrette" width="620" height="877" loading="lazy"><span class="numero-rond">26</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">AVANCÉ</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-26-conquete-carte.jpg" alt="Couverture du guide 26 : une troupe en marche sur un chemin, derrière une charrette" width="800" height="555" loading="lazy"><span class="numero-rond">26</span></div>
           <div class="carte-corps">
             <h4>La conquête&nbsp;: prendre un territoire</h4>
             <p class="resume">Prendre un territoire : gagner l’influence, revendiquer, combattre et garder.</p>
@@ -582,7 +584,7 @@ html,body{overflow-x:clip}                                   /* plus de glisseme
       <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🎯</span> Les techniques de jeu</h3><span class="compte">1 guide prêt · 7 à venir</span></div>
       <div class="grille">
         <article class="carte" id="g35">
-          <div class="couv-cadre"><span class="badge nouveau">NOUVEAU</span><img src="images/Guide-Manor-Lords-35-techniques-de-jeu.jpg?v=2" alt="Couverture du guide 35 : un village avec ses étals de marché, ses granges et ses champs" width="620" height="877" loading="lazy"><span class="numero-rond">35</span></div>
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-35-techniques-de-jeu-carte.jpg" alt="Couverture du guide 35 : un village avec ses étals de marché, ses granges et ses champs" width="800" height="555" loading="lazy"><span class="numero-rond">35</span></div>
           <div class="carte-corps">
             <h4>Les techniques de jeu&nbsp;: trucs et astuces</h4>
             <p class="resume">Les trucs et astuces qui font la différence&nbsp;: tenir deux ans, puis faire grandir ton domaine.</p>
