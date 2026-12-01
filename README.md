@@ -24,6 +24,7 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | 🌱 | **4 · Les 15 erreurs de débutant** | 16 | [Lire en ligne](guides/Guide-Manor-Lords-04-15-erreurs.pdf) | [Télécharger](guides/Guide-Manor-Lords-04-15-erreurs.pdf) |
 | 🌱 | **5 · Comprendre le jeu et l’écran** | 20 | [Lire en ligne](guides/Guide-Manor-Lords-05-jeu-et-ecran.pdf) | [Télécharger](guides/Guide-Manor-Lords-05-jeu-et-ecran.pdf) |
 | 🌱 | **6 · Choisir sa partie : réglages, carte, emplacement, origine** (nouvelle version) | 33 | [Lire en ligne](guides/Guide-Manor-Lords-06-choisir-sa-partie.pdf) | [Télécharger](guides/Guide-Manor-Lords-06-choisir-sa-partie.pdf) |
+| 🏠 | **7 · Les habitants, les maisons et l’approbation** | 29 | [Lire en ligne](guides/Guide-Manor-Lords-07-habitants-maisons-approbation.pdf) | [Télécharger](guides/Guide-Manor-Lords-07-habitants-maisons-approbation.pdf) |
 | 🏠 | **12 · Les ateliers : rendre un atelier le plus efficace possible** | 30 | [Lire en ligne](guides/Guide-Manor-Lords-12-atelier-efficace.pdf) | [Télécharger](guides/Guide-Manor-Lords-12-atelier-efficace.pdf) |
 | 🌾 | **16 · La culture : champs, graines, fertilité, fumier** | 23 | [Lire en ligne](guides/Guide-Manor-Lords-16-culture.pdf) | [Télécharger](guides/Guide-Manor-Lords-16-culture.pdf) |
 | 💰 | **26 · La conquête : prendre un territoire** | 26 | [Lire en ligne](guides/Guide-Manor-Lords-26-conquete.pdf) | [Télécharger](guides/Guide-Manor-Lords-26-conquete.pdf) |
