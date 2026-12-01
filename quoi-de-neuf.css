@@ -36,3 +36,6 @@
 .bouton-discord svg{width:20px;height:20px;flex:none}
 .bouton-discord.dc-bas{margin-top:16px}
 @media (max-width:760px){ .discord-haut .bouton-discord{width:100%;max-width:320px} }
+
+/* Famille de 5 guides prêts (Débuter, 01/12/2026) : 3 + 2 au lieu de 4 + 1 carte seule. */
+@media (min-width:761px){ main .famille .grille:has(> :nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))} }
