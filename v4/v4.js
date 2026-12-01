@@ -106,6 +106,6 @@
     }
     boite.querySelectorAll(".feuille").forEach(function(a){ a.addEventListener("mouseenter",recale); a.addEventListener("focus",recale); });
     var compte=document.getElementById("serie-compte");
-    if(compte) compte.innerHTML="<b>"+pretes+"</b> feuilles dorées · <b>"+bientot+"</b> bientôt · <b>"+total+"</b> en tout";
+    if(compte) compte.innerHTML="<b>"+pretes+"</b> feuilles dorées · "+(bientot?"<b>"+bientot+"</b> bientôt · ":"")+"<b>"+total+"</b> en tout";
   }
 })();
