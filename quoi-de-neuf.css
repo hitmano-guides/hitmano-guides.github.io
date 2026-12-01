@@ -56,3 +56,4 @@ main .famille .carte .numero-rond{display:grid}
 }
 .parcours p a.cg-lien{font-family:inherit;font-size:inherit;font-weight:700;color:var(--or-pale);display:inline;text-decoration:underline;text-underline-offset:3px}
 .parcours .cg-et{color:var(--gris);font-size:16px;margin:0 4px}
+.parcours .cg-virgule{margin-left:0}
