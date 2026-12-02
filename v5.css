@@ -1,0 +1,149 @@
+/* =====================================================================
+   Les guides Manor Lords — v5 (maquette du 02/12/2026, projet 108).
+   Même concept que Déclic IA : un en-tête qui s'allume, puis un MENU où l'on vient piocher.
+   Toutes les classes nouvelles commencent par « v5- ».
+   ===================================================================== */
+
+/* ---------- L'en-tête : l'arbre de la V1 en pleine largeur, le feu, le titre ----------
+   Même thème que la V1 (classe .haut de base.css : voile, titre, devise, boutons, lucioles).
+   Seule différence : l'arbre est en 2 images (éteint / allumé) au lieu d'un fond CSS. */
+.v5-foyer{background:#000;isolation:isolate}
+.v5-foyer::before{z-index:1}                     /* le voile de la V1 passe au-dessus de l'arbre */
+.v5-arbre{position:absolute;inset:0;z-index:0;pointer-events:none}
+.v5-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 32%}
+/* Éteint : l'image provisoire est assombrie par le code (la vraie image « éteinte » n'aura plus besoin de ce filtre). */
+.v5-eteint{filter:grayscale(.8) sepia(.35) brightness(.2) contrast(1.25)}
+/* Allumé : la lumière part du feu (--fx, --fy) et s'étend avec --r (réglé par v5.js). */
+.v5-allume{opacity:0;
+  -webkit-mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,86%),#000 0,#000 calc(var(--r,0px) - 180px),transparent var(--r,0px));
+          mask-image:radial-gradient(circle at var(--fx,50%) var(--fy,86%),#000 0,#000 calc(var(--r,0px) - 180px),transparent var(--r,0px))}
+.v5-foyer.v5-feu .v5-allume{opacity:1}
+.v5-foyer.v5-vivant .v5-allume{animation:v5-souffle 7s ease-in-out infinite}
+@keyframes v5-souffle{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.16) saturate(1.1)}}
+
+/* les lucioles de la V1 : discrètes tant que le feu dort */
+.v5-foyer .lucioles{transition:opacity 1.5s}
+.v5-foyer:not(.v5-feu) .lucioles{opacity:.25}
+.v5-foyer .actions{margin-top:20px;align-items:center}
+.v5-foyer .actions .bouton-discord{min-height:50px}
+.v5-foyer h1{font-size:clamp(44px,min(9vw,11vh),112px)}
+.v5-foyer .devise{margin-top:12px}
+
+/* le bandeau des chiffres descend un peu : le feu se pose au-dessus, au pied de l'arbre */
+.v5-foyer + .chiffres{margin-top:18px}
+/* Pour que le noir de l'image du feu disparaisse sur l'arbre, le texte de l'en-tête ne forme pas de « bloc » à part :
+   chaque élément passe au-dessus du voile un par un, et le feu se mélange directement avec l'arbre. */
+.v5-foyer .haut-centre{z-index:auto;padding-bottom:var(--v5-bas,34vh)}
+.v5-foyer .haut-centre > *{position:relative;z-index:2}
+
+/* ---------- Le feu de camp réaliste, AU PIED de l'arbre ----------
+   La vidéo (16:9, telle quelle, sans son) quand on allume ; l'image fixe (telle quelle) avant, et en mouvement réduit.
+   v5.js règle la largeur du feu (--v5-s) et sa hauteur (--v5-y) sur la ligne des racines. Pas de « transform » : il couperait le mélange.
+   Aucun halo, aucun rond : le noir disparaît par le mode « écran », et chaque bord s'efface par un masque
+   très progressif qui arrive à zéro AVANT le bord (en bas, les pierres coupées au ras de la vidéo disparaissent en douceur).
+   Un léger contraste (affichage seulement) rend le sol sombre aussi noir que le fond, pour qu'aucune forme ne se devine. */
+.v5-feu-place{position:absolute;z-index:auto;width:var(--v5-s,400px);aspect-ratio:16/9;left:calc(50% - var(--v5-s,400px) / 2);top:var(--v5-y,auto);pointer-events:none}
+.v5-feu-img{position:absolute;z-index:2;mix-blend-mode:screen;opacity:.14;filter:brightness(.4) saturate(.6) contrast(1.25);transition:opacity 1.2s ease,filter 1.2s ease}
+/* l'image fixe est carrée : même largeur que la vidéo, calée pour que son cercle de pierres tombe au même endroit */
+.v5-feu-place img.v5-feu-img{left:0;width:100%;height:auto;aspect-ratio:1;top:calc(var(--v5-s,400px) * -.342);
+  -webkit-mask-image:radial-gradient(closest-side circle at 50% 50%,#000 0,#000 42%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.22) 84%,rgba(0,0,0,.06) 93%,transparent 100%);
+          mask-image:radial-gradient(closest-side circle at 50% 50%,#000 0,#000 42%,rgba(0,0,0,.82) 58%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.22) 84%,rgba(0,0,0,.06) 93%,transparent 100%)}
+/* les 2 vidéos (la même, 2 fois : l'une prend le relais de l'autre en fondu, pour que la boucle ne saute pas) */
+.v5-feu-place .v5-feu-video{inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity .9s linear;
+  -webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 0,#000 40%,rgba(0,0,0,.82) 57%,rgba(0,0,0,.5) 71%,rgba(0,0,0,.22) 83%,rgba(0,0,0,.06) 93%,transparent 100%);
+          mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 0,#000 40%,rgba(0,0,0,.82) 57%,rgba(0,0,0,.5) 71%,rgba(0,0,0,.22) 83%,rgba(0,0,0,.06) 93%,transparent 100%)}
+body.v5-feu .v5-feu-img{opacity:1;filter:brightness(1.04) contrast(1.25)}
+body.v5-feu .v5-feu-place.v5-video-ok .v5-feu-video{visibility:visible;opacity:0}
+body.v5-feu .v5-feu-place.v5-video-ok .v5-feu-video.v5-devant{opacity:1}
+body.v5-feu .v5-feu-place.v5-video-ok img.v5-feu-img{opacity:0}
+/* le scintillement (image fixe seulement) : seulement la luminosité, l'image n'est jamais déformée */
+body.v5-vivant img.v5-feu-img{animation:v5-scintille 3.1s steps(1,end) infinite}
+@keyframes v5-scintille{0%{filter:brightness(1.04) contrast(1.25)}12%{filter:brightness(1.11) contrast(1.25)}23%{filter:brightness(.98) contrast(1.25)}
+  37%{filter:brightness(1.14) contrast(1.25)}49%{filter:brightness(1.01) contrast(1.25)}61%{filter:brightness(1.09) contrast(1.25)}
+  74%{filter:brightness(.97) contrast(1.25)}88%{filter:brightness(1.12) contrast(1.25)}}
+
+/* le bouton « Allume le feu » */
+.v5-commande{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
+.v5-allumer{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 30px 0 24px;border-radius:999px;cursor:pointer;
+  font-family:var(--titre);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:#fff3dc;
+  background:radial-gradient(ellipse at 50% 120%,rgba(241,198,107,.5),transparent 60%),linear-gradient(180deg,#a8402a,var(--brique-fonce));
+  border:1px solid var(--or);box-shadow:0 0 0 4px rgba(217,171,82,.12),0 10px 26px rgba(0,0,0,.55);
+  transition:box-shadow .3s,filter .2s,background .4s}
+.v5-allumer svg{width:24px;height:24px;color:var(--or-vif);flex:none;filter:drop-shadow(0 0 6px rgba(241,198,107,.8))}
+.v5-allumer:hover{filter:brightness(1.1)}
+.v5-allumer:focus-visible{outline:3px solid var(--or-pale);outline-offset:4px}
+.v5-foyer:not(.v5-feu) .v5-allumer{animation:v5-appel 2.6s ease-in-out infinite}
+@keyframes v5-appel{0%,100%{box-shadow:0 0 0 4px rgba(217,171,82,.12),0 10px 26px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 9px rgba(217,171,82,.08),0 0 34px rgba(241,198,107,.45)}}
+.v5-foyer.v5-feu .v5-allumer{background:rgba(11,8,6,.55);color:var(--or-pale);border-color:var(--bord-fort)}
+.v5-legende{margin:0;font-style:italic;font-size:17.5px;color:var(--or-pale);max-width:64ch;text-shadow:0 2px 10px #000}
+
+/* ---------- Le menu à tuiles ---------- */
+#menu{scroll-margin-top:20px}
+.v5-menu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.v5-tuile a{position:relative;height:100%;display:flex;flex-direction:column;gap:4px;padding:20px 20px 18px;border-radius:14px;text-decoration:none;
+  color:var(--texte);background:linear-gradient(180deg,var(--carte2),var(--noir2));border:1px solid var(--bord);
+  transition:border-color .2s,transform .2s,box-shadow .2s}
+.v5-tuile a:hover,.v5-tuile a:focus-visible{border-color:var(--or);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 26px rgba(217,171,82,.14)}
+.v5-tuile a:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
+.v5-tuile .picto,.v5-tuile .emoji{width:34px;height:34px;font-size:28px;margin-bottom:6px}
+.v5-tuile b{font-family:var(--titre);font-size:18px;line-height:1.25;color:#fff3dc}
+.v5-tuile span:not(.v5-tuile-num):not(.emoji){font-size:16.5px;color:var(--gris);line-height:1.4}
+.v5-tuile i{margin-top:auto;padding-top:8px;font-style:normal;font-size:15px;color:var(--or)}
+.v5-tuile-num{display:grid;place-items:center;width:40px;height:40px;margin-bottom:6px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#7a2a19,var(--brique-fonce));border:1.5px solid var(--or);
+  font-family:var(--titre);font-weight:700;font-size:18px;color:var(--or-pale)}
+.v5-large{grid-column:span 2;grid-row:span 2}
+.v5-large a{justify-content:center;padding:28px;background:radial-gradient(ellipse at 100% 0%,rgba(155,54,34,.4),transparent 60%),linear-gradient(180deg,var(--carte2),var(--noir2))}
+.v5-large b{font-size:clamp(22px,2.2vw,28px)}
+.v5-large .v5-tuile-num{width:56px;height:56px;font-size:24px}
+.v5-etapes{list-style:none;counter-reset:v5e;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.v5-etapes li{counter-increment:v5e;display:flex;align-items:center;gap:10px;font-size:16.5px;color:var(--or-pale)}
+.v5-etapes li::before{content:counter(v5e);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--bord-fort);font-family:var(--titre);font-size:13px;font-weight:700;color:var(--or)}
+
+/* ---------- Chercher un guide ---------- */
+.v5-trouver{margin:26px 0 0;padding:20px 22px;border-radius:16px;border:1px solid var(--bord-fort);
+  background:linear-gradient(180deg,rgba(217,171,82,.07),rgba(217,171,82,.02));display:grid;gap:14px}
+.v5-champ{position:relative;display:block}
+.v5-champ svg{position:absolute;left:16px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--or)}
+.v5-champ input{width:100%;min-height:54px;padding:12px 16px 12px 50px;border-radius:12px;font:inherit;font-size:19px;
+  color:var(--texte);background:#0f0a08;border:1px solid var(--bord-fort)}
+.v5-champ input::placeholder{color:#8f7f6a}
+.v5-champ input::-webkit-search-cancel-button{cursor:pointer;filter:sepia(1) saturate(3) hue-rotate(-15deg) brightness(1.1)}
+.v5-champ input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(217,171,82,.25)}
+.v5-niveaux{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.v5-niveaux label{cursor:pointer}
+.v5-niveaux input{position:absolute;opacity:0;width:1px;height:1px}
+.v5-niveaux span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:16.5px;
+  border:1px solid var(--bord);background:var(--noir2);color:var(--or-pale);transition:background .2s,border-color .2s}
+.v5-niveaux label:hover span{border-color:var(--or)}
+.v5-niveaux input:checked + span{background:var(--or);color:#1a0f08;border-color:var(--or);font-weight:700}
+.v5-niveaux input:focus-visible + span{outline:3px solid var(--or-pale);outline-offset:2px}
+.v5-niveaux .v5-neuf{margin-left:auto}
+.v5-niveaux .v5-neuf input:checked + span{background:var(--brique-clair);border-color:var(--brique-clair);color:#fff6ea}
+.v5-resultat{margin:0;min-height:1.4em;font-size:17px;color:var(--gris)}
+.v5-resultat a{color:var(--or-vif);font-weight:700}
+[hidden]{display:none!important}
+
+/* la date sur chaque carte */
+.infos .v5-maj{color:var(--or-pale)}
+.infos sup{font-size:.7em;line-height:0}
+
+/* ---------- Grand écran ---------- */
+/* ---------- Écran moyen ---------- */
+@media (max-width:1100px){
+  .v5-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v5-large{grid-row:auto}
+}
+@media (max-width:760px){
+  .v5-menu{grid-template-columns:minmax(0,1fr)}
+  .v5-large{grid-column:auto}
+  .v5-allumer{width:100%;max-width:320px;justify-content:center}
+  .v5-niveaux .v5-neuf{margin-left:0}
+}
+
+/* ---------- Mouvement réduit : l'arbre s'allume d'un coup, sans braises qui bougent ---------- */
+@media (prefers-reduced-motion:reduce){
+  .v5-foyer.v5-vivant .v5-allume,.v5-foyer:not(.v5-feu) .v5-allumer,
+  body.v5-vivant img.v5-feu-img{animation:none}
+}
