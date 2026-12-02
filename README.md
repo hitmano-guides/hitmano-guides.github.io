@@ -31,6 +31,7 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | 🌾 | **16 · La culture : champs, graines, fertilité, fumier** | 23 | [Lire en ligne](guides/Guide-Manor-Lords-16-culture.pdf) | [Télécharger](guides/Guide-Manor-Lords-16-culture.pdf) |
 | 💰 | **26 · La conquête : prendre un territoire** | 26 | [Lire en ligne](guides/Guide-Manor-Lords-26-conquete.pdf) | [Télécharger](guides/Guide-Manor-Lords-26-conquete.pdf) |
 | 🎯 | **35 · Les techniques de jeu : trucs et astuces** (nouvelle version) | 31 | [Lire en ligne](guides/Guide-Manor-Lords-35-techniques-de-jeu.pdf) | [Télécharger](guides/Guide-Manor-Lords-35-techniques-de-jeu.pdf) |
+| 🎯 | **36 · Les techniques de jeu : sauver un village en crise** | 39 | [Lire en ligne](guides/Guide-Manor-Lords-36-village-en-crise.pdf) | [Télécharger](guides/Guide-Manor-Lords-36-village-en-crise.pdf) |
 | 📜 | **La liste des guides** (toute la série) | 2 | [Lire en ligne](guides/Liste-des-guides-Manor-Lords.pdf) | [Télécharger](guides/Liste-des-guides-Manor-Lords.pdf) |
 
 **Bientôt :** les autres guides de la série (42 prévus).
