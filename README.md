@@ -19,7 +19,7 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | | Guide | Pages | Lire | Télécharger |
 |---|---|---|---|---|
 | 🌱 | **1 · Bien démarrer sa première année** | 23 | [Lire en ligne](guides/Guide-Manor-Lords-01-premiere-annee.pdf) | [Télécharger](guides/Guide-Manor-Lords-01-premiere-annee.pdf) |
-| 🌱 | **2 · Passer son premier hiver : les bases** | 18 | [Lire en ligne](guides/Guide-Manor-Lords-02-premier-hiver.pdf) | [Télécharger](guides/Guide-Manor-Lords-02-premier-hiver.pdf) |
+| 🌱 | **2 · Passer son premier hiver : les bases** (nouvelle version) | 31 | [Lire en ligne](guides/Guide-Manor-Lords-02-premier-hiver.pdf) | [Télécharger](guides/Guide-Manor-Lords-02-premier-hiver.pdf) |
 | 🌱 | **3 · Passer son premier hiver : en mode difficile** (nouvelle version) | 34 | [Lire en ligne](guides/Guide-Manor-Lords-03-hiver-difficile.pdf) | [Télécharger](guides/Guide-Manor-Lords-03-hiver-difficile.pdf) |
 | 🌱 | **4 · Les 15 erreurs de débutant** | 16 | [Lire en ligne](guides/Guide-Manor-Lords-04-15-erreurs.pdf) | [Télécharger](guides/Guide-Manor-Lords-04-15-erreurs.pdf) |
 | 🌱 | **5 · Comprendre le jeu et l’écran** | 20 | [Lire en ligne](guides/Guide-Manor-Lords-05-jeu-et-ecran.pdf) | [Télécharger](guides/Guide-Manor-Lords-05-jeu-et-ecran.pdf) |
