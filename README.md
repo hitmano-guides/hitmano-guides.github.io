@@ -30,6 +30,7 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | 🏠 | **12 · Les ateliers : rendre un atelier le plus efficace possible** | 30 | [Lire en ligne](guides/Guide-Manor-Lords-12-atelier-efficace.pdf) | [Télécharger](guides/Guide-Manor-Lords-12-atelier-efficace.pdf) |
 | 🏠 | **14 · Bien placer le marché, les puits et les entrepôts** | 29 | [Lire en ligne](guides/Guide-Manor-Lords-14-marche-puits-entrepots.pdf) | [Télécharger](guides/Guide-Manor-Lords-14-marche-puits-entrepots.pdf) |
 | 🌾 | **16 · La culture : champs, graines, fertilité, fumier** | 23 | [Lire en ligne](guides/Guide-Manor-Lords-16-culture.pdf) | [Télécharger](guides/Guide-Manor-Lords-16-culture.pdf) |
+| 🌾 | **17 · Potagers, vergers et ruchers** | 28 | [Lire en ligne](guides/Guide-Manor-Lords-17-potagers-vergers-ruchers.pdf) | [Télécharger](guides/Guide-Manor-Lords-17-potagers-vergers-ruchers.pdf) |
 | 💰 | **22 · Le commerce et l’argent** | 31 | [Lire en ligne](guides/Guide-Manor-Lords-22-commerce-argent.pdf) | [Télécharger](guides/Guide-Manor-Lords-22-commerce-argent.pdf) |
 | 💰 | **26 · La conquête : prendre un territoire** | 26 | [Lire en ligne](guides/Guide-Manor-Lords-26-conquete.pdf) | [Télécharger](guides/Guide-Manor-Lords-26-conquete.pdf) |
 | 🎯 | **35 · Les techniques de jeu : trucs et astuces** (nouvelle version) | 31 | [Lire en ligne](guides/Guide-Manor-Lords-35-techniques-de-jeu.pdf) | [Télécharger](guides/Guide-Manor-Lords-35-techniques-de-jeu.pdf) |
