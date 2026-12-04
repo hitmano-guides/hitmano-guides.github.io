@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les calculettes Manor Lords · par Hitmano</title>
+<meta name="description" content="Trois calculettes gratuites en français pour Manor Lords : passer l'hiver, le calendrier mois par mois, remonter une chaîne de production.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="preload" href="polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="calculs.css">
+</head>
+<body data-jeu="manor-lords">
+<!-- LES CALCULETTES (préparation, 04/12/2026). Tout se calcule dans le navigateur : rien n'est envoyé sur Internet,
+     aucun compte, aucun traceur. Les chiffres du jeu sont tous dans chiffres-jeu.js ; le calcul est dans calculs.js. -->
+<a class="aller" href="#calculettes">Aller aux calculettes</a>
+
+<header class="c-haut">
+  <nav class="barre" aria-label="Navigation principale">
+    <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <ul class="menu">
+      <li><a href="index.html#menu">LE MENU</a></li>
+      <li><a href="index.html#guides">LES GUIDES</a></li>
+      <li><a href="calculs.html" aria-current="page">CALCULS</a></li>
+      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
+    </ul>
+  </nav>
+  <div class="c-titre">
+    <p class="surtitre">LES CALCULETTES</p>
+    <h1>Faire ses comptes</h1>
+    <p class="devise">Trois petits outils pour préparer l’hiver, suivre les saisons et remonter une chaîne de production. Tout se calcule ici, sur ton ordinateur&nbsp;: rien n’est envoyé.</p>
+    <p class="c-version" id="c-version">Chiffres pour la version <b>0.8.117</b> du jeu.</p>
+    <ul class="c-sommaire" aria-label="Les calculettes">
+      <li><a href="#hiver">Passer l’hiver</a></li>
+      <li><a href="#calendrier">Le calendrier</a></li>
+      <li><a href="#chaine">Remonter une chaîne</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="calculettes">
+
+  <!-- ================= 1. PASSER L'HIVER ================= -->
+  <section class="panneau c-outil" id="hiver" aria-labelledby="t-hiver">
+    <p class="petit-titre">CALCULETTE 1</p>
+    <h2 id="t-hiver">Passer l’hiver</h2>
+    <p>Combien de bois de chauffage et de nourriture mettre de côté&nbsp;?</p>
+    <form class="c-champs" id="f-hiver" novalidate>
+      <label><span>Nombre de parcelles (maisons)</span><input type="number" id="h-parcelles" inputmode="numeric" min="0" max="100000" step="1" value="12"></label>
+      <label><span>Nombre de familles</span><input type="number" id="h-familles" inputmode="numeric" min="0" max="100000" step="1" value="12"></label>
+      <label><span>Je stocke à partir du 1<sup>er</sup></span><select id="h-depart"></select></label>
+      <label class="c-case-a-cocher"><input type="checkbox" id="h-charbon"><span>J’ai une charbonnière</span></label>
+    </form>
+    <details class="c-plus" id="d-hiver">
+      <summary>Plus de détails <small>(facultatif)</small></summary>
+      <div class="c-champs">
+        <label><span>Ateliers qui brûlent du combustible <small>(malterie, forge, bas fourneau, four à tuiles…)</small></span><input type="number" id="h-ateliers" inputmode="numeric" min="0" max="100000" step="1" placeholder="0"></label>
+        <label><span>Combustible déjà en stock</span><input type="number" id="h-stock-comb" inputmode="numeric" min="0" max="10000000" step="1" placeholder="0"></label>
+        <label><span>Nourriture déjà en stock</span><input type="number" id="h-stock-nour" inputmode="numeric" min="0" max="10000000" step="1" placeholder="0"></label>
+        <label><span>Familles de niveau 2 ou plus <small>(vêtements, bière)</small></span><input type="number" id="h-niv2" inputmode="numeric" min="0" max="100000" step="1" placeholder="0"></label>
+        <label><span>Dont de niveau 3 <small>(chaussures)</small></span><input type="number" id="h-niv3" inputmode="numeric" min="0" max="100000" step="1" placeholder="0"></label>
+      </div>
+    </details>
+    <div class="c-resultat" id="r-hiver" aria-live="polite"></div>
+    <ul class="c-notes" id="n-hiver"></ul>
+    <p class="c-source" id="s-hiver"></p>
+    <p class="c-guide" id="g-hiver"></p>
+  </section>
+
+  <!-- ================= 2. LE CALENDRIER ================= -->
+  <section class="panneau c-outil" id="calendrier" aria-labelledby="t-calendrier">
+    <p class="petit-titre">CALCULETTE 2</p>
+    <h2 id="t-calendrier">Le calendrier</h2>
+    <p>Choisis le mois où tu es&nbsp;: voici quoi faire, et ce qui arrive le mois suivant.</p>
+    <form class="c-champs" id="f-calendrier" novalidate>
+      <label><span>On est en</span><select id="c-mois"></select></label>
+    </form>
+    <div class="c-deux-mois" id="l-calendrier" aria-live="polite"></div>
+    <details class="c-plus"><summary>Toute l’année</summary><div id="l-annee"></div></details>
+    <p class="c-legende"><span class="c-sur">Date du jeu</span> <span class="c-pas-sur">◇ Conseil ou chiffre pas sûr&nbsp;: à vérifier en jeu</span></p>
+    <p class="c-source" id="s-calendrier"></p>
+    <p class="c-guide" id="g-calendrier"></p>
+  </section>
+
+  <!-- ================= 3. REMONTER UNE CHAÎNE ================= -->
+  <section class="panneau c-outil" id="chaine" aria-labelledby="t-chaine">
+    <p class="petit-titre">CALCULETTE 3</p>
+    <h2 id="t-chaine">Remonter une chaîne</h2>
+    <p>Tu veux un nombre de produits par mois&nbsp;: voici ce qu’il faut à chaque étage de la chaîne.</p>
+    <form class="c-champs" id="f-chaine" novalidate>
+      <label><span>Je veux</span><input type="number" id="c-nombre" inputmode="numeric" min="0" max="100000" step="1" value="30"></label>
+      <label><span>de ce produit, par mois</span><select id="c-produit"></select></label>
+    </form>
+    <div class="c-resultat" id="r-chaine" aria-live="polite"></div>
+
+    <h3 class="c-sous-titre">L’armée&nbsp;: combien de lingots et de planches&nbsp;?</h3>
+    <p>Écris combien de pièces tu veux de chaque sorte.</p>
+    <form class="c-champs c-armee" id="f-armee" novalidate></form>
+    <div class="c-resultat" id="r-armee" aria-live="polite"></div>
+
+    <ul class="c-notes" id="n-chaine"></ul>
+    <p class="c-source" id="s-chaine"></p>
+    <p class="c-guide" id="g-chaine"></p>
+  </section>
+
+  <p class="c-retour"><a class="bouton" href="index.html#menu">Retour aux guides</a></p>
+</main>
+
+<footer>
+  <div class="mentions">
+    <p class="mention">Guides et calculettes de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse.</p>
+    <p>Ces outils ne sont pas liés à Slavic Magic ni à Hooded Horse. Les chiffres viennent du wiki officiel, des notes de mise à jour et des données du jeu&nbsp;; ceux qui ne sont pas sûrs sont marqués ◇.</p>
+    <p id="c-pied">© 2026 Hitmano · calculettes gratuites · chiffres pour la version 0.8.117</p>
+  </div>
+</footer>
+
+<script src="chiffres-jeu.js"></script>
+<script src="calculs.js"></script>
+</body>
+</html>

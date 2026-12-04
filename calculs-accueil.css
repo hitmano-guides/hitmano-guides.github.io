@@ -1,0 +1,7 @@
+/* Lien vers les calculettes, sur l'accueil : une tuile en bande sous les 9 tuiles du menu (la grille reste pleine). */
+.v5-menu .c-tuile{grid-column:1/-1}
+.c-tuile a{flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap;background:radial-gradient(ellipse at 0% 50%,rgba(217,171,82,.16),transparent 55%),linear-gradient(180deg,var(--carte2),var(--noir2))}
+.c-tuile .v5-tuile-num{margin:0;flex:none}
+.c-tuile b{flex:none}
+.c-tuile span:not(.v5-tuile-num){flex:1 1 260px}
+.c-tuile i{margin:0;padding:0;flex:none}
