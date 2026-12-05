@@ -54,11 +54,14 @@
     var NS="http://www.w3.org/2000/svg";
     /* le dégradé doré des feuilles allumées, une seule fois dans la page */
     var defs=document.createElementNS(NS,"svg"); defs.setAttribute("width","0"); defs.setAttribute("height","0"); defs.setAttribute("aria-hidden","true"); defs.style.position="absolute";
-    defs.innerHTML='<defs><linearGradient id="feuille-or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1BE"/><stop offset=".45" stop-color="#F1C66B"/><stop offset="1" stop-color="#A8772A"/></linearGradient></defs>';
+    defs.innerHTML='<defs><linearGradient id="feuille-or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1BE"/><stop offset=".45" stop-color="#F1C66B"/><stop offset="1" stop-color="#A8772A"/></linearGradient><linearGradient id="feuille-or-neuf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#F6D27E"/><stop offset="1" stop-color="#B8862F"/></linearGradient></defs>';
     document.body.appendChild(defs);
     var FEUILLE='<path d="M13 1C5 8 2 15 4 23c1.4 5 5 8.5 9 10 4-1.5 7.6-5 9-10 2-8-1-15-9-22z"/><path d="M13 5v28" fill="none" stroke-opacity=".7"/>';
     function texte(el){ var c=el.cloneNode(true); c.querySelectorAll(".emoji,.picto,b").forEach(function(x){x.remove()}); return c.textContent.replace(/\s+/g," ").trim(); }
     var total=0, pretes=0, bientot=0;
+    /* les guides tout juste sortis (liste unique, posée sur le cadre « Les nouveautés ») : leur feuille a un halo */
+    var cadreNeuf=document.querySelector(".nouveautes[data-guides]");
+    var NEUFS=cadreNeuf?cadreNeuf.getAttribute("data-guides").split(/\s+/).filter(Boolean).map(Number):[];
 
     var liste=document.querySelector(".liste");
     if(liste){
@@ -85,8 +88,9 @@
         total++; if(g.e==="prete") pretes++; if(g.e==="bientot") bientot++;
         var etat=g.e==="prete"?"prêt":g.e==="bientot"?"bientôt":"à venir";
         var li=document.createElement("li"), a=document.createElement("a");
-        a.className="feuille "+g.e; a.href=g.h; a.setAttribute("aria-label","Guide "+g.n+", "+g.t+" : "+etat);
-        a.innerHTML='<svg viewBox="0 0 26 34" aria-hidden="true">'+FEUILLE+'</svg><span class="num" aria-hidden="true">'+g.n+'</span><span class="bulle" aria-hidden="true"><b>GUIDE '+g.n+' · '+etat.toUpperCase()+'</b></span>';
+        var neuf=g.e==="prete"&&NEUFS.indexOf(g.n)!==-1;
+        a.className="feuille "+g.e+(neuf?" nouveau":""); a.href=g.h; a.setAttribute("aria-label","Guide "+g.n+", "+g.t+" : "+etat+(neuf?", nouveau":""));
+        a.innerHTML='<svg viewBox="0 0 26 34" aria-hidden="true">'+FEUILLE+'</svg><span class="num" aria-hidden="true">'+g.n+'</span><span class="bulle" aria-hidden="true"><b>GUIDE '+g.n+' · '+etat.toUpperCase()+(neuf?" · NOUVEAU":"")+'</b></span>';
         a.querySelector(".bulle").appendChild(document.createTextNode(g.t));
         li.appendChild(a); ol.appendChild(li);
       });

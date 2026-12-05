@@ -1,0 +1,137 @@
+/* Les guides Manor Lords — v6 (essai du 05/12/2026), d'après les repères de design de l'équipe Web.
+   Aucune nouvelle couleur : seulement celles de base.css. L'or brille sur l'étape 1, les feuilles nouvelles et le bouton « Lire ». */
+
+/* ================= 1. PAR OÙ COMMENCER : UN CHEMIN QUI DESCEND ================= */
+.chemin{list-style:none;margin:0 auto;padding:0;max-width:860px;position:relative}
+/* le chemin : un trait pointillé doré qui relie les bornes, derrière elles */
+.chemin::before{content:"";position:absolute;left:39px;top:30px;bottom:30px;width:0;border-left:3px dotted var(--bord-fort)}
+.chemin li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 20px;align-items:center;
+  padding:16px 18px;border-radius:12px;transition:background-color .2s}
+.chemin li:hover,.chemin li:focus-within{background:#2a1c13}
+.chemin .borne{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--carte2);border:2px solid var(--or);font-family:var(--titre);font-weight:700;font-size:20px;color:var(--or-vif);transition:box-shadow .2s}
+.chemin li:hover .borne,.chemin li:focus-within .borne{box-shadow:0 0 0 4px rgba(241,198,107,.18)}
+.chemin .etape-1 .borne{background:var(--or);color:var(--noir)}
+.chemin .quand{display:block;font-family:var(--titre);font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--or)}
+.chemin .quand em{font-style:normal;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--or-vif);color:var(--noir);letter-spacing:.06em;font-size:12px}
+.chemin .titres{display:block;margin:2px 0 2px}
+.chemin .titres a{font-family:"EB Garamond",Georgia,serif;font-weight:600;font-size:22px;line-height:1.3;color:var(--texte);text-decoration:none}
+.chemin .titres a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--or-pale)}
+.chemin .titres .cg-et{color:var(--gris);font-size:18px}
+.chemin p{margin:0;font-size:17px;line-height:1.45;color:var(--gris)}
+.chemin p b{font-weight:600;color:var(--or-pale)}
+.chemin p a.cg-lien{color:var(--or-pale);font-weight:700;text-underline-offset:3px}
+.chemin .lire-etape{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border:1px solid var(--bord-fort);border-radius:8px;
+  color:var(--or-pale);text-decoration:none;font-family:var(--titre);font-size:13px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.chemin .lire-etape:hover{background:rgba(217,171,82,.12)}
+.chemin a:focus-visible{outline:2px solid var(--or-vif);outline-offset:3px;border-radius:4px}
+/* repères de saison posés sur le chemin, juste au-dessus de la borne : pousse, flocon, maison */
+.chemin .saison::before{content:"";position:absolute;left:32px;top:-9px;width:18px;height:18px;opacity:.6;z-index:1;
+  background:var(--noir) center/18px 18px no-repeat;border-radius:50%}
+.chemin .saison-pousse::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9ab52' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z'/%3E%3C/svg%3E")}
+.chemin .saison-flocon::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9ab52' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2'/%3E%3C/svg%3E")}
+.chemin .saison-maison::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9ab52' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6'/%3E%3C/svg%3E")}
+
+/* ================= 2. LES NOUVEAUTÉS + QUOI DE NEUF (juste sous l'arbre) ================= */
+.v6-neuf{margin-top:34px;display:grid;gap:22px}
+.nouveautes{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap;padding:14px 20px;border:1px solid var(--bord-fort);border-radius:12px;background:var(--carte2)}
+.nouveautes[hidden]{display:none}
+.nouveautes-titre{margin:0;font-family:var(--titre);font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--or-vif);white-space:nowrap}
+.nouveautes-liste{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 22px;flex:1}
+.nouveautes-liste a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texte);padding:6px 10px 6px 6px;border-radius:10px}
+.nouveautes-liste a:hover{background:#2a1c13}
+.nouveautes-liste a:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.nouveautes-liste img{width:96px;height:67px;object-fit:cover;border-radius:6px;border:1px solid var(--bord-fort);flex:none}
+.nouveautes-texte{display:flex;flex-direction:column;font-size:15px;line-height:1.3;max-width:210px}
+.nouveautes-texte b{font-family:var(--titre);font-size:13px;color:var(--or)}
+
+.neuf-panneau{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:8px 34px;align-items:start}
+.neuf-panneau > .petit-titre,.neuf-panneau > h2,.neuf-panneau > .version-jeu{grid-column:1}
+.neuf-panneau > .neuf-boite{grid-column:2;grid-row:1 / span 3}
+.neuf-panneau > .version-jeu{margin-top:10px}
+.neuf-boite{position:relative;border:1px solid var(--bord);border-radius:12px;background:var(--carte)}
+/* le fondu en bas montre qu'il y a une suite */
+.neuf-boite::after{content:"";position:absolute;left:1px;right:14px;bottom:1px;height:28px;border-radius:0 0 12px 12px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(26,18,14,0),var(--carte))}
+.neuf-defile{height:340px;overflow-y:auto;overscroll-behavior:contain;padding:20px 22px 30px 18px;border-radius:12px;
+  scrollbar-width:thin;scrollbar-color:var(--or) transparent}
+.neuf-defile:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.neuf-defile .fil-neuf p{font-size:17.5px;line-height:1.5}
+/* « Retrouve les guides ailleurs » reste en bas de page, seul : sur toute la largeur, ses deux liens côte à côte */
+.nouvelles:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){ .nouvelles:has(> :only-child) .ailleurs{grid-template-columns:1fr 1fr} }
+
+/* ================= 3. UN GUIDE PAR LIGNE ================= */
+/* La carte garde exactement le même code (liens ?v et download inchangés) ;
+   on la range en ligne : image | numéro, étiquettes, titre, résumé, infos | boutons. */
+main #guides .famille .grille,main #guides .famille .grille:has(> :nth-child(2)),main #guides .famille .grille:has(> :only-child){
+  display:flex;flex-direction:column;gap:0;border-top:1px solid var(--bord)}
+main #guides .famille .carte{display:grid;grid-template-columns:150px auto minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;
+  column-gap:0;align-items:start;padding:14px 16px;background:none;border:0;border-bottom:1px solid var(--bord);border-radius:0;box-shadow:none;
+  overflow:visible;transition:background-color .2s}
+main #guides .famille .carte:hover{transform:none;box-shadow:none;background:#2a1c13}
+main #guides .famille .carte .couv-cadre,main #guides .famille .carte .carte-corps{display:contents}
+main #guides .famille .carte .couv-cadre::after{content:none;display:none}
+main #guides .famille .carte .couv-cadre img.cg-scene{grid-column:1;grid-row:1 / -1;align-self:center;position:static;inset:auto;
+  width:150px;height:104px;max-width:none;object-fit:cover;border-radius:8px;border:1px solid var(--bord);transform:none;transition:filter .2s}
+main #guides .famille .carte:hover .couv-cadre img.cg-scene{transform:none;filter:brightness(1.08)}
+main #guides .famille .carte .numero-rond{grid-column:2;grid-row:1;position:static;display:block;width:auto;height:auto;margin:0 10px 0 22px;
+  background:none;border:0;border-radius:0;box-shadow:none;font-family:var(--titre);font-weight:700;font-size:14px;line-height:22px;color:var(--or)}
+main #guides .famille .carte .numero-rond::before{content:"N° "}
+main #guides .famille .carte .cg-etiquettes{grid-column:3;grid-row:1;position:static;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+main #guides .famille .carte .cg-etiquettes .badge{position:static;font-size:12px;line-height:1;letter-spacing:.12em;padding:4px 10px;border-radius:999px;
+  background:none;color:var(--gris);border:1px solid var(--bord);box-shadow:none}
+main #guides .famille .carte .cg-etiquettes .badge.nouveau{background:var(--or-vif);color:var(--noir);border-color:var(--or-vif)}
+main #guides .famille .carte h4{grid-column:2 / 4;grid-row:2;margin:4px 0 2px 22px;padding:0;font-family:var(--titre);font-weight:600;font-size:20px;line-height:1.3;color:var(--texte)}
+main #guides .famille .carte .resume{grid-column:2 / 4;grid-row:3;margin:0 0 4px 22px;font-size:17px;line-height:1.45;color:var(--gris);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+main #guides .famille .carte .infos{grid-column:2 / 4;grid-row:4;margin:0 0 0 22px;padding:0;border:0;font-size:14px;color:var(--gris);opacity:.85;gap:0 8px}
+main #guides .famille .carte .infos li::before{content:none}
+main #guides .famille .carte .infos li + li::before{content:"· ";color:var(--or);font-size:14px}
+main #guides .famille .carte .deux-boutons{grid-column:4;grid-row:1 / -1;align-self:center;display:grid;grid-template-columns:1fr;gap:8px;margin-left:24px;width:auto;min-width:190px} /* la colonne prend la largeur du plus long bouton : rien ne dépasse */
+main #guides .famille .carte .deux-boutons .bouton{width:100%;min-height:44px;padding:8px 14px}
+/* la liste « À venir » sous une famille garde sa place, alignée sur les lignes */
+main #guides .famille .grille + .a-venir{margin-top:14px}
+
+/* ================= 4. LE HALO DES FEUILLES NOUVELLES (guides de data-guides) ================= */
+.feuille.nouveau{isolation:isolate;--halo:.9}
+body:not(.v5-feu) .feuille.nouveau{--halo:.6} /* feu éteint : elles restent visibles ; feu allumé : pleine lueur */
+.feuille.nouveau::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,241,190,.8) 0%,rgba(241,198,107,.38) 42%,transparent 70%);opacity:var(--halo);
+  animation:v6-respire 3.2s ease-in-out 3;transition:opacity .4s}
+.rameau-feuilles li:nth-child(odd) .feuille.nouveau::before{transform:translateY(-10px)}
+.rameau-feuilles li:nth-child(even) .feuille.nouveau::before{transform:translateY(10px)}
+@keyframes v6-respire{50%{opacity:calc(var(--halo) * .6)}}
+.feuille.prete.nouveau svg{fill:url(#feuille-or-neuf)}
+/* un fin anneau doré : les nouvelles feuilles restent repérables même quand le feu fait briller tout l'arbre */
+.feuille.nouveau::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1px solid rgba(241,198,107,.5);pointer-events:none}
+.rameau-feuilles li:nth-child(odd) .feuille.nouveau::after{transform:translateY(-10px)}
+.rameau-feuilles li:nth-child(even) .feuille.nouveau::after{transform:translateY(10px)}
+.feuille.nouveau .num::after{content:"✦";position:absolute;left:0;right:0;top:-12px;font-size:11px;line-height:1;color:var(--or-vif)}
+.rameau-feuilles li:nth-child(even) .feuille.nouveau .num::after{top:auto;bottom:-11px}
+.serie-legende .l-neuf{color:var(--or-vif);font-size:13px;line-height:1}
+
+/* ================= 5. PETITES LARGEURS ================= */
+@media (max-width:1100px){
+  main #guides .famille .carte{grid-template-columns:130px auto minmax(0,1fr) auto}
+  main #guides .famille .carte .couv-cadre img.cg-scene{width:130px;height:90px}
+}
+@media (max-width:760px){
+  .chemin::before{left:39px}
+  .chemin li{grid-template-columns:44px minmax(0,1fr)}
+  .chemin .lire-etape{grid-column:2;justify-self:start}
+  .neuf-panneau{grid-template-columns:minmax(0,1fr)}
+  .neuf-panneau > .neuf-boite{grid-column:1;grid-row:auto}
+  main #guides .famille .carte{grid-template-columns:auto minmax(0,1fr);grid-template-rows:none}
+  main #guides .famille .carte .couv-cadre img.cg-scene{grid-column:1 / -1;grid-row:auto;width:100%;height:auto;aspect-ratio:800/555;margin-bottom:12px}
+  main #guides .famille .carte .numero-rond{grid-column:1;grid-row:auto;margin-left:0}
+  main #guides .famille .carte .cg-etiquettes{grid-column:2;grid-row:auto}
+  main #guides .famille .carte h4,main #guides .famille .carte .resume,main #guides .famille .carte .infos{grid-column:1 / -1;grid-row:auto;margin-left:0}
+  main #guides .famille .carte .deux-boutons{grid-column:1 / -1;grid-row:auto;width:auto;margin:14px 0 0}
+}
+
+/* ================= 6. RÉDUIRE LES ANIMATIONS ================= */
+@media (prefers-reduced-motion:reduce){
+  .feuille.nouveau::before{animation:none}
+  .chemin li,.chemin .borne,main #guides .famille .carte,main #guides .famille .carte .couv-cadre img.cg-scene{transition:none}
+}
