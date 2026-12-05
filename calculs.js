@@ -53,6 +53,14 @@
       return '<li class="' + (n.sur ? "c-sur" : "c-pas-sur") + '">' + (n.sur ? "" : "◇ ") + esc(n.texte) + (n.sur ? "" : " <em>À vérifier en jeu.</em>") + "</li>";
     }).join("");
   }
+  /* Jauge de l'hiver : la part du stock conseillé que tu as déjà (100 % = assez). */
+  function jauge(cle, stock, besoin, nom) {
+    var assez = stock >= besoin, pct = assez ? 100 : Math.floor(stock / besoin * 100);
+    var dit = assez ? "Assez pour l’hiver" : pct + " % du stock conseillé";
+    return '<div class="c-jauge' + (assez ? " c-assez" : pct < 50 ? " c-bas" : "") + '" role="meter" aria-label="Jauge de l’hiver : ' + nom + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct +
+      '" aria-valuetext="' + dit + '"><div class="c-jauge-fond"><div class="c-jauge-plein" data-cle="' + cle + '" style="width:' + pct + '%"></div></div>' +
+      '<span class="c-jauge-texte">' + (assez ? "✓ " : "") + dit + "</span></div>";
+  }
   function sansEnvoi(id) { $(id).addEventListener("submit", function (e) { e.preventDefault(); }); }
 
   /* ---------- En-tête et pied : version et date de relecture ---------- */
@@ -90,12 +98,17 @@
       (combAteliers ? ", + " + nb(combAteliers) + " pour les ateliers" : "") + ".";
     if (charbon) h += "<br>Avec la charbonnière&nbsp;: <b>" + nb(haut(comb / H.charbonsParBois)) + "</b> bois de chauffage à couper (1 bois → " + H.charbonsParBois + " charbons).";
     if (v["h-stock-comb"]) h += "<br>Déjà en stock&nbsp;: " + nb(v["h-stock-comb"]) + ". " + (mComb ? "Il te manque <b>" + nb(mComb) + "</b>." : "<b>Tu as assez.</b>");
-    h += "</span></div>";
+    h += "</span>";
+    if (v["h-stock-comb"] && comb) h += jauge("comb", v["h-stock-comb"], comb, "combustible");
+    h += "</div>";
     h += '<div class="c-case"><span class="c-etiquette">Nourriture à stocker</span><strong>' + nb(nour) + "</strong><span>" +
       nb(v["h-familles"]) + " famille" + (v["h-familles"] > 1 ? "s" : "") + " × " + n + " mois = " + nb(v["h-familles"] * H.nourritureParFamille * n) + ", + " + Math.round(H.marge * 100) + " % de marge." +
       (nour ? "<br>En pain&nbsp;: <b>" + nb(haut(nour / H.painsParFarineFour)) + "</b> farines au four communal, ou <b>" + nb(haut(nour / H.painsParFarineBoulangerie)) + "</b> à la boulangerie." : "");
     if (v["h-stock-nour"]) h += "<br>Déjà en stock&nbsp;: " + nb(v["h-stock-nour"]) + ". " + (mNour ? "Il te manque <b>" + nb(mNour) + "</b>." : "<b>Tu as assez.</b>");
-    h += "</span></div></div>";
+    h += "</span>";
+    if (v["h-stock-nour"] && nour) h += jauge("nour", v["h-stock-nour"], nour, "nourriture");
+    h += "</div></div>";
+    if (!v["h-stock-comb"] && !v["h-stock-nour"]) h += '<p class="c-phrase"><button type="button" class="c-ouvrir" data-champ="h-stock-comb">Écris ce que tu as déjà en stock</button> pour voir la jauge de l’hiver.</p>';
     h += '<p class="c-phrase">Période&nbsp;: ' + periode + ".</p>";
     /* Vêtements, bière, chaussures (facultatif, ◇) */
     var lignes = [];
@@ -114,6 +127,13 @@
   $("s-hiver").innerHTML = ligneSource(H.source);
   $("g-hiver").innerHTML = liensGuides(H.guides);
   hChamps.forEach(function (c) { $(c[0]).addEventListener("input", calculHiver); });
+  /* Le bouton « Écris ce que tu as déjà en stock » ouvre « Plus de détails » et met le curseur dans la case du stock. */
+  $("r-hiver").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".c-ouvrir") : null;
+    if (!b) return;
+    $("d-hiver").open = true;
+    $(b.getAttribute("data-champ")).focus();
+  });
   $("h-depart").addEventListener("change", calculHiver);
   $("h-charbon").addEventListener("change", calculHiver);
   sansEnvoi("f-hiver");

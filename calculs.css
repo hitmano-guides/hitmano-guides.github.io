@@ -88,3 +88,42 @@
   .c-haut .menu{flex-wrap:wrap;justify-content:flex-end}
   .c-outil{padding:22px 18px}
 }
+
+/* 9. Boutons − et + à côté des cases à chiffres */
+.c-pas{display:flex;align-items:stretch;gap:6px}
+.c-pas input{flex:1;min-width:0;text-align:center}
+.c-pas-bouton{flex:none;width:48px;min-height:48px;border-radius:10px;border:1px solid var(--bord-fort);background:rgba(217,171,82,.1);
+  color:var(--or-vif);font-family:var(--titre);font-size:26px;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none}
+.c-pas-bouton:hover:not(:disabled){background:rgba(155,54,34,.45);color:#fff3dc}
+.c-pas-bouton:active:not(:disabled){transform:translateY(1px)}
+.c-pas-bouton:focus-visible{outline:3px solid var(--or-pale);outline-offset:2px}
+.c-pas-bouton:disabled{opacity:.35;cursor:default}
+.c-pas input::-webkit-inner-spin-button,.c-pas input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.c-pas input[type=number]{-moz-appearance:textfield;appearance:textfield}
+
+/* 10. La jauge de l'hiver (stock déjà là / stock conseillé) */
+.c-jauge{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.c-jauge-fond{height:14px;border-radius:999px;background:rgba(11,8,6,.75);border:1px solid var(--bord-fort);overflow:hidden}
+.c-jauge-plein{height:100%;border-radius:999px;background:linear-gradient(90deg,#b6852f,var(--or));max-width:100%}
+.c-jauge.c-bas .c-jauge-plein{background:linear-gradient(90deg,var(--brique-fonce),var(--brique-clair))}
+.c-jauge.c-assez .c-jauge-plein{background:linear-gradient(90deg,var(--or),var(--or-vif));box-shadow:0 0 12px rgba(241,198,107,.55)}
+.c-jauge-texte{font-size:16px !important;color:var(--or-pale)}
+.c-jauge.c-bas .c-jauge-texte{color:var(--brique-clair)}
+.c-jauge-plein.c-glisse{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.c-ouvrir{font:inherit;color:var(--or);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:44px}
+.c-ouvrir:focus-visible{outline:3px solid var(--or-pale);outline-offset:2px}
+
+/* 11. Les étages de la chaîne s'allument l'un après l'autre (du départ au produit) */
+.c-etages li.c-allume{animation:c-allume .55s ease-out both;animation-delay:calc(var(--rang,0) * 150ms)}
+@keyframes c-allume{
+  0%{opacity:.15;border-color:var(--bord);box-shadow:none}
+  60%{opacity:1;border-color:var(--or-vif);box-shadow:0 0 18px rgba(241,198,107,.45)}
+  100%{opacity:1;box-shadow:none}
+}
+
+/* 12. Mouvement réduit (réglage du système) : rien ne bouge, tout s'affiche tout de suite */
+@media (prefers-reduced-motion:reduce){
+  .c-etages li.c-allume{animation:none}
+  .c-jauge-plein.c-glisse{transition:none}
+  .c-pas-bouton:active:not(:disabled){transform:none}
+}
