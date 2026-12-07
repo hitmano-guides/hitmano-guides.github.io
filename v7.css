@@ -1,0 +1,77 @@
+/* Les guides Manor Lords — v7 (essai du 05/12/2026). Mêmes couleurs que base.css, aucune nouvelle. */
+
+/* ================= 1. LE MENU RESTE VISIBLE ================= */
+.barre{position:fixed;top:0;left:0;right:0;z-index:30;max-width:none;
+  padding:16px max(24px,calc((100% - 1240px) / 2 + 24px));transition:background-color .25s,padding .25s,box-shadow .25s}
+.barre.barre-defile{padding-top:8px;padding-bottom:8px;background:rgba(11,8,6,.92);border-bottom:1px solid var(--bord);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* une ancre ne doit jamais finir cachée sous le menu */
+section,.famille,.carte,#menu{scroll-margin-top:84px}
+/* l'en-tête forme un calque à part (isolation) : on le met devant, sinon des boutons de la page passent sur le menu fixe */
+.haut{z-index:30}
+
+/* ================= 2. LE BOUTON « NOUS CONTACTER » ================= */
+.contact-bouton{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;cursor:pointer;
+  font-family:var(--titre);font-weight:700;font-size:13px;letter-spacing:.1em;color:#1a0f08;
+  background:linear-gradient(180deg,#f6d88f 0%,var(--or) 55%,#b6852f 100%);border:1px solid #f6e2a8;border-radius:999px}
+.contact-bouton:hover{filter:brightness(1.08)}
+.contact-bouton:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
+.barre .menu a{padding:0 11px}
+
+.contact{width:min(520px,calc(100% - 32px));padding:30px;border:1px solid var(--bord-fort);border-radius:18px;color:var(--texte);
+  background:linear-gradient(180deg,var(--carte2),var(--noir2));box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.contact::backdrop{background:rgba(5,3,2,.72)}
+.contact .petit-titre{font-family:var(--titre);font-size:12px;letter-spacing:.3em;color:var(--brique-clair);margin:0 0 8px;font-weight:700}
+.contact h2{font-family:var(--titre);font-size:24px;line-height:1.25;margin:0 0 18px;color:#fff3dc;padding-right:30px}
+.contact-fermer-zone{position:absolute;top:12px;right:12px;margin:0}
+.contact-fermer{width:40px;height:40px;border-radius:50%;border:1px solid var(--bord-fort);background:none;color:var(--or-pale);font-size:24px;line-height:1;cursor:pointer}
+.contact-fermer:hover{background:rgba(217,171,82,.14)}
+.contact-choix{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.contact-choix a{display:block;padding:14px 18px;border:1px solid var(--bord);border-radius:12px;background:var(--noir2);text-decoration:none;color:var(--texte)}
+.contact-choix a:hover,.contact-choix a:focus-visible{background:#2a1c13;border-color:var(--bord-fort)}
+.contact-choix a:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.contact-choix b{display:block;font-family:var(--titre);font-size:17px;color:var(--or-vif);margin-bottom:2px}
+.contact-choix span{font-size:16.5px;color:var(--gris)}
+
+/* ================= 3. LE PARCOURS DANS UN CADRE QUI DÉFILE (même style que « Quoi de neuf ») ================= */
+.parcours-panneau{margin-top:96px}
+.neuf-panneau > .parcours-intro{grid-column:1;margin:4px 0 0;font-size:17.5px;color:var(--gris)}
+.parcours-panneau .neuf-defile{padding:10px 8px 30px 4px}
+.parcours-panneau .chemin{max-width:none}
+.parcours-panneau .chemin li{padding:12px 14px}
+.parcours-panneau .chemin::before{left:35px}
+.parcours-panneau .chemin .saison::before{left:28px}
+
+/* ================= 4. « TOUTE LA SÉRIE, DANS L'ORDRE », REMONTÉE ET MISE EN AVANT ================= */
+.serie-liste{margin-top:34px;border-color:var(--bord-fort);
+  background:radial-gradient(ellipse 60% 120% at 0% 50%,rgba(217,171,82,.10),transparent 60%),linear-gradient(180deg,var(--carte2),var(--noir2));
+  box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.serie-liste .liste{grid-template-columns:110px minmax(0,1fr) auto;gap:26px}
+.serie-liste .liste > div{display:contents}
+.serie-liste .liste img{grid-row:1 / span 3}
+.serie-liste .petit-titre,.serie-liste h2,.serie-liste .liste > div > p:not(.petit-titre){grid-column:2;margin:0}
+.serie-liste h2{font-family:var(--titre);font-size:26px;line-height:1.2;color:#fff3dc}
+.serie-liste .deux-boutons{grid-column:3;grid-row:1 / span 3;align-self:center;min-width:220px}
+/* « À propos » reste seul en bas : même contenu, centré */
+.duo:has(> :only-child){grid-template-columns:minmax(0,640px);justify-content:center}
+
+/* ================= 5. LES FAMILLES SE REPLIENT ================= */
+.famille-bascule{display:inline-flex;align-items:center;gap:12px;padding:4px 10px 4px 4px;margin:-4px 0 -4px -4px;border:0;border-radius:10px;
+  background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.famille-bascule:hover{background:rgba(217,171,82,.10)}
+.famille-bascule:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.famille-fleche{width:12px;height:12px;border-right:2px solid var(--or);border-bottom:2px solid var(--or);transform:translateY(-3px) rotate(45deg);transition:transform .2s;margin-left:4px}
+.famille-repliee .famille-fleche{transform:rotate(-45deg)}
+.famille-repliee > .famille-contenu{display:none}
+.famille-repliee .famille-titre{margin-bottom:0}
+
+@media (max-width:760px){
+  .serie-liste .liste{display:grid;grid-template-columns:84px minmax(0,1fr)}
+  .serie-liste .deux-boutons{grid-column:1 / -1;grid-row:auto}
+  .serie-liste .liste img{float:none;width:84px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){ .barre,.famille-fleche{transition:none} }
+/* la liste : le texte reste groupé au milieu de la hauteur de l'image */
+.serie-liste .liste{grid-template-rows:1fr auto 1fr;row-gap:8px}
+.serie-liste .liste .petit-titre{align-self:end}
+.serie-liste .liste > div > p:not(.petit-titre){align-self:start}

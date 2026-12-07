@@ -14,8 +14,8 @@
 <meta property="og:site_name" content="Les guides Manor Lords">
 <meta property="og:title" content="Les guides Manor Lords · par Hitmano">
 <meta property="og:description" content="Guides de joueur gratuits, en français, à télécharger en PDF.">
-<meta property="og:url" content="https://hitmano-guides.github.io/">
-<meta property="og:image" content="https://hitmano-guides.github.io/images/apercu-partage.jpg">
+<meta property="og:url" content="https://guide.manorlords.xperium.be/">
+<meta property="og:image" content="https://guide.manorlords.xperium.be/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un arbre lumineux doré sur fond noir, avec le titre Manor Lords, par Hitmano">
@@ -28,6 +28,13 @@
 <link rel="stylesheet" href="v5.css">
 <link rel="stylesheet" href="calculs-accueil.css">
 <link rel="stylesheet" href="v6.css?v=1">
+<link rel="stylesheet" href="v7.css?v=1">
+<link rel="stylesheet" href="v8.css?v=3">
+<link rel="stylesheet" href="v9.css?v=1">
+<link rel="stylesheet" href="v10.css?v=1">
+<link rel="stylesheet" href="v11.css?v=1">
+<link rel="stylesheet" href="v12.css?v=10">
+<link rel="stylesheet" href="v13.css?v=7">
 </head>
 <body data-jeu="manor-lords">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -42,8 +49,9 @@
      Le feu : image et vidéo créées pour le site (images/feu-de-camp-realiste.png et images/feu-de-camp-anime.mp4). -->
 <header class="haut v5-foyer" id="haut" data-etat="eteint">
   <div class="v5-arbre" id="v5-arbre">
-    <img class="v5-img v5-eteint" src="images/arbre-de-vie.jpg" width="1600" height="800" alt="">
-    <img class="v5-img v5-allume" src="images/arbre-de-vie.jpg" width="1600" height="800" alt="Un grand arbre de vie dont les branches et les racines brillent comme des braises dorées.">
+    <!-- Deux peintures (ChatGPT), telles quelles, au même cadrage : éteint = 1B (fumée), assombrie à l'affichage ; allumé = 1C (vraies flammes). Fondu doux entre les deux. -->
+    <img class="v5-img v5-eteint" src="images/peinture-1B-feu-allume.jpg" width="1774" height="887" alt="">
+    <img class="v5-img v5-allume" src="images/peinture-1C-feu-allume.jpg" width="1774" height="887" alt="La nuit, un grand arbre aux feuilles dorées&nbsp;; au loin, un village éclairé sur une colline, sous la pleine lune.">
   </div>
 
   <nav class="barre" aria-label="Navigation principale">
@@ -58,6 +66,7 @@
       <!-- Plus tard, d'autres jeux (Star Rupture, WoW: Forever) : ce choix de jeu restera caché tant qu'il n'y a qu'un jeu.
       <li class="v5-jeux"><a href="#jeux">LES JEUX</a></li> -->
     </ul>
+    <button type="button" class="contact-bouton" data-contact aria-haspopup="dialog">Nous contacter</button>
   </nav>
 
   <div class="haut-centre">
@@ -71,10 +80,10 @@
       <p class="v5-legende" id="v5-legende" aria-live="polite">La nuit est tombée sur le village. Allume le feu&nbsp;: l’arbre se réveille.</p>
     </div>
     <div class="actions">
-      <a class="bouton" href="#menu">Voir le menu des guides</a>
-      <a class="bouton clair" href="#commencer">Par où commencer&nbsp;?</a>
-      <a class="bouton-discord dc-haut" href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg>Rejoins le Discord<span class="cache"> des joueurs (s’ouvre dans un nouvel onglet)</span></a>
+      <a class="bouton" href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="a-picto"><path d="M12 6.5C9.5 5 6.5 4.5 3 4.5v14c3.5 0 6.5.5 9 2 2.5-1.5 5.5-2 9-2v-14c-3.5 0-6.5.5-9 2zM12 6.5v14"/></svg>Voir les guides</a>
+      <a class="bouton clair" href="#commencer"><svg viewBox="0 0 24 24" aria-hidden="true" class="a-picto"><path d="M12 2.5l2.2 6.6 6.8.1-5.4 4.1 2 6.6L12 16l-5.6 3.9 2-6.6L3 9.2l6.8-.1z"/></svg>Par où commencer&nbsp;?</a>
     </div>
+    <p class="a-promesse">Gratuit · Sans compte · Sans publicité · Version <span data-version>0.8.117</span></p>
   </div>
   <!-- Le feu de camp : image réaliste créée pour le site, utilisée telle quelle.
        AU PIED de l'arbre, entre les racines : v5.js le pose sur la ligne des racines et remonte le texte au-dessus.
@@ -89,15 +98,133 @@
 <!-- ================= CHIFFRES-CLÉS ================= -->
 <div class="chiffres" id="chiffres">
   <ul>
-    <li><strong>25</strong><span>guides prêts</span></li>
-    <li><strong>724</strong><span>pages à lire</span></li>
-    <li><strong>45</strong><span>guides prévus</span></li>
-    <li><strong>0.8.117</strong><span>version du jeu</span></li>
+    <li><svg class="c-picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13v13H4zM7 3h13v13M7.5 10h6M7.5 13h6"/></svg><strong data-compte="prets">36</strong><span>guides prêts</span></li>
+    <li><svg class="c-picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15h6M9 18h4"/></svg><strong data-compte="pages">1023</strong><span>pages</span></li>
+    <li><svg class="c-picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg><strong data-compte="prevus">46</strong><span>guides prévus</span></li>
+    <li><svg class="c-picto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="c-version">version</span><strong data-version>0.8.117</strong></li>
   </ul>
 </div>
 
 
 <main>
+
+  <!-- ================= J'AI UN PROBLÈME (v10) : on entre par son souci, autour du feu ================= -->
+  <section class="probleme" id="probleme" aria-labelledby="t-probleme">
+    <div class="entete">
+      <p class="petit-titre">QUAND ÇA VA MAL</p>
+      <h2 id="t-probleme">J’ai un problème</h2>
+      <p>Choisis ce qui t’arrive : on te dit quoi faire, et quel guide ouvrir.</p>
+    </div>
+    <div class="pb-cercle">
+      <div class="pb-foyer" aria-hidden="true"><svg viewBox="0 0 120 150"><defs><radialGradient id="pb-halo" cx="50%" cy="72%" r="50%"><stop offset="0" stop-color="#F1C66B" stop-opacity=".55"/><stop offset=".45" stop-color="#E8873A" stop-opacity=".18"/><stop offset="1" stop-color="#E8873A" stop-opacity="0"/></radialGradient><linearGradient id="pb-flamme" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8873A"/><stop offset=".6" stop-color="#F1C66B"/><stop offset="1" stop-color="#FFF3DC"/></linearGradient></defs>
+        <ellipse class="pb-lueur" cx="60" cy="108" rx="60" ry="42" fill="url(#pb-halo)"/>
+        <path class="pb-flamme" d="M60 22c10 18 26 30 26 54 0 17-12 30-26 30S34 93 34 76c0-12 6-19 11-27 2 8 5 12 9 14-3-14 0-28 6-41z" fill="url(#pb-flamme)"/>
+        <path d="M60 62c6 9 12 15 12 25a12 12 0 0 1-24 0c0-8 6-14 12-25z" fill="#FFF3DC" opacity=".75"/>
+        <path d="M24 122l72-14M96 122l-72-14" stroke="#7a5326" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#3a2a1f"><ellipse cx="22" cy="128" rx="10" ry="6"/><ellipse cx="44" cy="133" rx="11" ry="6"/><ellipse cx="72" cy="133" rx="11" ry="6"/><ellipse cx="97" cy="128" rx="10" ry="6"/></g></svg></div>
+      <ul class="pb-cartes">
+        <li><a class="pb-carte pb-grave" href="#pb-faim"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V9"/><path d="M16 12c-3-1-5-3-5-6 3 0 5 2 5 6zm0 0c3-1 5-3 5-6-3 0-5 2-5 6zm0 6c-3-1-5-3-5-6 3 0 5 2 5 6zm0 0c3-1 5-3 5-6-3 0-5 2-5 6zm0 6c-3-1-5-3-5-6 3 0 5 2 5 6zm0 0c3-1 5-3 5-6-3 0-5 2-5 6z"/></svg><span>Mon village a faim</span></a></li>
+        <li><a class="pb-carte" href="#pb-bois"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="24" r="4"/><circle cx="18" cy="24" r="4"/><circle cx="13.5" cy="16.5" r="4"/><path d="M25 4v10M20.7 6.5l8.6 5M20.7 11.5l8.6-5"/></svg><span>L’hiver arrive, pas assez de bois</span></a></li>
+        <li><a class="pb-carte" href="#pb-maisons"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 15 6l11 10M7 14v14h16V14"/><path d="M15 26v-9M11.5 20.5 15 17l3.5 3.5"/></svg><span>Mes maisons ne montent pas</span></a></li>
+        <li><a class="pb-carte" href="#pb-approbation"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="3.5"/><circle cx="21" cy="10" r="3.5"/><path d="M4 24c0-5 3-8 7-8s7 3 7 8M14 24c0-5 3-8 7-8s7 3 7 8"/><path d="M26 22v8M23 27l3 3 3-3"/></svg><span>L’approbation baisse</span></a></li>
+        <li><a class="pb-carte pb-grave" href="#pb-pillards"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6l18 18M26 6 8 24"/><path d="M4 22l6 6M28 22l-6 6"/></svg><span>Des pillards arrivent</span></a></li>
+        <li><a class="pb-carte pb-grave" href="#pb-feu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c3 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 1 3 2 4 4 5-1-5 0-9 1-13z"/></svg><span>Le feu a pris</span></a></li>
+        <li><a class="pb-carte" href="#pb-materiaux"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="20" width="24" height="5" rx="1"/><rect x="6" y="14" width="20" height="5" rx="1"/><rect x="8" y="8" width="16" height="5" rx="1"/><path d="M8 22.5h3M20 16.5h3M12 10.5h3"/></svg><span>Je manque de matériaux</span></a></li>
+        <li><a class="pb-carte" href="#pb-debut"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V6c-5 0-9 1-12 3zM16 9v19"/></svg><span>Je débute, par quoi commencer&nbsp;?</span></a></li>
+      </ul>
+    </div>
+    <div class="pb-reponses">
+      <p class="pb-titre">La réponse en bref</p>
+      <p class="pb-invite" hidden>Clique sur une carte : la réponse s’affiche ici, avec le guide qui t’aide.</p>
+      <article class="pb-reponse pb-grave" id="pb-faim">
+        <img src="images/Guide-Manor-Lords-36-village-en-crise.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Mon village a faim</h3>
+          <p>Mets en pause et compte ce qui manque jusqu’au printemps : ce que mangent tes familles, moins ton stock. En hiver, envoie des bras à la chasse et baisse l’impôt pour retarder les départs.</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 36 · Les techniques de jeu : sauver un village en crise</b>, chapitre « Crise de nourriture ».</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-36-village-en-crise.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 36 (nouvel onglet)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-bois">
+        <img src="images/Guide-Manor-Lords-02-premier-hiver.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>L’hiver arrive, pas assez de bois</h3>
+          <p>Compte les parcelles, pas les familles : chacune brûle 1 combustible par mois, et 2 en décembre, janvier et février. D’octobre à mars, vise parcelles × 9, plus 20 % de marge (notre conseil).</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 2 · Passer son premier hiver : les bases</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-02-premier-hiver.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 2 (nouvel onglet)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-maisons">
+        <img src="images/Guide-Manor-Lords-33-problemes-frequents.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Mes maisons ne montent pas</h3>
+          <p>Clique sur la maison : la ligne en rouge est le besoin qui manque (eau, combustible, vêtements, boisson…). Il faut aussi un bœuf libre pour apporter le bois, et une famille libre pour construire.</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 33 · Les problèmes fréquents</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-33-problemes-frequents.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 33 (nouvel onglet)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-approbation">
+        <img src="images/Guide-Manor-Lords-07-habitants-maisons-approbation.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>L’approbation baisse</h3>
+          <p>Regarde d’abord l’impôt : au-dessus d’environ 10 % (repère de joueurs), l’approbation peut baisser en continu. Ensuite, ne change qu’une chose à la fois, et attends un mois de jeu avant la suivante.</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 7 · Les habitants, les maisons et l’approbation</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-07-habitants-maisons-approbation.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 7 (nouvel onglet)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse pb-grave" id="pb-pillards">
+        <img src="images/Guide-Manor-Lords-36-village-en-crise.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Des pillards arrivent</h3>
+          <p>Pause dès qu’ils sont repérés : rallie tes troupes et laisse-les se reposer avant le combat. Reste près de chez toi, avec tes lanciers groupés face à l’ennemi (conseil de joueurs).</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 36 · Les techniques de jeu : sauver un village en crise</b>, chapitre « Pillards et bandits ».</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-36-village-en-crise.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 36 (nouvel onglet)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse pb-grave" id="pb-feu">
+        <img src="images/Guide-Manor-Lords-36-village-en-crise.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Le feu a pris</h3>
+          <p>Tu ne peux pas l’éteindre à la main : les villageois courent aux puits. Ne construis rien à côté, garde des parcelles libres pour reloger, puis répare d’abord les maisons.</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 36 · Les techniques de jeu : sauver un village en crise</b>, chapitre « Incendie ».</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-36-village-en-crise.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 36 (nouvel onglet)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-materiaux">
+        <img src="images/Guide-Manor-Lords-10-chaines-de-production.jpg" alt="" width="598" height="845" loading="lazy">
+        <div class="pb-texte">
+          <h3>Je manque de matériaux</h3>
+          <p>Remonte la chaîne, du matériau qui manque vers sa source&nbsp;: les planches viennent des troncs, les outils, du fer. Arrête-toi au premier maillon à sec&nbsp;: c’est lui qu’il faut réparer. Puis vérifie que le matériau arrive au chantier, par une route reliée.</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 10 · Les ateliers&nbsp;: les chaînes de production</b>, chapitre «&nbsp;La règle de lecture, de droite à gauche&nbsp;». Pour aller plus loin : <a href="#g33">n° 33 · Les problèmes fréquents</a>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-10-chaines-de-production.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 10 (nouvel onglet)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-debut">
+        <img src="images/Guide-Manor-Lords-01-premiere-annee.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Je débute, par quoi commencer&nbsp;?</h3>
+          <p>Commence par le guide 1 : les réglages, l’emplacement, puis les 13 premiers gestes, saison par saison. Ensuite, suis le <a href="#commencer">parcours conseillé</a>.</p>
+          <p class="pb-guide">Le guide qui t’aide : <b>n° 1 · Bien démarrer sa première année</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-01-premiere-annee.pdf?v=20261205" target="_blank" rel="noopener">Lire le guide<span class="cache"> n° 1 (nouvel onglet)</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= LES CHIFFRES À RETENIR (essai tour 4) : 8 lanternes, chiffres repris des réponses déjà vérifiées ================= -->
+  <section class="retenir" id="retenir" aria-labelledby="t-retenir">
+    <div class="entete"><h2 id="t-retenir">Les chiffres à retenir</h2></div>
+    <ul class="rt-liste">
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>1</strong><p>combustible par parcelle et par mois, de mars à novembre.</p><a href="#g2">Guide n°&nbsp;2</a></div></li>
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>2</strong><p>combustibles par parcelle et par mois en décembre, janvier et février.</p><a href="#g2">Guide n°&nbsp;2</a></div></li>
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>9</strong><p>combustibles par parcelle à prévoir d’octobre à mars.</p><a href="#g2">Guide n°&nbsp;2</a></div></li>
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>+ 20 %</strong><p>de marge sur ce compte de combustible (notre conseil).</p><a href="#g2">Guide n°&nbsp;2</a></div></li>
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>10 %</strong><p>d’impôt environ : au-dessus, l’approbation peut baisser (repère de joueurs).</p><a href="#g7">Guide n°&nbsp;7</a></div></li>
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>1 mois</strong><p>de jeu à attendre entre deux corrections, pour en voir l’effet.</p><a href="#g7">Guide n°&nbsp;7</a></div></li>
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>1 bœuf</strong><p>libre pour apporter le bois (d’après les joueurs ◇).</p><a href="#g33">Guide n°&nbsp;33</a></div></li>
+        <li><svg class="rt-lanterne" viewBox="0 0 30 44" aria-hidden="true"><circle cx="15" cy="3.5" r="2.4" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M6 13h18l-3-6H9z" fill="#8a6428"/><rect x="7" y="13" width="16" height="22" rx="2" fill="rgba(241,198,107,.25)" stroke="#d9ab52" stroke-width="1.6"/><path d="M15 18c2.2 3 3.6 4.6 3.6 7.4a3.6 3.6 0 0 1-7.2 0c0-2.6 1.4-4.3 3.6-7.4z" fill="#F1C66B"/><path d="M6 35h18v4H6z" fill="#8a6428"/></svg><div><strong>13</strong><p>premiers gestes, saison par saison, pour ta première année.</p><a href="#g1">Guide n°&nbsp;1</a></div></li>
+    </ul>
+  </section>
 
   <!-- ================= LE MENU (v5) : on vient piocher ce qu'il faut ================= -->
   <section id="menu" aria-labelledby="t-menu">
@@ -109,12 +236,12 @@
     <ul class="v5-menu">
       <li class="v5-tuile v5-large"><a href="#commencer"><span class="v5-tuile-num">8</span><b>Par où commencer&nbsp;?</b><span>Le parcours conseillé, du premier lancement au village qui prospère.</span>
         <ol class="v5-etapes" aria-label="Les 8 étapes"><li>Avant de jouer</li><li>Les premières minutes</li><li>Printemps et été</li><li>Automne et hiver</li><li>Des familles contentes</li><li>Toute l’année</li><li>Quand le village grandit</li><li>Pour aller plus loin</li></ol>
-        <i>8 étapes · 25 guides prêts</i></a></li>
+        <i>8 étapes · 30 guides prêts</i></a></li>
       <li class="v5-tuile"><a href="#debuter"><span class="emoji" aria-hidden="true">🌱</span><b>Pour débuter</b><i>7 guides prêts</i></a></li>
-      <li class="v5-tuile"><a href="#village"><span class="emoji" aria-hidden="true">🏠</span><b>La vie du village</b><i>6 prêts · 3 à venir</i></a></li>
-      <li class="v5-tuile"><a href="#terre"><span class="emoji" aria-hidden="true">🌾</span><b>La terre et les ressources</b><i>2 prêts · 4 à venir</i></a></li>
-      <li class="v5-tuile"><a href="#domaine"><span class="emoji" aria-hidden="true">💰</span><b>Faire grandir son domaine</b><i>2 prêts · 4 à venir</i></a></li>
-      <li class="v5-tuile"><a href="#guerre"><span class="emoji" aria-hidden="true">⚔️</span><b>La guerre</b><i>3 à venir</i></a></li>
+      <li class="v5-tuile"><a href="#village"><span class="emoji" aria-hidden="true">🏠</span><b>La vie du village</b><i>9 guides prêts</i></a></li>
+      <li class="v5-tuile"><a href="#terre"><span class="emoji" aria-hidden="true">🌾</span><b>La terre et les ressources</b><i>7 guides prêts</i></a></li>
+      <li class="v5-tuile"><a href="#domaine"><span class="emoji" aria-hidden="true">💰</span><b>Faire grandir son domaine</b><i>3 prêts · 3 à venir</i></a></li>
+      <li class="v5-tuile"><a href="#guerre"><span class="emoji" aria-hidden="true">⚔️</span><b>La guerre</b><i>2 prêts · 1 à venir</i></a></li>
       <li class="v5-tuile"><a href="#references"><span class="emoji" aria-hidden="true">📚</span><b>Les références</b><i>6 guides prêts</i></a></li>
       <li class="v5-tuile"><a href="#techniques"><span class="emoji" aria-hidden="true">🎯</span><b>Les techniques de jeu</b><i>2 prêts · 6 à venir</i></a></li>
       <li class="v5-tuile"><a href="#nouveau"><span class="v5-tuile-num">✦</span><b>Quoi de neuf&nbsp;?</b><i>Les derniers guides</i></a></li>
@@ -138,12 +265,11 @@
   </section>
 
   <!-- ================= PAR OÙ COMMENCER ================= -->
-  <section id="commencer" aria-labelledby="t-commencer">
-    <div class="entete">
+  <section class="panneau neuf-panneau parcours-panneau" id="commencer" aria-labelledby="t-commencer">
       <p class="petit-titre">LE PARCOURS CONSEILLÉ</p>
       <h2 id="t-commencer">Par où commencer&nbsp;?</h2>
-      <p>Suis les guides dans cet ordre, du premier lancement du jeu à ton village qui prospère.</p>
-    </div>
+      <p class="parcours-intro">Suis les guides dans cet ordre, du premier lancement du jeu à ton village qui prospère.</p>
+      <div class="neuf-boite"><div class="neuf-defile" tabindex="0" role="region" aria-label="Le parcours conseillé : 8 étapes, de la première à la dernière">
     <ol class="chemin">
       <li class="etape-1"><span class="borne" aria-hidden="true">1</span><div class="etape-texte"><span class="quand">AVANT DE JOUER <em>Commence ici</em></span><span class="titres"><a href="#g6">Choisir sa partie</a></span><p><b>Pourquoi&nbsp;:</b> la carte, la région de départ et l’origine se choisissent au début&nbsp;: bien choisir t’évite de tout recommencer.</p></div><a class="lire-etape" href="#g6">Lire le guide <span aria-hidden="true">→</span><span class="cache"> 6</span></a></li>
       <li><span class="borne" aria-hidden="true">2</span><div class="etape-texte"><span class="quand">LES PREMIÈRES MINUTES</span><span class="titres"><a href="#g5">Comprendre le jeu et l’écran</a></span><p><b>Pourquoi&nbsp;:</b> savoir ce que tu vois, où cliquer et quelles touches utiliser, avant de construire.</p></div><a class="lire-etape" href="#g5">Lire le guide <span aria-hidden="true">→</span><span class="cache"> 5</span></a></li>
@@ -154,6 +280,7 @@
       <li class="saison saison-maison"><span class="borne" aria-hidden="true">7</span><div class="etape-texte"><span class="quand">QUAND LE VILLAGE GRANDIT</span><span class="titres"><a href="#g14">Le marché</a><span class="cg-et cg-virgule">,</span> <a href="#g12">Les ateliers</a> <span class="cg-et">et</span> <a href="#g16">La culture</a></span><p><b>Pourquoi&nbsp;:</b> un plus grand village demande un marché bien placé, des ateliers qui produisent plus et des champs soignés.</p></div><a class="lire-etape" href="#g14">Lire le guide <span aria-hidden="true">→</span><span class="cache"> 14</span></a></li>
       <li><span class="borne" aria-hidden="true">8</span><div class="etape-texte"><span class="quand">POUR ALLER PLUS LOIN</span><span class="titres"><a href="#g35">Les techniques de jeu</a></span><p><b>Pourquoi&nbsp;:</b> les astuces pour tenir deux ans, puis faire grandir ton village.</p></div><a class="lire-etape" href="#g35">Lire le guide <span aria-hidden="true">→</span><span class="cache"> 35</span></a></li>
     </ol>
+      </div></div>
   </section>
 
   <!-- ================= L'ARBRE DE LA SÉRIE ================= -->
@@ -170,12 +297,15 @@
 
   <!-- ================= LES NOUVEAUTÉS + QUOI DE NEUF (essai v6) ================= -->
   <div class="v6-neuf">
-    <div class="nouveautes" data-guides="21 46 43 44 45" hidden></div>
+    <div class="nouveautes" data-guides="11 13 15 23 28 29" hidden></div>
     <section class="panneau neuf-panneau" id="nouveau" aria-labelledby="t-nouveau">
       <p class="petit-titre">LE JOURNAL DU SITE</p>
       <h2 id="t-nouveau">Quoi de neuf&nbsp;?</h2>
       <div class="neuf-boite"><div class="neuf-defile" tabindex="0" role="region" aria-label="Quoi de neuf : les nouvelles du site, de la plus récente à la plus ancienne">
       <ol class="fil-neuf">
+        <li><time datetime="2026-12-07">7 DÉCEMBRE 2026</time><p>Six nouveaux guides&nbsp;: le n°&nbsp;11, «&nbsp;Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour&nbsp;»&nbsp;; le n°&nbsp;13, «&nbsp;Tracer son village&nbsp;: parcelles, routes et marché&nbsp;»&nbsp;; le n°&nbsp;15, «&nbsp;Incendies, sécheresse, maladie et ordre public&nbsp;»&nbsp;; le n°&nbsp;23, «&nbsp;Le développement et les bonus&nbsp;»&nbsp;; le n°&nbsp;28, «&nbsp;L’armée&nbsp;: milice, armes et mercenaires&nbsp;»&nbsp;; et le n°&nbsp;29, «&nbsp;Les bandits&nbsp;». L’armée et les bandits ont enfin leurs guides.</p></li>
+        <li><time datetime="2026-12-07">7 DÉCEMBRE 2026</time><p>Guides 22 et 31 corrigés&nbsp;: les Origines (noms et effets) sont reprises d’après le jeu.</p></li>
+        <li><time datetime="2026-12-05">5 DÉCEMBRE 2026</time><p>Trois nouveaux guides&nbsp;: le n°&nbsp;18, «&nbsp;L’élevage&nbsp;: les bases&nbsp;», pour choisir et nourrir ses animaux&nbsp;; le n°&nbsp;19, «&nbsp;Bœufs, chevaux et transport&nbsp;», pour faire rouler ses chantiers&nbsp;; le n°&nbsp;20, «&nbsp;La forêt par secteurs&nbsp;», pour couper sans vider sa forêt.</p></li>
         <li><time datetime="2026-12-05">5 DÉCEMBRE 2026</time><p>Nouveau guide&nbsp;: le n°&nbsp;21, «&nbsp;Mines, pierre, argile, fer et sel&nbsp;», pour savoir où creuser, quoi extraire et ce que ça te rapporte.</p></li>
         <li><time datetime="2026-12-05">5 DÉCEMBRE 2026</time><p>Guides 46, 6 et 9 corrigés&nbsp;: d’après la mise à jour 5, chaque région de départ reçoit du fer ou du sel, pas les deux. À vérifier dans ta partie.</p></li>
         <li><time datetime="2026-12-05">5 DÉCEMBRE 2026</time><p>Nouveau guide&nbsp;: le n°&nbsp;46, «&nbsp;Les ressources&nbsp;», la boussole du village pour savoir ce qui est vital, d’où ça vient et dans quel ordre s’en occuper.</p></li>
@@ -199,12 +329,28 @@
         <li><time datetime="2026-11-27">27 NOVEMBRE 2026</time><p>Nouveau parcours «&nbsp;Par où commencer&nbsp;?&nbsp;»&nbsp;: les guides dans l’ordre conseillé.</p></li>
         <li><time datetime="2026-11-27">27 NOVEMBRE 2026</time><p>Chaque guide a maintenant deux boutons&nbsp;: «&nbsp;Lire en ligne&nbsp;» pour le feuilleter tout de suite, «&nbsp;Télécharger&nbsp;» pour le garder.</p></li>
         <li><time datetime="2026-11-27">27 NOVEMBRE 2026</time><p>Le site ouvre ses portes, avec 5 guides en PDF&nbsp;: les 4 guides pour bien débuter, et le guide sur les techniques de jeu. La liste de toute la série est à télécharger.</p></li>
-        <li class="a-venir-neuf"><time>À VENIR</time><p>Les 19 autres guides de la série sont en préparation.</p></li>
+        <li class="a-venir-neuf"><time>À VENIR</time><p>Les 10 autres guides de la série sont en préparation.</p></li>
       </ol>
       </div></div>
       <p class="version-jeu">Les guides sont écrits pour la <b>version 0.8.117</b> du jeu.</p>
     </section>
   </div>
+
+  <!-- ================= TOUTE LA SÉRIE, DANS L’ORDRE (remontée, essai v7) ================= -->
+  <section class="panneau serie-liste" id="liste" aria-labelledby="t-liste">
+    <div class="liste">
+      <img src="images/Liste-des-guides-Manor-Lords.jpg?v=2" alt="Couverture de la liste des guides" width="598" height="845" loading="lazy">
+      <div>
+        <p class="petit-titre">LA LISTE DES GUIDES</p>
+        <h2 id="t-liste">Toute la série, dans l’ordre</h2>
+        <p>Les 46 guides prévus, avec ceux qui sont déjà prêts. 2 pages à imprimer.</p>
+        <div class="deux-boutons">
+          <a class="bouton" href="guides/Liste-des-guides-Manor-Lords.pdf?v=7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> la liste des guides (s’ouvre dans un nouvel onglet)</span></a>
+          <a class="bouton second" href="guides/Liste-des-guides-Manor-Lords.pdf?v=7" download="Liste-des-guides-Manor-Lords.pdf"><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> la liste des guides (0,9 Mo)</span> <small aria-hidden="true">0,9 Mo</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= LES GUIDES PAR FAMILLE ================= -->
   <section id="guides" aria-labelledby="t-guides">
@@ -232,7 +378,7 @@
         <article class="carte" id="g1">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-01-premiere-annee-carte.jpg" alt="Couverture du guide 1 : un jeune village de chaumières au bord des champs, au printemps" width="800" height="555" loading="lazy"><span class="numero-rond">1</span></div>
           <div class="carte-corps">
-            <h4>Bien démarrer sa première année</h4>
+            <h4><a class="lv-lien" href="guide-01.html">Bien démarrer sa première année</a></h4>
             <p class="resume">De tes cinq premières familles à ton premier hiver passé : quoi faire, dans quel ordre, et pourquoi.</p>
             <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -244,7 +390,7 @@
         <article class="carte" id="g2">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-02-premier-hiver-carte.jpg" alt="Couverture du guide 2 : des villageois rentrent le bois avant l’hiver, sous les premiers flocons" width="800" height="555" loading="lazy"><span class="numero-rond">2</span></div>
           <div class="carte-corps">
-            <h4>Passer son premier hiver&nbsp;: les bases</h4>
+            <h4><a class="lv-lien" href="guide-02.html">Passer son premier hiver&nbsp;: les bases</a></h4>
             <p class="resume">Se chauffer, manger et ne perdre personne : quoi préparer, combien, et quand.</p>
             <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -256,7 +402,7 @@
         <article class="carte" id="g3">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-03-hiver-difficile-carte.jpg" alt="Couverture du guide 3 : un hameau sous la neige, des villageois tirent du bois avec un bœuf" width="800" height="555" loading="lazy"><span class="numero-rond">3</span></div>
           <div class="carte-corps">
-            <h4>Passer son premier hiver&nbsp;: en mode difficile</h4>
+            <h4><a class="lv-lien" href="guide-03.html">Passer son premier hiver&nbsp;: en mode difficile</a></h4>
             <p class="resume">La partie commence dans la neige&nbsp;: quoi faire d’abord, et comment atteindre le printemps.</p>
             <ul class="infos"><li>34 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -268,7 +414,7 @@
         <article class="carte" id="g4">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-04-15-erreurs-carte.jpg" alt="Couverture du guide 4 : un hameau sous un ciel gris, un chemin boueux et un enclos" width="800" height="555" loading="lazy"><span class="numero-rond">4</span></div>
           <div class="carte-corps">
-            <h4>Les 15 erreurs de débutant</h4>
+            <h4><a class="lv-lien" href="guide-04.html">Les 15 erreurs de débutant</a></h4>
             <p class="resume">Les reconnaître, les éviter, et les rattraper quand elles sont déjà faites.</p>
             <ul class="infos"><li>16 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -280,7 +426,7 @@
         <article class="carte" id="g5">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-05-jeu-et-ecran-carte.jpg" alt="Couverture du guide 5 : un village et ses champs vus de haut, comme dans le jeu" width="800" height="555" loading="lazy"><span class="numero-rond">5</span></div>
           <div class="carte-corps">
-            <h4>Comprendre le jeu et l’écran</h4>
+            <h4><a class="lv-lien" href="guide-05.html">Comprendre le jeu et l’écran</a></h4>
             <p class="resume">Pour qui ouvre Manor Lords pour la première fois : quoi regarder, où cliquer, quelles touches.</p>
             <ul class="infos"><li>20 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -292,7 +438,7 @@
         <article class="carte" id="g6">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-06-choisir-sa-partie-carte.jpg" alt="Couverture du guide 6 : une famille et sa charrette regardent une vallée où s’installer" width="800" height="555" loading="lazy"><span class="numero-rond">6</span></div>
           <div class="carte-corps">
-            <h4>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</h4>
+            <h4><a class="lv-lien" href="guide-06.html">Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></h4>
             <p class="resume">Les bons choix à faire avant de poser la première maison.</p>
             <ul class="infos"><li>33 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -304,7 +450,7 @@
         <article class="carte" id="g43">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-43-cinq-facons-de-commencer-carte.jpg" alt="Couverture du guide 43 : un hameau qui naît au bord de la forêt, avec ses premières cabanes, une grange et un puits" width="800" height="555" loading="lazy"><span class="numero-rond">43</span></div>
           <div class="carte-corps">
-            <h4>Cinq façons de commencer</h4>
+            <h4><a class="lv-lien" href="guide-43.html">Cinq façons de commencer</a></h4>
             <p class="resume">Le bois, les stocks, la chasse, les jardins ou le commerce&nbsp;: choisis le premier moteur de ton village.</p>
             <ul class="infos"><li>34 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -318,12 +464,12 @@
 
     <!-- 🏠 LA VIE DU VILLAGE -->
     <div class="famille" id="village">
-      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🏠</span> La vie du village</h3><span class="compte">6 guides prêts · 3 à venir</span></div>
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🏠</span> La vie du village</h3><span class="compte">9 guides prêts</span></div>
       <div class="grille">
         <article class="carte" id="g7">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-07-habitants-maisons-approbation-carte.jpg" alt="Couverture du guide 7 : une rue de village animée, avec un puits, des maisons et des étals" width="800" height="555" loading="lazy"><span class="numero-rond">7</span></div>
           <div class="carte-corps">
-            <h4>Les habitants, les maisons et l’approbation</h4>
+            <h4><a class="lv-lien" href="guide-07.html">Les habitants, les maisons et l’approbation</a></h4>
             <p class="resume">Loger, contenter, faire grandir&nbsp;: tout ce qu’il faut savoir sur tes familles.</p>
             <ul class="infos"><li>29 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -335,7 +481,7 @@
         <article class="carte" id="g8">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-08-nourriture-repas-boissons-carte.jpg" alt="Couverture du guide 8 : une taverne de village, des étals de pain et de fruits, des tonneaux" width="800" height="555" loading="lazy"><span class="numero-rond">8</span></div>
           <div class="carte-corps">
-            <h4>La nourriture&nbsp;: repas et boissons</h4>
+            <h4><a class="lv-lien" href="guide-08.html">La nourriture&nbsp;: repas et boissons</a></h4>
             <p class="resume">Nourrir son village toute l’année&nbsp;: réserves, variété, bière, cidre et hydromel.</p>
             <ul class="infos"><li>28 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -347,7 +493,7 @@
         <article class="carte" id="g9">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-09-peche-chasse-cueillette-carte.jpg" alt="Couverture du guide 9 : un camp de chasseur en lisière de forêt, une cabane de pêcheur sur pilotis au bord de la rivière, des cueilleuses dans les buissons" width="800" height="555" loading="lazy"><span class="numero-rond">9</span></div>
           <div class="carte-corps">
-            <h4>La nourriture&nbsp;: la pêche, la chasse et la cueillette</h4>
+            <h4><a class="lv-lien" href="guide-09.html">La nourriture&nbsp;: la pêche, la chasse et la cueillette</a></h4>
             <p class="resume">Où poser chaque bâtiment, combien de familles, quelle réserve régler, et pourquoi tout s’arrête en hiver.</p>
             <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -359,7 +505,7 @@
         <article class="carte" id="g10">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-10-chaines-de-production-carte.jpg" alt="Couverture du guide 10 : une vallée où l’on suit la matière, de la mine au fourneau et à la forge, du champ de blé au moulin et à la boulangerie, jusqu’au marché" width="800" height="555" loading="lazy"><span class="numero-rond">10</span></div>
           <div class="carte-corps">
-            <h4>Les ateliers&nbsp;: les chaînes de production</h4>
+            <h4><a class="lv-lien" href="guide-10.html">Les ateliers&nbsp;: les chaînes de production</a></h4>
             <p class="resume">Suivre la matière d’un bâtiment à l’autre, du minerai aux outils, du grain au pain, du bois aux planches.</p>
             <ul class="infos"><li>29 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -368,10 +514,22 @@
           </div>
           </div>
         </article>
+        <article class="carte" id="g11">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-11-artisans-metiers-arriere-cour-carte.jpg" alt="Couverture du guide 11 : une rue de village en automne, avec un forgeron à son enclume, un tonnelier, un cordonnier et des peaux qui sèchent" width="800" height="555" loading="lazy"><span class="numero-rond">11</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-11.html">Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a></h4>
+            <p class="resume">Tailleur, cordonnier, forgeron, brasseur…&nbsp;: choisir, régler et placer ses ateliers de cour.</p>
+            <ul class="infos"><li>25 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-11-artisans-metiers-arriere-cour.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 11 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-11-artisans-metiers-arriere-cour.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 11 (1,5 Mo)</span> <small aria-hidden="true">1,5 Mo</small></a>
+          </div>
+          </div>
+        </article>
         <article class="carte" id="g12">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-12-atelier-efficace-carte.jpg" alt="Couverture du guide 12 : un quartier d’ateliers, avec une forge, des étals et des charrettes" width="800" height="555" loading="lazy"><span class="numero-rond">12</span></div>
           <div class="carte-corps">
-            <h4>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</h4>
+            <h4><a class="lv-lien" href="guide-12.html">Les ateliers&nbsp;: rendre un atelier le plus efficace possible</a></h4>
             <p class="resume">Produire plus avec les mêmes familles&nbsp;: mesurer, calculer, placer, régler.</p>
             <ul class="infos"><li>30 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -380,10 +538,22 @@
           </div>
           </div>
         </article>
+        <article class="carte" id="g13">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-13-tracer-son-village-carte.jpg" alt="Couverture du guide 13 : un village vu d’en haut, avec ses maisons à colombages, ses jardins, un puits, des routes en terre et une place de marché" width="800" height="555" loading="lazy"><span class="numero-rond">13</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-13.html">Tracer son village&nbsp;: parcelles, routes et marché</a></h4>
+            <p class="resume">Dessiner ses parcelles, ses routes et la place de son marché, sans regret.</p>
+            <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-13-tracer-son-village.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 13 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-13-tracer-son-village.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 13 (1,5 Mo)</span> <small aria-hidden="true">1,5 Mo</small></a>
+          </div>
+          </div>
+        </article>
         <article class="carte" id="g14">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-14-marche-puits-entrepots-carte.jpg" alt="Couverture du guide 14 : une place de marché avec ses étals, un puits et des greniers" width="800" height="555" loading="lazy"><span class="numero-rond">14</span></div>
           <div class="carte-corps">
-            <h4>Bien placer le marché, les puits et les entrepôts</h4>
+            <h4><a class="lv-lien" href="guide-14.html">Bien placer le marché, les puits et les entrepôts</a></h4>
             <p class="resume">Un centre-bourg qui marche&nbsp;: les marchandises arrivent, les familles se servent.</p>
             <ul class="infos"><li>29 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -392,22 +562,29 @@
           </div>
           </div>
         </article>
+        <article class="carte" id="g15">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-15-crises-carte.jpg" alt="Couverture du guide 15 : un toit de chaume en feu, des villageois qui font la chaîne avec des seaux depuis le puits, un garde armé et un champ desséché" width="800" height="555" loading="lazy"><span class="numero-rond">15</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-15.html">Incendies, sécheresse, maladie et ordre public</a></h4>
+            <p class="resume">Quatre dangers qui frappent un village qui tourne&nbsp;: les comprendre, les prévenir, réparer les dégâts.</p>
+            <ul class="infos"><li>26 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-15-crises.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 15 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-15-crises.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 15 (2,3 Mo)</span> <small aria-hidden="true">2,3 Mo</small></a>
+          </div>
+          </div>
+        </article>
       </div>
-      <ol class="a-venir">
-        <li><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</li>
-        <li><b>13</b>Tracer son village&nbsp;: parcelles, routes et marché</li>
-        <li><b>15</b>Incendies, sécheresse, maladie et ordre public</li>
-      </ol>
     </div>
 
     <!-- 🌾 LA TERRE ET LES RESSOURCES -->
     <div class="famille" id="terre">
-      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🌾</span> La terre et les ressources</h3><span class="compte">4 guides prêts · 3 à venir</span></div>
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">🌾</span> La terre et les ressources</h3><span class="compte">7 guides prêts</span></div>
       <div class="grille">
         <article class="carte" id="g16">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-16-culture-carte.jpg" alt="Couverture du guide 16 : des paysans labourent et moissonnent autour d’une ferme" width="800" height="555" loading="lazy"><span class="numero-rond">16</span></div>
           <div class="carte-corps">
-            <h4>La culture&nbsp;: champs, graines, fertilité, fumier</h4>
+            <h4><a class="lv-lien" href="guide-16.html">La culture&nbsp;: champs, graines, fertilité, fumier</a></h4>
             <p class="resume">Les graines, la ferme, les champs, la fertilité et le fumier.</p>
             <ul class="infos"><li>23 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -419,7 +596,7 @@
         <article class="carte" id="g17">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-17-potagers-vergers-ruchers-carte.jpg" alt="Couverture du guide 17 : des maisons au toit de chaume entourées de potagers et d’arbres fruitiers, des ruches de paille au bord du chemin" width="800" height="555" loading="lazy"><span class="numero-rond">17</span></div>
           <div class="carte-corps">
-            <h4>Potagers, vergers et ruchers</h4>
+            <h4><a class="lv-lien" href="guide-17.html">Potagers, vergers et ruchers</a></h4>
             <p class="resume">Légumes, fruits et miel&nbsp;: quelle cour arrière poser, où la dessiner et qui y travaille.</p>
             <ul class="infos"><li>28 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -428,58 +605,101 @@
           </div>
           </div>
         </article>
+        <article class="carte" id="g18">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-18-elevage-les-bases-carte.jpg" alt="Couverture du guide 18 : une étable au toit de chaume, une femme qui trait une vache, des moutons au pré, des cochons et un poulailler" width="800" height="555" loading="lazy"><span class="numero-rond">18</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-18.html">L’élevage&nbsp;: les bases</a></h4>
+            <p class="resume">Quels animaux élever, où les loger, et comment les nourrir jusqu’au printemps.</p>
+            <ul class="infos"><li>27 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-18-elevage-les-bases.pdf?v=20261205d" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 18 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-18-elevage-les-bases.pdf?v=20261205d" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 18 (2,2 Mo)</span> <small aria-hidden="true">2,2 Mo</small></a>
+          </div>
+          </div>
+        </article>
+        <article class="carte" id="g19">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-19-boeufs-chevaux-transport-carte.jpg" alt="Couverture du guide 19 : des bœufs qui traînent un tronc sur un chemin de terre, des chevaux dans leur enclos et des charrettes chargées de sacs devant un étal" width="800" height="555" loading="lazy"><span class="numero-rond">19</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-19.html">Bœufs, chevaux et transport</a></h4>
+            <p class="resume">Qui tire le bois, qui guide les bœufs, et comment faire rouler ses chantiers.</p>
+            <ul class="infos"><li>26 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-19-boeufs-chevaux-transport.pdf?v=20261205d" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 19 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-19-boeufs-chevaux-transport.pdf?v=20261205d" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 19 (2,0 Mo)</span> <small aria-hidden="true">2,0 Mo</small></a>
+          </div>
+          </div>
+        </article>
+        <article class="carte" id="g20">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-20-la-foret-par-secteurs-carte.jpg" alt="Couverture du guide 20 : une forêt d’automne coupée par secteurs, des bûcherons, un bœuf qui tire un tronc, des scieurs qui font des planches, une meule de charbon et de jeunes arbres replantés" width="800" height="555" loading="lazy"><span class="numero-rond">20</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-20.html">La forêt par secteurs</a></h4>
+            <p class="resume">Où couper, où laisser repousser, et comment faire durer sa forêt.</p>
+            <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-20-la-foret-par-secteurs.pdf?v=20261205d" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 20 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-20-la-foret-par-secteurs.pdf?v=20261205d" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 20 (1,8 Mo)</span> <small aria-hidden="true">1,8 Mo</small></a>
+          </div>
+          </div>
+        </article>
         <article class="carte" id="g21">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-21-mines-pierre-argile-fer-sel-carte.jpg" alt="Couverture du guide 21 : une carrière de pierre avec sa grue à roue, l’entrée d’une mine, un trou d’argile, un four à tuiles et une réserve de sel" width="800" height="555" loading="lazy"><span class="numero-rond">21</span></div>
           <div class="carte-corps">
-            <h4>Mines, pierre, argile, fer et sel</h4>
+            <h4><a class="lv-lien" href="guide-21.html">Mines, pierre, argile, fer et sel</a></h4>
             <p class="resume">Ce que cache le sol&nbsp;: où creuser, quoi extraire, et ce que ça te rapporte.</p>
             <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-21-mines-pierre-argile-fer-sel.pdf?v=20261205" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 21 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-21-mines-pierre-argile-fer-sel.pdf?v=20261205" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 21 (1,8 Mo)</span> <small aria-hidden="true">1,8 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-21-mines-pierre-argile-fer-sel.pdf?v=20261205d" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 21 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-21-mines-pierre-argile-fer-sel.pdf?v=20261205d" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 21 (1,8 Mo)</span> <small aria-hidden="true">1,8 Mo</small></a>
           </div>
           </div>
         </article>
         <article class="carte" id="g46">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-46-les-ressources-carte.jpg" alt="Couverture du guide 46 : un village au travail, entre le bois qu’on scie, le grenier, la carrière de pierre, le four à tuiles et la meule de charbon" width="800" height="555" loading="lazy"><span class="numero-rond">46</span></div>
           <div class="carte-corps">
-            <h4>Les ressources</h4>
+            <h4><a class="lv-lien" href="guide-46.html">Les ressources</a></h4>
             <p class="resume">La boussole du village&nbsp;: ce qui est vital, d’où ça vient, et dans quel ordre s’en occuper.</p>
             <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-46-les-ressources.pdf?v=20261205c" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 46 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-46-les-ressources.pdf?v=20261205c" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 46 (2,6 Mo)</span> <small aria-hidden="true">2,6 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-46-les-ressources.pdf?v=20261205d" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 46 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-46-les-ressources.pdf?v=20261205d" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 46 (2,6 Mo)</span> <small aria-hidden="true">2,6 Mo</small></a>
           </div>
           </div>
         </article>
       </div>
-      <ol class="a-venir">
-        <li><b>18</b>L’élevage&nbsp;: les bases</li>
-        <li><b>19</b>L’élevage&nbsp;: les bœufs, les chevaux et le transport</li>
-        <li><b>20</b>La forêt par secteurs</li>
-      </ol>
     </div>
 
     <!-- 💰 FAIRE GRANDIR SON DOMAINE -->
     <div class="famille" id="domaine">
-      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">💰</span> Faire grandir son domaine</h3><span class="compte">2 guides prêts · 4 à venir</span></div>
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">💰</span> Faire grandir son domaine</h3><span class="compte">3 guides prêts · 3 à venir</span></div>
       <div class="grille">
         <article class="carte" id="g22">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-22-commerce-argent-carte.jpg" alt="Couverture du guide 22 : un poste de traite au toit de chaume, des étals de marché et un convoi de marchands avec ses bœufs" width="800" height="555" loading="lazy"><span class="numero-rond">22</span></div>
           <div class="carte-corps">
-            <h4>Le commerce et l’argent</h4>
+            <h4><a class="lv-lien" href="guide-22.html">Le commerce et l’argent</a></h4>
             <p class="resume">Où poser le poste, quoi vendre, quoi acheter, et d’où vient l’argent du village et celui du seigneur.</p>
-            <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
+            <ul class="infos"><li>32 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-22-commerce-argent.pdf?v=20261205" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 22 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-22-commerce-argent.pdf?v=20261205" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 22 (2,0 Mo)</span> <small aria-hidden="true">2,0 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-22-commerce-argent.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 22 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-22-commerce-argent.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 22 (2,0 Mo)</span> <small aria-hidden="true">2,0 Mo</small></a>
+          </div>
+          </div>
+        </article>
+        <article class="carte" id="g23">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-23-developpement-bonus-carte.jpg" alt="Couverture du guide 23 : un village avec son église en pierre, des ruches, un jardin d’herbes, des moutons au pré et des bœufs qui labourent un champ" width="800" height="555" loading="lazy"><span class="numero-rond">23</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-23.html">Le développement et les bonus</a></h4>
+            <p class="resume">Origines, Fondations rurales, améliorations&nbsp;: choisir ses bonus et recompter ses besoins.</p>
+            <ul class="infos"><li>26 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-23-developpement-bonus.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 23 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-23-developpement-bonus.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 23 (2,1 Mo)</span> <small aria-hidden="true">2,1 Mo</small></a>
           </div>
           </div>
         </article>
         <article class="carte" id="g26">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">AVANCÉ</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-26-conquete-carte.jpg" alt="Couverture du guide 26 : une troupe en marche sur un chemin, derrière une charrette" width="800" height="555" loading="lazy"><span class="numero-rond">26</span></div>
           <div class="carte-corps">
-            <h4>La conquête&nbsp;: prendre un territoire</h4>
+            <h4><a class="lv-lien" href="guide-26.html">La conquête&nbsp;: prendre un territoire</a></h4>
             <p class="resume">Prendre un territoire : gagner l’influence, revendiquer, combattre et garder.</p>
             <ul class="infos"><li>26 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -490,7 +710,6 @@
         </article>
       </div>
       <ol class="a-venir">
-        <li><b>23</b>Le développement et les bonus</li>
         <li><b>24</b>Le manoir&nbsp;: les impôts et l’influence</li>
         <li><b>25</b>Le manoir&nbsp;: le château et la défense du domaine</li>
         <li><b>27</b>La conquête&nbsp;: gérer plusieurs régions</li>
@@ -499,10 +718,34 @@
 
     <!-- ⚔️ LA GUERRE -->
     <div class="famille" id="guerre">
-      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">⚔️</span> La guerre</h3><span class="compte">3 à venir</span></div>
+      <div class="famille-titre"><h3><span class="emoji" aria-hidden="true">⚔️</span> La guerre</h3><span class="compte">2 guides prêts · 1 à venir</span></div>
+      <div class="grille">
+        <article class="carte" id="g28">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-28-armee-carte.jpg" alt="Couverture du guide 28 : une milice qui s’entraîne avec lances et boucliers sur la place du village, un forgeron qui fabrique des casques et des cavaliers près du manoir" width="800" height="555" loading="lazy"><span class="numero-rond">28</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-28.html">L’armée&nbsp;: milice, armes et mercenaires</a></h4>
+            <p class="resume">Lever, armer, payer et commander&nbsp;: ce qui est sûr en 0.8.117, et ce qui date de 2024.</p>
+            <ul class="infos"><li>28 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-28-armee.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 28 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-28-armee.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 28 (2,8 Mo)</span> <small aria-hidden="true">2,8 Mo</small></a>
+          </div>
+          </div>
+        </article>
+        <article class="carte" id="g29">
+          <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-29-bandits-carte.jpg" alt="Couverture du guide 29 : un camp de bandits caché dans une forêt d’automne, avec ses tentes et son feu, et des pillards qui marchent vers un village entouré d’une palissade" width="800" height="555" loading="lazy"><span class="numero-rond">29</span></div>
+          <div class="carte-corps">
+            <h4><a class="lv-lien" href="guide-29.html">Les bandits</a></h4>
+            <p class="resume">Les camps qu’on va chercher, les pillards qui viennent&nbsp;: se préparer, se défendre, prendre le butin.</p>
+            <ul class="infos"><li>24 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
+            <div class="deux-boutons">
+            <a class="bouton" href="guides/Guide-Manor-Lords-29-bandits.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 29 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-29-bandits.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 29 (2,0 Mo)</span> <small aria-hidden="true">2,0 Mo</small></a>
+          </div>
+          </div>
+        </article>
+      </div>
       <ol class="a-venir">
-        <li><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</li>
-        <li><b>29</b>Les bandits</li>
         <li><b>30</b>Les batailles&nbsp;: tactiques et terrain</li>
       </ol>
     </div>
@@ -514,19 +757,19 @@
         <article class="carte" id="g31">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-31-tous-les-batiments-carte.jpg" alt="Couverture du guide 31 : un village vu de haut, avec ses granges, ses étals et un chantier de bois" width="800" height="555" loading="lazy"><span class="numero-rond">31</span></div>
           <div class="carte-corps">
-            <h4>Tous les bâtiments, fiche par fiche</h4>
+            <h4><a class="lv-lien" href="guide-31.html">Tous les bâtiments, fiche par fiche</a></h4>
             <p class="resume">Le rôle, les bonnes places et les pièges de chaque bâtiment, du bois au manoir.</p>
-            <ul class="infos"><li>28 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
+            <ul class="infos"><li>28 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 7&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
-            <a class="bouton" href="guides/Guide-Manor-Lords-31-tous-les-batiments.pdf?v=20261205" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 31 (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Guide-Manor-Lords-31-tous-les-batiments.pdf?v=20261205" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 31 (2,6 Mo)</span> <small aria-hidden="true">2,6 Mo</small></a>
+            <a class="bouton" href="guides/Guide-Manor-Lords-31-tous-les-batiments.pdf?v=20261207" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> le guide 31 (s’ouvre dans un nouvel onglet)</span></a>
+            <a class="bouton second" href="guides/Guide-Manor-Lords-31-tous-les-batiments.pdf?v=20261207" download><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> le guide 31 (2,5 Mo)</span> <small aria-hidden="true">2,5 Mo</small></a>
           </div>
           </div>
         </article>
         <article class="carte" id="g32">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">AVANCÉ</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-32-strategies-parties-types-carte.jpg" alt="Couverture du guide 32 : une vallée avec son village, sa rivière, son église et un manoir sur la colline" width="800" height="555" loading="lazy"><span class="numero-rond">32</span></div>
           <div class="carte-corps">
-            <h4>Les stratégies et les parties types</h4>
+            <h4><a class="lv-lien" href="guide-32.html">Les stratégies et les parties types</a></h4>
             <p class="resume">Huit parties types&nbsp;: choisir un but, un moteur, et savoir quand changer de plan.</p>
             <ul class="infos"><li>26 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -538,7 +781,7 @@
         <article class="carte" id="g33">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-33-problemes-frequents-carte.jpg" alt="Couverture du guide 33 : un village en automne, une maison à colombages, une famille et sa charrette près du puits" width="800" height="555" loading="lazy"><span class="numero-rond">33</span></div>
           <div class="carte-corps">
-            <h4>Les problèmes fréquents</h4>
+            <h4><a class="lv-lien" href="guide-33.html">Les problèmes fréquents</a></h4>
             <p class="resume">Si tu vois ça, fais ça&nbsp;: trouve ta panne, vérifie les causes dans l’ordre et applique le bon geste.</p>
             <ul class="infos"><li>34 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -550,7 +793,7 @@
         <article class="carte" id="g34">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-34-touches-carte.jpg" alt="Couverture du guide 34 : un seigneur à cheval devant une église en chantier, une grue de bois et un marché" width="800" height="555" loading="lazy"><span class="numero-rond">34</span></div>
           <div class="carte-corps">
-            <h4>Les touches</h4>
+            <h4><a class="lv-lien" href="guide-34.html">Les touches</a></h4>
             <p class="resume">Clavier, souris, AZERTY&nbsp;: les touches qui comptent, et en option les boutons en plus.</p>
             <ul class="infos"><li>28 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -562,7 +805,7 @@
         <article class="carte" id="g44">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-44-mises-a-jour-en-francais-carte.jpg" alt="Couverture du guide 44 : un village au bord d’une rivière, une maison en chantier et un marché, un château au loin" width="800" height="555" loading="lazy"><span class="numero-rond">44</span></div>
           <div class="carte-corps">
-            <h4>Les mises à jour en français</h4>
+            <h4><a class="lv-lien" href="guide-44.html">Les mises à jour en français</a></h4>
             <p class="resume">L’histoire du jeu, version par version&nbsp;: ce qui a changé, quand, et quel guide relire.</p>
             <ul class="infos"><li>32 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -574,7 +817,7 @@
         <article class="carte" id="g45">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">DÉBUTANT</span><span class="badge nouveau">NOUVEAU</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-45-problemes-techniques-carte.jpg" alt="Couverture du guide 45 : un atelier de charron au crépuscule, une roue sur l’établi et une lanterne allumée" width="800" height="555" loading="lazy"><span class="numero-rond">45</span></div>
           <div class="carte-corps">
-            <h4>Les problèmes techniques</h4>
+            <h4><a class="lv-lien" href="guide-45.html">Les problèmes techniques</a></h4>
             <p class="resume">Installer, lancer, ne pas planter, ne pas chauffer&nbsp;: quoi essayer, une chose à la fois.</p>
             <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -593,7 +836,7 @@
         <article class="carte" id="g35">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-35-techniques-de-jeu-carte.jpg" alt="Couverture du guide 35 : un village avec ses étals de marché, ses granges et ses champs" width="800" height="555" loading="lazy"><span class="numero-rond">35</span></div>
           <div class="carte-corps">
-            <h4>Les techniques de jeu&nbsp;: trucs et astuces</h4>
+            <h4><a class="lv-lien" href="guide-35.html">Les techniques de jeu&nbsp;: trucs et astuces</a></h4>
             <p class="resume">Les trucs et astuces qui font la différence&nbsp;: tenir deux ans, puis faire grandir ton domaine.</p>
             <ul class="infos"><li>31 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -605,7 +848,7 @@
         <article class="carte" id="g36">
           <div class="couv-cadre"><span class="cg-etiquettes"><span class="badge">INTERMÉDIAIRE</span></span><img class="cg-scene" src="images/Guide-Manor-Lords-36-village-en-crise-carte.jpg" alt="Couverture du guide 36 : un village sous la neige, un toit qui brûle, des villageois au puits et à la palissade" width="800" height="555" loading="lazy"><span class="numero-rond">36</span></div>
           <div class="carte-corps">
-            <h4>Les techniques de jeu&nbsp;: sauver un village en crise</h4>
+            <h4><a class="lv-lien" href="guide-36.html">Les techniques de jeu&nbsp;: sauver un village en crise</a></h4>
             <p class="resume">Famine, froid, feu, pillards, argent&nbsp;: quoi faire d’abord, et dans quel ordre.</p>
             <ul class="infos"><li>39 pages</li><li>Version 0.8.117</li><li class="v5-date v5-maj">Mis à jour le 5&nbsp;déc. 2026</li></ul>
             <div class="deux-boutons">
@@ -628,20 +871,6 @@
 
   <!-- ================= LISTE + À PROPOS ================= -->
   <div class="duo">
-    <section class="panneau" aria-labelledby="t-liste">
-      <div class="liste">
-        <img src="images/Liste-des-guides-Manor-Lords.jpg" alt="Couverture de la liste des guides" width="620" height="877" loading="lazy">
-        <div>
-          <p class="petit-titre">LA LISTE DES GUIDES</p>
-          <h2 id="t-liste">Toute la série, dans l’ordre</h2>
-          <p>Les 46 guides prévus, avec ceux qui sont déjà prêts. 2 pages à imprimer.</p>
-          <div class="deux-boutons">
-            <a class="bouton" href="guides/Liste-des-guides-Manor-Lords.pdf?v=5" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#lire"/></svg>Lire en ligne<span class="cache"> la liste des guides (s’ouvre dans un nouvel onglet)</span></a>
-            <a class="bouton second" href="guides/Liste-des-guides-Manor-Lords.pdf?v=5" download="Liste-des-guides-Manor-Lords.pdf"><svg aria-hidden="true"><use href="#telecharger"/></svg>Télécharger<span class="cache"> la liste des guides (0,9 Mo)</span> <small aria-hidden="true">0,9 Mo</small></a>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="panneau apropos" id="apropos" aria-labelledby="t-apropos">
       <div class="sceau"><img src="images/icone-180.png" alt="" width="180" height="180"></div>
       <p class="petit-titre">À PROPOS</p>
@@ -691,6 +920,29 @@
 
 </main>
 
+<!-- ================= NOUS CONTACTER (essai v7) : deux chemins, aucune clé, aucune adresse e-mail ================= -->
+<dialog class="contact" id="contact" aria-labelledby="t-contact">
+  <form method="dialog" class="contact-fermer-zone"><button class="contact-fermer" aria-label="Fermer">×</button></form>
+  <p class="petit-titre">NOUS CONTACTER</p>
+  <h2 id="t-contact">Comment veux-tu nous écrire&nbsp;?</h2>
+  <ul class="contact-choix ct-lanternes">
+    <li><svg class="ct-lanterne" viewBox="0 0 60 70" aria-hidden="true"><path d="M2 6h34M36 6v8" fill="none" stroke="#b6852f" stroke-width="2.4" stroke-linecap="round"/><path d="M8 6c0 8 8 12 16 8" fill="none" stroke="#b6852f" stroke-width="1.6"/><circle cx="36" cy="18" r="3" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M27 27h18l-3-6H30z" fill="#8a6428"/><rect x="28" y="27" width="16" height="24" rx="2" fill="rgba(241,198,107,.22)" stroke="#d9ab52" stroke-width="1.6"/><path d="M36 33c2 3 3.4 4.4 3.4 7a3.4 3.4 0 0 1-6.8 0c0-2.4 1.4-4 3.4-7z" fill="#F1C66B"/><path d="M27 51h18v4H27z" fill="#8a6428"/></svg><a href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg class="ct-picto" viewBox="0 0 64 52" aria-hidden="true"><path d="M6 6h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 8v-8H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M46 18h12a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-3v7l-8-7H32a4 4 0 0 1-4-4v-2"/><circle cx="14" cy="18" r="1.6"/><circle cx="22" cy="18" r="1.6"/><circle cx="30" cy="18" r="1.6"/></svg><b>Parler sur le Discord</b><span>Pose tes questions aux joueurs et à Hitmano, montre ton village.</span><em class="ct-bouton" aria-hidden="true">Rejoindre le Discord</em><span class="cache"> (s’ouvre dans un nouvel onglet)</span></a></li>
+    <li><svg class="ct-lanterne" viewBox="0 0 60 70" aria-hidden="true"><path d="M2 6h34M36 6v8" fill="none" stroke="#b6852f" stroke-width="2.4" stroke-linecap="round"/><path d="M8 6c0 8 8 12 16 8" fill="none" stroke="#b6852f" stroke-width="1.6"/><circle cx="36" cy="18" r="3" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M27 27h18l-3-6H30z" fill="#8a6428"/><rect x="28" y="27" width="16" height="24" rx="2" fill="rgba(241,198,107,.22)" stroke="#d9ab52" stroke-width="1.6"/><path d="M36 33c2 3 3.4 4.4 3.4 7a3.4 3.4 0 0 1-6.8 0c0-2.4 1.4-4 3.4-7z" fill="#F1C66B"/><path d="M27 51h18v4H27z" fill="#8a6428"/></svg><a href="#idees" data-contact-fermer><svg class="ct-picto" viewBox="0 0 64 52" aria-hidden="true"><path d="M32 14c-7-5-16-6-26-4v32c10-2 19-1 26 4 7-5 16-6 26-4V10c-10-2-19-1-26 4z"/><path d="M32 14v32"/><path d="M12 20h12M12 27h12M40 20h12M40 27h12"/></svg><b>Signaler une erreur ou proposer une idée</b><span>La boîte à idées, en bas de cette page. Pas besoin d’adresse mail.</span><em class="ct-bouton" aria-hidden="true">Ouvrir la boîte à idées</em></a></li>
+  </ul>
+  <div class="ct-avant">
+    <h3>Avant d’écrire</h3>
+    <details><summary>Les guides sont-ils gratuits&nbsp;?</summary><p>Oui. Tous les guides sont gratuits, sans compte et sans publicité.</p></details>
+    <details><summary>Je peux signaler une erreur dans un guide&nbsp;?</summary><p>Oui, et merci&nbsp;! Écris le numéro du guide et la page dans la boîte à idées, ou sur le Discord.</p></details>
+    <details><summary>Comment télécharger un guide en PDF&nbsp;?</summary><p>Sous chaque guide, le bouton «&nbsp;Télécharger&nbsp;» enregistre le fichier PDF. «&nbsp;Lire en ligne&nbsp;» l’ouvre sans l’enregistrer.</p></details>
+  </div>
+  <div class="ct-feu" aria-hidden="true"><svg viewBox="0 0 120 150"><defs><radialGradient id="ct-halo" cx="50%" cy="72%" r="50%"><stop offset="0" stop-color="#F1C66B" stop-opacity=".55"/><stop offset=".45" stop-color="#E8873A" stop-opacity=".18"/><stop offset="1" stop-color="#E8873A" stop-opacity="0"/></radialGradient><linearGradient id="ct-flamme" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8873A"/><stop offset=".6" stop-color="#F1C66B"/><stop offset="1" stop-color="#FFF3DC"/></linearGradient></defs>
+        <ellipse class="ct-lueur" cx="60" cy="108" rx="60" ry="42" fill="url(#ct-halo)"/>
+        <path class="ct-flamme" d="M60 22c10 18 26 30 26 54 0 17-12 30-26 30S34 93 34 76c0-12 6-19 11-27 2 8 5 12 9 14-3-14 0-28 6-41z" fill="url(#ct-flamme)"/>
+        <path d="M60 62c6 9 12 15 12 25a12 12 0 0 1-24 0c0-8 6-14 12-25z" fill="#FFF3DC" opacity=".75"/>
+        <path d="M24 122l72-14M96 122l-72-14" stroke="#7a5326" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#3a2a1f"><ellipse cx="22" cy="128" rx="10" ry="6"/><ellipse cx="44" cy="133" rx="11" ry="6"/><ellipse cx="72" cy="133" rx="11" ry="6"/><ellipse cx="97" cy="128" rx="10" ry="6"/></g></svg></div>
+</dialog>
+
 <!-- ================= PIED DE PAGE ================= -->
 <footer>
   <div class="pied">
@@ -720,6 +972,7 @@
     </div>
   </div>
   <div class="mentions">
+    <p class="sources">Les informations viennent des sources citées dans chaque guide. Présentation, mise en page, schémas et idée des couvertures : Hitmano ; les couvertures sont dessinées avec ChatGPT.</p>
     <p class="mention">Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse.</p>
     <p>Ces guides ne sont pas liés à Slavic Magic ni à Hooded Horse. Les images du jeu restent à leurs auteurs ; chaque image est signée dans les guides.</p>
     <p>© 2026 Hitmano · guides gratuits · à jour pour la version 0.8.117</p>
@@ -743,8 +996,13 @@
   });
 })();
 </script>
-<script src="v4/v4.js?v=3"></script>
+<script src="v4/v4.js?v=5"></script>
 <script src="v5.js"></script>
-<script src="v6.js?v=1"></script>
+<script src="v6.js?v=2"></script>
+<script src="v7.js?v=1"></script>
+<script src="v8.js?v=2"></script>
+<script src="v9.js?v=1"></script>
+<script src="v10.js?v=1"></script>
+<script src="v12.js?v=6"></script>
 </body>
 </html>

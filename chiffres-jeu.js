@@ -1,16 +1,16 @@
 /* =====================================================================
    LES CHIFFRES DU JEU utilisés par les calculettes (calculs.html).
    TOUS les chiffres sont ICI, et seulement ici : calculs.js ne contient aucun chiffre du jeu.
-   Quand le jeu change : Dustin relit ce fichier, Frankie change seulement les lignes concernées,
+   Quand le jeu change : on relit ce fichier, on change seulement les lignes concernées,
    puis change « version » et « relu ». La page affiche ces deux valeurs toute seule.
    sur: true  = officiel, ou données du jeu / plusieurs sources qui s'accordent.
    sur: false = ◇ (une seule source, conseil de joueurs, ou à vérifier en jeu) : affiché en gris avec « à vérifier en jeu ».
-   Source : Dustin, idee-outil-de-calcul\chiffres-pour-frankie.txt (04/12/2026).
+   Source : notre relecture du 04/12/2026.
    Marques dans les commentaires : [O] officiel · [D] données du jeu (0.8.048 / 0.8.097) · [J] joueurs · [notre choix] marge à nous.
    ===================================================================== */
 window.CHIFFRES_JEU = {
   version: "0.8.117",
-  relu: "04/12/2026",   /* date de relecture par Dustin */
+  relu: "04/12/2026",   /* date de notre relecture */
 
   /* Les mois du jeu (index 0 = janvier). Saisons [O wiki] : hiver décembre–février, printemps mars–mai, été juin–août, automne septembre–novembre. */
   mois: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
@@ -23,8 +23,8 @@ window.CHIFFRES_JEU = {
     marge: 0.2,                  /* + 20 % [notre choix, guide 2] */
     combustibleParAtelier: 1,    /* par atelier qui brûle (malterie, forge, bas fourneau, four à tuiles, four communal, manoir) et par mois [O wiki] ◇ (par bâtiment ? non précisé) */
     charbonsParBois: 2,          /* charbonnière : 1 bois de chauffage → 2 charbons [O wiki, D] ; bois et charbon comptent tous deux comme combustible [O] */
-    plafondCharbon: 1000,        /* [O ; dossier 31] */
-    nourritureParFamille: 1,     /* par famille et par mois [J + guide complet + manorlordsguide] ◇ léger (pas relu pour la 0.8.117) */
+    plafondCharbon: 1000,        /* [O] */
+    nourritureParFamille: 1,     /* par famille et par mois [J + nos guides + manorlordsguide] ◇ léger (pas relu pour la 0.8.117) */
     painsParFarineFour: 2,       /* four communal : 1 farine de blé → 2 pains [D 0.8.097] */
     painsParFarineBoulangerie: 4,/* boulangerie (extension) : 1 farine → 4 pains [D 0.8.097] */
     biens: [                     /* facultatif : 1 tous les N mois par famille du niveau donné et plus */

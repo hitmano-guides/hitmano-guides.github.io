@@ -1,0 +1,39 @@
+/* Les guides Manor Lords — v9 (essai du 05/12/2026) : les racines qui portent les cadres, et le feu (braises, étincelles).
+   Repères de design de l'équipe web : un décor qu'on sent plus qu'on ne le voit ; le texte reste roi. */
+
+/* ================= 1. LES RACINES (derrière tout le contenu, seulement dans les marges) ================= */
+.racines{position:absolute;top:0;left:0;z-index:-1;pointer-events:none;overflow:visible}
+.racines path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.racines .bois{stroke:#A8772A;opacity:.16}
+.racines .bois.fin{opacity:.12}
+.racines .noeud{fill:#A8772A;opacity:.16}
+/* la lumière qui court : cachée au repos, elle se « dessine » du pied du feu vers les cadres, orange puis or */
+.racines-lumiere{filter:drop-shadow(0 0 4px rgba(241,198,107,.6))}
+.racines .lueur{stroke:url(#racine-feu);opacity:0;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:opacity .8s}
+.racines-on .lueur{opacity:.35;animation:r-court var(--d) linear var(--t) forwards}
+@keyframes r-court{to{stroke-dashoffset:0}}
+.racines-sans-delai .lueur{animation:none;stroke-dashoffset:0}
+/* un cadre tenu : son bord se dore quand la lumière arrive (0,6 s), et revient au repos quand on éteint (0,8 s) */
+.tenu{transition:border-color .8s ease,box-shadow .8s ease}
+.tenu.tenu-allume{border-color:rgba(217,171,82,.55);box-shadow:inset 0 0 24px rgba(241,198,107,.06);transition-duration:.6s}
+
+/* ================= 2. LE FEU : BRAISES AU PIED DU FEU ================= */
+/* elles respirent 20 s (5 fois 4 s), puis restent rougeoyantes sans bouger */
+.braises{position:absolute;z-index:1;left:32%;width:36%;top:58%;height:18%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(232,135,58,.6),rgba(232,135,58,.22) 42%,rgba(232,135,58,0) 72%);
+  filter:blur(2px);opacity:.55;animation:braises 4s ease-in-out 5 forwards}
+@keyframes braises{0%,100%{opacity:.55}50%{opacity:.85}}
+body.v5-feu .braises{opacity:.3;animation:none}
+/* les étincelles du clic */
+.etincelles{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+/* ================= 3. MOINS DE MOUVEMENT : TOUT EST FIXE ================= */
+@media (prefers-reduced-motion:reduce){
+  .racines-on .lueur{stroke-dashoffset:0}
+  .braises{opacity:.6}
+  .racines .lueur,.tenu{transition:none}
+}
+
+/* « Les nouveautés » : les 6 vignettes sur une grille de 3 colonnes égales (2 rangées bien alignées) */
+.nouveautes-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;flex:1 1 640px}
+.nouveautes-texte{max-width:none}

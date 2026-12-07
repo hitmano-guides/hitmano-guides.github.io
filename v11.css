@@ -1,0 +1,57 @@
+/* Les guides Manor Lords — v11 (essai du 05/12/2026) : le haut de l'accueil, au plus près de la maquette A choisie par Hitmano.
+   L'image de l'arbre et celle du feu restent celles du site, telles quelles (seul le filtre d'affichage au repos change). */
+
+/* ================= 1. L'ARBRE AU REPOS : ON LE DEVINE, DORÉ, AVANT MÊME D'ALLUMER LE FEU ================= */
+.v5-eteint{filter:sepia(.45) saturate(1.1) brightness(.42) contrast(1.15)}
+
+/* ================= 2. DEUX BOUTONS AVEC PICTO, PUIS LA PROMESSE DU SITE ================= */
+.haut-centre .actions .a-picto{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.a-promesse{margin:16px 0 0;font-size:16px;letter-spacing:.04em;color:var(--or-pale);text-shadow:0 1px 6px rgba(0,0,0,.9)}
+
+/* ================= 3. LA BANDE DES 4 CHIFFRES : UN CADRE À DOUBLE FILET, DES BRINS DE LAURIER AUX DEUX BOUTS ================= */
+.chiffres{max-width:1180px}
+.chiffres ul{position:relative;display:flex;align-items:center;justify-content:center;gap:0;padding:6px 96px;
+  border:1px solid #b6852f;border-radius:14px;background:linear-gradient(180deg,rgba(33,22,15,.96),rgba(20,13,10,.96));
+  box-shadow:inset 0 0 0 5px rgba(20,13,10,.96),inset 0 0 0 6px rgba(241,198,107,.4),0 18px 40px rgba(0,0,0,.55)}
+.chiffres ul::before,.chiffres ul::after{content:"";position:absolute;top:50%;width:64px;height:40px;margin-top:-20px;background:no-repeat center/contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cg fill='none' stroke='%23d9ab52' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M4 30C20 28 38 22 60 8'/%3E%3C/g%3E%3Cg fill='%23d9ab52'%3E%3Cpath d='M14 28c-2-6 0-10 4-12 1 5-1 9-4 12z'/%3E%3Cpath d='M14 28c5 2 9 1 12-2-5-2-9-1-12 2z'/%3E%3Cpath d='M27 24c-1-6 1-10 5-12 1 5-1 9-5 12z'/%3E%3Cpath d='M27 24c5 1 9 0 11-4-5-1-9 0-11 4z'/%3E%3Cpath d='M40 18c0-6 3-9 7-10 0 5-3 8-7 10z'/%3E%3Cpath d='M40 18c5 0 8-2 10-6-5 0-8 2-10 6z'/%3E%3Cpath d='M52 11c1-5 4-7 8-7-1 4-4 6-8 7z'/%3E%3C/g%3E%3C/svg%3E")}
+.chiffres ul::before{left:20px;transform:scaleX(-1)}
+.chiffres ul::after{right:20px}
+.chiffres li{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 14px;white-space:nowrap}
+.chiffres li+li::before{top:28%;bottom:28%;background:rgba(217,171,82,.35)}
+.chiffres .c-picto{width:30px;height:30px;flex:none;fill:none;stroke:var(--or-vif);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.chiffres strong{display:inline;font-size:clamp(24px,2.4vw,32px)}
+.chiffres span{font-family:var(--titre);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--or-pale)}
+.chiffres .c-version{margin-right:-4px}
+.chiffres li:last-child strong{font-size:clamp(18px,1.8vw,24px)}
+
+/* ================= 4. LARGEURS PLUS ÉTROITES ================= */
+@media (max-width:1100px){
+  .chiffres ul{padding:6px 64px}
+  .chiffres ul::before,.chiffres ul::after{width:44px;height:30px;margin-top:-15px}
+  .chiffres ul::before{left:12px}.chiffres ul::after{right:12px}
+  .chiffres li{gap:8px;padding:18px 8px}
+  .chiffres .c-picto{width:24px;height:24px}
+  .chiffres span{font-size:13px}
+}
+@media (max-width:760px){
+  .chiffres ul{display:grid;grid-template-columns:1fr 1fr;padding:6px 10px}
+  .chiffres ul::before,.chiffres ul::after{display:none}
+  .chiffres li{flex-direction:column;gap:4px;padding:16px 6px;white-space:normal;text-align:center}
+  .chiffres .c-version{order:2;margin:0}
+  .a-promesse{font-size:14px}
+}
+
+/* ================= 5. LA BARRE EN HAUT, EN TRÈS PETITE LARGEUR ================= */
+/* « Propose tes idées » et « Nous contacter » ne tiennent plus côte à côte : on garde « Nous contacter »,
+   dont la fenêtre propose déjà la boîte à idées (et le Discord). */
+@media (max-width:560px){
+  .barre .menu{display:none}
+}
+
+/* ================= 6. LE FEU ALLUMÉ NE PASSE PLUS DERRIÈRE LES BOUTONS NI LA PROMESSE ================= */
+/* v5.js arrête le texte juste au-dessus du feu ; la ligne « Gratuit · Sans compte… » l'a allongé : on garde 48 px de plus,
+   et une ombre douce sous la ligne pour qu'elle reste lisible même avec de hautes flammes. */
+.v5-foyer .haut-centre{padding-bottom:calc(var(--v5-bas,34vh) + 48px)}
+.a-promesse{display:inline-block;padding:4px 14px;border-radius:999px;background:radial-gradient(ellipse at center,rgba(11,8,6,.72),rgba(11,8,6,0) 75%);
+  text-shadow:0 0 6px #0b0806,0 0 14px #0b0806,0 1px 2px #000}

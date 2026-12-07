@@ -1,0 +1,67 @@
+/* Les guides Manor Lords — v13 (essai du 07/12/2026) : les 3 peintures de la maquette A, faites par Solo avec ChatGPT.
+   Images utilisées telles quelles : seulement mises à l'échelle ou recadrées à l'affichage (aucune retouche du fichier). */
+
+/* ================= 1. L'EN-TÊTE : LE CHÊNE DORÉ ================= */
+/* Une seule peinture pour les deux états (la 1B) : éteint = assombrie par le filtre de v11, allumé = telle quelle.
+   Le fondu est donc parfait (rien ne bouge) ; le feu de camp reste celui du site, posé par v5.js sous le texte. */
+.v5-img{object-position:42% 50%}
+.v5-foyer .v5-allume{transition-duration:2.2s}
+/* le voile de l’ancienne image assombrissait les bords, là où la peinture met l’arbre et le village : il ne garde qu’une ombre douce derrière le texte et le fondu du bas */
+.v5-foyer::before{background:radial-gradient(ellipse 40% 46% at 50% 46%,rgba(11,8,6,.5),rgba(11,8,6,0) 78%),linear-gradient(180deg,rgba(11,8,6,.82) 0%,rgba(11,8,6,.45) 7%,rgba(11,8,6,0) 16%,rgba(11,8,6,0) 72%,var(--noir) 100%)}
+@media (max-width:760px){
+  .v5-img{object-position:9% 50%}
+  .v5-foyer::before{background:linear-gradient(180deg,rgba(11,8,6,.55) 0%,rgba(11,8,6,.35) 30%,rgba(11,8,6,.45) 70%,var(--noir) 100%)}
+}
+
+/* ================= 2. LE CHEMIN DES 8 ÉTAPES SUR LA PEINTURE DU CHEMIN ================= */
+/* La peinture est au format 3:1 : le cadre garde ce format, les 8 panneaux sont posés sur le chemin peint (v12.js),
+   la courbe dessinée en code n'est plus utile. */
+@media (min-width:761px){
+  .sentier.peint{height:auto;aspect-ratio:3/1;margin:8px 0 0;border-radius:14px;overflow:hidden;
+    background:url("images/peinture-2-chemin.jpg") center/100% 100% no-repeat;box-shadow:0 0 0 1px rgba(217,171,82,.35),0 16px 36px rgba(0,0,0,.5)}
+  .sentier.peint .sentier-trace{display:none}
+  .sentier.peint .poteau-plaque{box-shadow:0 6px 14px rgba(0,0,0,.6)}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .sentier.peint .sentier-liste > li{width:104px}
+  .sentier.peint .poteau-plaque{font-size:11.5px;padding:9px 4px 7px}
+}
+/* en colonne : la peinture en bandeau au-dessus de la liste des étapes */
+@media (max-width:760px){
+  .sentier.peint::before{content:"";display:block;aspect-ratio:3/1;margin-bottom:12px;border-radius:12px;
+    background:url("images/peinture-2-chemin.jpg") center/100% 100% no-repeat}
+}
+
+/* ================= 3. LES FAMILLES SUR LA PEINTURE DE L'ARBRE ================= */
+/* Une feuille au bout de chacune des 8 branches peintes ; la légende dans la bande sombre à droite de la peinture. */
+@media (min-width:1101px){
+  .fa-bloc.peint{display:block;position:relative;aspect-ratio:1672/941;border-radius:18px;overflow:hidden;
+    background:url("images/peinture-3-arbre-serie.jpg") center/100% 100% no-repeat;box-shadow:0 0 0 1px rgba(217,171,82,.35),0 18px 40px rgba(0,0,0,.5)}
+  .fa-bloc.peint .fa-arbre{position:absolute;inset:0;height:auto;background:none}
+  .fa-bloc.peint .fa-tronc{display:none}
+  .fa-bloc.peint .fa-feuilles > li{width:15.5%;height:auto;aspect-ratio:220/120}
+  .fa-bloc.peint .fa-texte{padding:0 13%}
+  .fa-bloc.peint .fa-nom{font-size:12.5px;line-height:1.15}
+  .fa-bloc.peint .fa-detail{font-size:11.5px}
+  .fa-bloc.peint .fa-legende{position:absolute;right:2.5%;top:50%;transform:translateY(-50%);width:19%;padding:14px 14px 4px;background:rgba(16,10,7,.82)}
+  .fa-bloc.peint .fa-legende li{padding:8px 0}
+}
+/* plus étroit : la peinture en bandeau, les feuilles rangées dessous */
+@media (max-width:1100px){
+  .fa-bloc.peint::before{content:"";display:block;aspect-ratio:1672/941;max-height:380px;width:100%;border-radius:16px;
+    background:url("images/peinture-3-arbre-serie.jpg") 40% 50%/cover no-repeat}
+  .fa-bloc.peint .fa-arbre{height:auto;background:none}
+  .fa-bloc.peint .fa-tronc{display:none}
+  .fa-bloc.peint .fa-feuilles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-items:center}
+  .fa-bloc.peint .fa-feuilles > li{position:static;transform:none;width:min(300px,100%);height:92px}
+}
+@media (max-width:760px){
+  .fa-bloc.peint .fa-feuilles{grid-template-columns:minmax(0,1fr)}
+  .fa-bloc.peint .fa-nom{font-size:12.5px}
+}
+
+/* ================= 4. LE FEU PEINT (peinture 1C, 07/12/2026) ================= */
+/* La peinture allumée a ses propres flammes au pied de l'arbre : le feu de camp dessiné en code n'est plus montré (sinon deux feux). */
+.v5-foyer .v5-feu-place{display:none}
+/* entre 761 et 1100 px, le cadrage glisse à gauche pour garder le feu peint dans l'image */
+@media (min-width:761px) and (max-width:1100px){ .v5-img{object-position:24% 50%} }

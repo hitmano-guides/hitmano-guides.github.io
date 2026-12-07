@@ -1,0 +1,75 @@
+/* Les guides Manor Lords — v8 (essai du 05/12/2026) : rameau « La suite de la série » et lanternes. Mêmes couleurs que base.css. */
+
+/* ================= 1. L'ARBRE : LES GUIDES 43 ET SUIVANTS SUR UNE LIGNE À PART, TOUT EN BAS ================= */
+.rameau-suite{flex-basis:100%;margin-top:6px}
+.rameau-suite .rameau-nom{cursor:default}
+.rameau-suite .rameau-nom:hover{background:none}
+.rameau-etoile{color:var(--or-vif);font-size:14px}
+
+/* ================= 2. LA LANTERNE : PENDUE DANS LE COIN HAUT-DROIT DE CHAQUE GRAND CADRE ================= */
+/* pas de cadre de bouton : un petit picto (22 px) et le mot « Allumer » ; la zone cliquable garde 44 px de haut */
+.lanterne{position:absolute;top:16px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 10px 0 8px;cursor:pointer;
+  border:1px solid transparent;border-radius:10px;background:none;color:var(--or-pale);
+  font-family:var(--titre);font-weight:700;font-size:13px;letter-spacing:.1em;transition:border-color .3s}
+.lanterne svg{width:22px;height:28px;flex:none;color:#A8772A;transition:color .4s,filter .4s}
+.lanterne .l-flamme{fill:#A8772A;transition:fill .4s}
+.lanterne:hover{border-color:var(--bord-fort)}
+.lanterne:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+/* la lanterne s'allume elle-même : c'est son effet visible avant celui du cadre */
+.lanterne[aria-pressed="true"] svg{color:var(--or);filter:drop-shadow(0 0 6px rgba(241,198,107,.7))}
+.lanterne[aria-pressed="true"] .l-flamme{fill:#F1C66B}
+/* les cadres qui la portent */
+.serie-arbre{padding-top:64px}
+.neuf-panneau:has(> .lanterne){position:relative}
+.neuf-panneau:has(> .lanterne) > .neuf-boite{margin-top:44px}
+#guides:has(> .entete .lanterne){position:relative}
+#guides > .entete .lanterne{right:17px} /* même verticale que les lanternes des cadres (qui ont 1 px de bord) */
+
+/* ================= 3. L'ARBRE S'ALLUME : LA LUEUR PART DU PIED ET SE RÉPAND ================= */
+.serie-arbre::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transform-origin:50% 100%;
+  background:radial-gradient(ellipse 65% 95% at 50% 100%,rgba(246,214,130,.22),rgba(217,171,82,.07) 55%,transparent 78%);transition:opacity .6s}
+.serie.lumiere .serie-arbre::after{animation:l-monte 1.8s ease-out forwards}
+@keyframes l-monte{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
+.serie.lumiere .feuille.prete svg{animation:l-feuille 1.1s ease-out both;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes l-feuille{0%{filter:none}45%{filter:drop-shadow(0 0 10px rgba(255,236,170,.95)) brightness(1.35)}100%{filter:drop-shadow(0 0 5px rgba(241,198,107,.7)) brightness(1.12)}}
+.serie.lumiere .feuille.avenir svg{animation:l-attente 1.1s ease-out both;animation-delay:calc(var(--i,0) * 55ms)}
+@keyframes l-attente{to{filter:drop-shadow(0 0 3px rgba(217,171,82,.45))}}
+
+/* ================= 4. LE PARCOURS : LA LANTERNE ÉCLAIRE LE CHEMIN, ÉTAPE PAR ÉTAPE ================= */
+#commencer .chemin::before{transition:border-color 1.2s}
+#commencer.lumiere .chemin::before{border-left-color:var(--or)}
+#commencer .chemin li{transition:background-color .6s}
+#commencer .chemin .borne{transition:background-color .5s,color .5s,box-shadow .5s}
+#commencer .chemin li.eclaire{background:radial-gradient(ellipse 55% 130% at 40px 50%,rgba(246,214,130,.13),transparent 72%)}
+#commencer .chemin li.eclaire .borne{background:var(--or);color:var(--noir);box-shadow:0 0 0 4px rgba(241,198,107,.18),0 0 18px rgba(246,214,130,.7)}
+
+/* ================= 5. LA BIBLIOTHÈQUE : UNE LUMIÈRE DE BOUGIE PASSE SUR CHAQUE ÉTAGÈRE ================= */
+#guides .famille{position:relative}
+#guides .famille::before,#guides .famille::after{content:"";position:absolute;inset:-12px -18px;border-radius:18px;pointer-events:none;opacity:0}
+/* la flamme qui passe, de gauche à droite */
+#guides .famille::after{background:radial-gradient(ellipse at center,rgba(255,214,140,.17),rgba(255,190,100,.05) 45%,transparent 70%) no-repeat;background-size:38% 100%;background-position:-60% 0}
+#guides.lumiere .famille::after{animation:l-bougie 2.2s ease-in-out both;animation-delay:calc(var(--i,0) * .35s)}
+@keyframes l-bougie{0%{opacity:0;background-position:-60% 0}15%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:160% 0}}
+/* la lumière douce qui reste ensuite */
+#guides .famille::before{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(246,214,130,.07),transparent 75%);transition:opacity .8s}
+#guides.lumiere .famille::before{animation:l-reste 1s ease-out both;animation-delay:calc(var(--i,0) * .35s + 1.4s)}
+@keyframes l-reste{from{opacity:0}to{opacity:1}}
+#guides .famille .cg-scene{transition:filter .8s}
+#guides.lumiere .famille .cg-scene{filter:brightness(1.08) saturate(1.06)}
+
+/* ================= 6. QUOI DE NEUF : LES POINTS DU JOURNAL S'ALLUMENT ================= */
+#nouveau.lumiere .fil-neuf li::before{animation:l-point 1s ease-out both;animation-delay:calc(var(--i,0) * .2s)}
+@keyframes l-point{50%{background:#fff3c9;box-shadow:0 0 0 6px rgba(241,198,107,.22),0 0 22px rgba(255,236,170,.95)}100%{background:var(--or);box-shadow:0 0 14px rgba(246,214,130,.8)}}
+#nouveau .fil-neuf time{transition:color .6s}
+#nouveau.lumiere .fil-neuf time{color:var(--or-vif)}
+
+/* ================= 7. MOINS DE MOUVEMENT : TOUT S'ALLUME D'UN COUP ================= */
+/* (base.css coupe toutes les animations dans ce cas : on pose donc directement l’état allumé, sans mouvement) */
+@media (prefers-reduced-motion:reduce){
+  .serie.lumiere .serie-arbre::after{opacity:1;transform:none}
+  .serie.lumiere .feuille.prete svg{filter:drop-shadow(0 0 5px rgba(241,198,107,.7)) brightness(1.12)}
+  .serie.lumiere .feuille.avenir svg{filter:drop-shadow(0 0 3px rgba(217,171,82,.45))}
+  #guides.lumiere .famille::before{opacity:1}
+  #nouveau.lumiere .fil-neuf li::before{background:var(--or);box-shadow:0 0 14px rgba(246,214,130,.8)}
+  .lanterne,.lanterne *,.lanterne svg,#commencer .chemin li,#commencer .chemin .borne,#commencer .chemin::before,#guides .famille .cg-scene,#nouveau .fil-neuf time{transition:none}
+}

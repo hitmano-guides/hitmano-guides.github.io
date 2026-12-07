@@ -6,7 +6,7 @@
 (function(){
   var cadre=document.querySelector(".nouveautes[data-guides]");
   if(!cadre) return;
-  var nums=cadre.getAttribute("data-guides").split(/\s+/).filter(Boolean);
+  var nums=cadre.getAttribute("data-guides").split(/\s+/).filter(Boolean).slice(0,6); /* 6 nouveautés au plus, les plus récentes d'abord */
   var ul=document.createElement("ul"); ul.className="nouveautes-liste";
   nums.forEach(function(n){
     var carte=document.getElementById("g"+n); if(!carte) return;

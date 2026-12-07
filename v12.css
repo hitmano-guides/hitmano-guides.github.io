@@ -1,0 +1,262 @@
+/* Les guides Manor Lords — v12 (essai du 05/12/2026) : morceaux de la maquette A choisie par Hitmano. Mêmes couleurs que base.css. */
+
+/* ================= 1. « PAR OÙ COMMENCER ? » : LE CHEMIN LUMINEUX ET SES 8 PANNEAUX ================= */
+/* le cadre du parcours passe sur une colonne : le titre, le chemin sur toute la largeur, puis le détail des étapes */
+.parcours-panneau:has(.sentier){grid-template-columns:minmax(0,1fr)}
+.parcours-panneau:has(.sentier) > *{grid-column:1}
+.parcours-panneau:has(.sentier) > .neuf-boite{grid-row:auto;margin-top:6px}
+.parcours-panneau:has(.sentier) .parcours-intro{max-width:none}
+.parcours-panneau:has(.sentier) > .petit-titre,.parcours-panneau:has(.sentier) > h2{justify-self:start}
+
+.sentier{position:relative;height:250px;margin:4px -6px 0}
+.sentier-trace{position:absolute;inset:0;overflow:visible}
+.sentier-trace path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sentier-halo{stroke:#E8873A;stroke-width:16;opacity:.16;filter:blur(5px)}
+.sentier-or{stroke:url(#sentier-or);stroke-width:5;opacity:.75;filter:drop-shadow(0 0 6px rgba(241,198,107,.7))}
+.sentier-coeur{stroke:#FFF3DC;stroke-width:1.2;opacity:.55}
+.sentier-lumiere .sentier-or{opacity:1}
+.sentier-lumiere .sentier-halo{opacity:.3}
+.sentier-liste{list-style:none;margin:0;padding:0}
+/* chaque panneau est planté sur le chemin : le pied touche la ligne, le numéro en haut */
+.sentier-liste > li{position:absolute;left:var(--x,0);top:var(--y,0);transform:translate(-50%,-100%);width:132px}
+.poteau{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff3dc}
+.poteau-num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:-6px;position:relative;z-index:1;
+  font-family:var(--titre);font-weight:700;font-size:17px;color:var(--or-vif);background:var(--noir);border:1.5px solid var(--or);
+  box-shadow:0 0 12px rgba(241,198,107,.35);transition:background-color .4s,color .4s,box-shadow .4s}
+.poteau-plaque{display:block;width:100%;padding:12px 8px 9px;text-align:center;font-family:var(--titre);font-weight:700;font-size:13.5px;line-height:1.25;
+  border:1px solid #8a6428;border-radius:8px;background:linear-gradient(180deg,#2a1b12,#170f0a);
+  box-shadow:inset 0 0 0 3px #1d130d,inset 0 0 0 4px rgba(241,198,107,.25),0 6px 14px rgba(0,0,0,.5);transition:border-color .3s,box-shadow .3s}
+.poteau-pied{display:block;width:4px;height:22px;background:linear-gradient(180deg,#5a3c22,#3a2716);border-radius:0 0 2px 2px}
+.poteau:hover .poteau-plaque{border-color:var(--or-vif)}
+.poteau:focus-visible{outline:none}
+.poteau:focus-visible .poteau-plaque{outline:2px solid var(--or-vif);outline-offset:3px}
+/* allumé par la lanterne du parcours */
+.sentier-liste > li.eclaire .poteau-num{background:var(--or);color:var(--noir);box-shadow:0 0 0 4px rgba(241,198,107,.18),0 0 18px rgba(246,214,130,.75)}
+.sentier-liste > li.eclaire .poteau-plaque{border-color:var(--or)}
+/* l'étape choisie sur le chemin brille un instant dans le cadre du détail */
+#commencer .chemin li.repere{animation:s-repere 1.8s ease-out}
+@keyframes s-repere{0%{background-color:rgba(246,214,130,.22)}100%{background-color:transparent}}
+
+@media (max-width:1100px){
+  .sentier{height:240px}
+  .sentier-liste > li{width:108px}
+  .poteau-plaque{font-size:12px;padding:11px 5px 8px}
+}
+/* étroit : le chemin descend, les panneaux en colonne le long d'un filet doré */
+@media (max-width:760px){
+  .sentier{height:auto;margin:10px 0 4px}
+  .sentier-trace{display:none}
+  .sentier-liste{position:relative;display:grid;gap:10px;padding-left:22px}
+  .sentier-liste::before{content:"";position:absolute;left:16px;top:10px;bottom:10px;width:3px;border-radius:2px;
+    background:linear-gradient(180deg,#E8873A,#F1C66B);box-shadow:0 0 8px rgba(241,198,107,.6)}
+  .sentier-liste > li{position:static;transform:none;width:auto}
+  .poteau{flex-direction:row;gap:10px}
+  .poteau-num{margin:0 0 0 -22px;flex:none}
+  .poteau-plaque{text-align:left;padding:9px 12px}
+  .poteau-pied{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .poteau-num,.poteau-plaque{transition:none}
+  #commencer .chemin li.repere{animation:none;background-color:rgba(246,214,130,.12)}
+}
+
+/* ================= 2. LANTERNES EN PETITE LARGEUR ================= */
+/* sous 760 px, le coin haut-droit est pris par le petit titre : la lanterne vient se placer sous le titre du cadre
+   (l'arbre garde la sienne dans le coin : sa boîte a la place en haut) */
+@media (max-width:760px){
+  .neuf-panneau > .lanterne,#guides > .entete .lanterne{position:static;justify-self:start;margin:2px 0 6px -8px}
+  #guides > .entete .lanterne{margin:10px auto 0}
+  .neuf-panneau:has(> .lanterne) > .neuf-boite{margin-top:6px}
+}
+
+/* ================= 3. L'ARBRE DE LA SÉRIE FAÇON A : LES FAMILLES EN GRANDES FEUILLES, LA LÉGENDE À DROITE ================= */
+.fa-bloc{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:center;margin:0 0 30px}
+.fa-arbre{position:relative;height:540px;border-radius:18px;
+  background:radial-gradient(ellipse 45% 55% at 50% 62%,rgba(217,171,82,.13),transparent 70%)}
+.fa-tronc{position:absolute;inset:0;overflow:visible}
+.fa-bois{filter:drop-shadow(0 0 8px rgba(241,198,107,.45))}
+.fa-branche{fill:none;stroke:url(#fa-or);stroke-linecap:round}
+.fa-fut{fill:url(#fa-or)}
+.fa-racine{fill:none;stroke:#b98a3a;stroke-width:6;stroke-linecap:round;opacity:.8}
+.fa-feuilles{list-style:none;margin:0;padding:0}
+.fa-feuilles > li{position:absolute;left:var(--x);top:var(--y);width:220px;height:120px;transform:translate(-50%,-50%)}
+.fa-feuille{position:relative;display:grid;place-items:center;width:100%;height:100%;text-decoration:none;transition:transform .3s,filter .3s}
+.fa-forme{position:absolute;inset:0;width:100%;height:100%}
+.fa-prete .fa-limbe{fill:#e2b85c;stroke:#fff1be;stroke-width:1.5}
+.fa-prete{filter:drop-shadow(0 0 10px rgba(241,198,107,.45))}
+.fa-prete .fa-nervure{fill:none;stroke:rgba(122,74,22,.2);stroke-width:1.2}
+.fa-avenir .fa-limbe{fill:#3a2717;stroke:#7a5a32;stroke-width:1.5}
+.fa-avenir .fa-nervure{fill:none;stroke:rgba(217,171,82,.14);stroke-width:1}
+.fa-texte{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 30px;text-align:center}
+.fa-nom{font-family:var(--titre);font-weight:700;font-size:15px;line-height:1.15;letter-spacing:.02em}
+.fa-detail{margin-top:3px;font-style:italic;font-size:14px}
+.fa-prete .fa-nom{color:#3b2208}.fa-prete .fa-detail{color:#5a3712}
+.fa-avenir .fa-nom{color:var(--or-pale)}.fa-avenir .fa-detail{color:var(--gris)}
+.fa-etoile{position:absolute;top:2px;right:22px;font-size:22px;line-height:1;color:var(--or-vif);text-shadow:0 0 10px rgba(255,236,170,.95)}
+.fa-feuille:hover{transform:scale(1.04)}
+.fa-feuille:focus-visible{outline:2px solid var(--or-vif);outline-offset:4px;border-radius:50%}
+.serie.lumiere .fa-prete{filter:drop-shadow(0 0 16px rgba(255,236,170,.75)) brightness(1.08)}
+/* la légende, dans un cadre à double filet */
+.fa-legende{padding:18px 18px 8px;border:1px solid #b6852f;border-radius:14px;background:linear-gradient(180deg,var(--carte2),var(--noir2));
+  box-shadow:inset 0 0 0 5px var(--noir2),inset 0 0 0 6px rgba(241,198,107,.3)}
+.fa-legende-titre{margin:0 0 10px;text-align:center;font-family:var(--titre);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:var(--or-vif)}
+.fa-legende ul{list-style:none;margin:0;padding:0}
+.fa-legende li{display:grid;grid-template-columns:30px 1fr;column-gap:10px;padding:10px 0;border-top:1px solid var(--bord)}
+.fa-legende b{font-family:var(--titre);color:#fff3dc;font-size:15px;font-weight:700}
+.fa-legende li span:last-child{grid-column:2;color:var(--gris);font-size:14.5px;line-height:1.35}
+.fa-pastille{grid-row:1 / span 2;align-self:center;width:28px;height:18px;border-radius:50%;transform:rotate(-20deg)}
+.fa-p-prete{background:#e2b85c;box-shadow:0 0 8px rgba(241,198,107,.6)}
+.fa-p-avenir{background:#3a2717;border:1px solid #7a5a32}
+.fa-p-neuf{transform:none;width:auto;height:auto;color:var(--or-vif);font-size:22px;text-align:center;text-shadow:0 0 8px rgba(255,236,170,.9)}
+
+@media (max-width:1100px){
+  .fa-bloc{grid-template-columns:minmax(0,1fr)}
+  .fa-arbre{height:500px}
+  .fa-feuilles > li{width:180px;height:104px}
+  .fa-nom{font-size:13.5px}.fa-detail{font-size:13px}
+  .fa-legende ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px}
+  .fa-legende li{border-top:0}
+}
+@media (max-width:760px){
+  .fa-arbre{height:auto;background:none}
+  .fa-tronc{display:none}
+  .fa-feuilles{display:grid;grid-template-columns:1fr;gap:8px;justify-items:center}
+  .fa-feuilles > li{position:static;transform:none;width:min(300px,100%);height:88px}
+  .fa-texte{padding:0 18px}
+  .fa-legende ul{grid-template-columns:1fr}
+  .fa-legende li{border-top:1px solid var(--bord)}
+}
+@media (prefers-reduced-motion:reduce){ .fa-feuille{transition:none} .fa-feuille:hover{transform:none} }
+
+/* ================= 4. LES NOUVEAUTÉS FAÇON A : 6 CARTES AVEC IMAGE, RUBAN « NOUVEAU », NUMÉRO ET NIVEAU ================= */
+.nouveautes.nv-cartes{display:block;padding:22px 22px 24px}
+.nv-cartes .nouveautes-titre{margin:0 0 18px;text-align:center;font-size:24px;letter-spacing:.1em}
+.nv-cartes .nouveautes-liste{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.nv-cartes .nouveautes-liste a{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;height:100%;padding:0;overflow:hidden;
+  border:1px solid #8a6428;border-radius:12px;background:var(--noir2);box-shadow:inset 0 0 0 4px var(--noir2),inset 0 0 0 5px rgba(241,198,107,.22)}
+.nv-cartes .nouveautes-liste a:hover{background:#1d130d;border-color:var(--or)}
+.nv-cartes .nouveautes-liste img{width:100%;height:auto;aspect-ratio:800/555;border:0;border-radius:11px 11px 0 0;object-fit:cover}
+.nv-cartes .nouveautes-texte{max-width:none;flex:1;display:block;padding:12px 10px 6px;text-align:center;font-family:var(--titre);font-weight:700;font-size:14.5px;line-height:1.25;color:#fff3dc}
+.nv-ruban{position:absolute;top:8px;left:0;padding:3px 10px 3px 8px;font-family:var(--titre);font-weight:700;font-size:11px;letter-spacing:.1em;color:#fff3dc;
+  background:var(--brique);border-radius:0 4px 4px 0;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.nv-num{position:absolute;top:8px;right:8px;padding:2px 8px;font-family:var(--titre);font-weight:700;font-size:12px;color:var(--or-vif);background:rgba(11,8,6,.82);border-radius:999px}
+.nv-niveau{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 10px 12px;padding-top:8px;border-top:1px solid var(--bord);
+  font-family:var(--titre);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--or-pale)}
+.nv-niveau svg{width:14px;height:12px;fill:var(--or)}
+@media (max-width:1100px){ .nv-cartes .nouveautes-liste{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:560px){ .nv-cartes .nouveautes-liste{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .nv-cartes .nouveautes-texte{font-size:13.5px} }
+
+/* ================= 5. « QUOI DE NEUF ? » FAÇON A : UN JOURNAL DATÉ EN RANGÉES ================= */
+#nouveau.journal-a{grid-template-columns:minmax(0,1fr)}
+#nouveau.journal-a > *{grid-column:1}
+#nouveau.journal-a > .neuf-boite{grid-column:1;grid-row:auto;margin-top:6px}
+.journal-a > .petit-titre,.journal-a > h2{justify-self:start}
+.journal-a .neuf-defile{height:340px} /* même hauteur que le cadre du parcours (règle des deux cadres) */
+.journal-a .fil-neuf li{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;column-gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(217,171,82,.14)}
+.journal-a .fil-neuf li:last-child{border-bottom:0}
+.journal-a .fil-neuf li::before{top:17px}
+.journal-a .fil-neuf time{font-size:14px;letter-spacing:.1em;color:var(--or-pale)}
+.journal-a .fil-neuf p{margin:0}
+.j-tag{justify-self:end;padding:3px 10px;border:1px solid #b6852f;border-radius:4px;font-family:var(--titre);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--or-vif);white-space:nowrap}
+@media (max-width:1100px){ .journal-a .fil-neuf li{grid-template-columns:150px minmax(0,1fr) auto} }
+@media (max-width:760px){
+  .journal-a .fil-neuf li{grid-template-columns:1fr auto;row-gap:4px}
+  .journal-a .fil-neuf time{grid-column:1}
+  .j-tag{grid-column:2;grid-row:1}
+  .journal-a .fil-neuf p{grid-column:1 / -1}
+}
+
+/* ================= 5. LA BIBLIOTHÈQUE EN LIGNES, COMME LA PAGE SÉRIE DU A ================= */
+/* Même code de carte (liens ?v et download inchangés) : on encadre les lignes d'un double filet doré,
+   l'image grandit avec un fin cadre, « N° 16 · DÉBUTANT » tient sur une ligne, les guides à venir sont des lignes plus sombres. */
+main #guides .famille .grille,main #guides .famille .grille:has(> :nth-child(2)),main #guides .famille .grille:has(> :only-child){
+  border:1px solid #b6852f;border-radius:14px;padding:4px 18px;background:linear-gradient(180deg,rgba(33,22,15,.9),rgba(20,13,10,.9));
+  box-shadow:inset 0 0 0 5px rgba(20,13,10,.95),inset 0 0 0 6px rgba(241,198,107,.32),0 14px 34px rgba(0,0,0,.45)}
+main #guides .famille .carte:last-child{border-bottom:0}
+main #guides .famille .carte .couv-cadre img.cg-scene{border:1px solid rgba(217,171,82,.6);border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+main #guides .famille .carte .numero-rond{color:#E8873A;font-size:14px;line-height:22px;letter-spacing:.08em;margin-right:8px}
+main #guides .famille .carte .cg-etiquettes .badge:not(.nouveau){padding:0;border:0;border-radius:0;color:#E8873A;font-size:14px;line-height:22px;letter-spacing:.1em}
+main #guides .famille .carte .cg-etiquettes .badge:not(.nouveau)::before{content:"· ";margin-left:-4px}
+main #guides .famille .carte .infos{font-style:italic}
+@media (min-width:761px){
+  main #guides .famille .carte{grid-template-columns:270px auto minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;align-content:center;padding:12px 4px}
+  main #guides .famille .carte .couv-cadre img.cg-scene{width:270px;height:112px;object-position:center 60%} /* bandeau large comme le A : recadrage seulement */
+}
+@media (min-width:761px) and (max-width:1100px){
+  main #guides .famille .carte{grid-template-columns:200px auto minmax(0,1fr) auto}
+  main #guides .famille .carte .couv-cadre img.cg-scene{width:200px;height:100px}
+}
+@media (max-width:760px){
+  main #guides .famille .grille,main #guides .famille .grille:has(> :nth-child(2)),main #guides .famille .grille:has(> :only-child){padding:4px 14px}
+  /* ordre fixe : image, puis « N° 7 · DÉBUTANT », titre, résumé, infos, boutons */
+  main #guides .famille .carte .couv-cadre img.cg-scene{grid-row:1}
+  main #guides .famille .carte .numero-rond,main #guides .famille .carte .cg-etiquettes{grid-row:2}
+  main #guides .famille .carte h4{grid-row:3}
+  main #guides .famille .carte .resume{grid-row:4}
+  main #guides .famille .carte .infos{grid-row:5}
+  main #guides .famille .carte .deux-boutons{grid-row:6}
+}
+/* les guides à venir : collés sous le cadre, lignes sombres avec une petite feuille et « À venir » */
+main #guides .famille .grille + .a-venir{margin-top:0}
+main #guides .famille .grille:has(+ .a-venir){border-bottom-left-radius:0;border-bottom-right-radius:0}
+main #guides .famille .a-venir{display:flex;flex-direction:column;gap:0;padding:2px 18px;border:1px solid #b6852f;border-radius:14px;background:#0d0907}
+main #guides .famille .grille + .a-venir{border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+main #guides .famille .a-venir li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;padding:14px 4px;
+  background:none;border:0;border-radius:0;border-bottom:1px solid rgba(217,171,82,.14);color:#cdbfa8;font-family:var(--titre);font-size:18px;opacity:.85}
+main #guides .famille .a-venir li:last-child{border-bottom:0}
+main #guides .famille .a-venir li::before{content:"À venir";grid-column:2;grid-row:1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+main #guides .famille .a-venir b{grid-column:1;grid-row:1 / 3;position:relative;background:none;border:1px dashed rgba(217,171,82,.45);color:var(--or-pale)}
+
+/* ================= 6. « NOUS CONTACTER », COMME LA PAGE CONTACT DU A ================= */
+/* Deux cartes sous deux lanternes, « Avant d'écrire » en trois questions, le feu en bas. Aucune adresse mail, aucune clé. */
+.contact:has(.ct-lanternes){width:min(820px,calc(100% - 32px));max-height:calc(100vh - 32px);text-align:center;
+  background:radial-gradient(ellipse at 50% 100%,rgba(232,135,58,.16),transparent 55%),linear-gradient(180deg,#1b120c,#0d0907)}
+.contact:has(.ct-lanternes) h2{padding:0 30px}
+.ct-lanternes{grid-template-columns:1fr 1fr;gap:22px;margin-top:6px}
+.ct-lanternes li{display:flex;flex-direction:column;align-items:center}
+.ct-lanterne{width:88px;height:103px;margin-bottom:-22px;position:relative;z-index:1;filter:drop-shadow(0 0 8px rgba(241,198,107,.55))}
+.ct-lanternes li:first-child .ct-lanterne{transform:scaleX(-1)}
+.ct-lanternes a{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 18px 22px;border:1px solid #b6852f;border-radius:14px;
+  background:linear-gradient(180deg,rgba(33,22,15,.96),rgba(20,13,10,.96));box-shadow:inset 0 0 0 5px rgba(20,13,10,.96),inset 0 0 0 6px rgba(241,198,107,.32)}
+.ct-picto{width:64px;height:52px;fill:none;stroke:var(--or-vif);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ct-lanternes b{font-size:20px;line-height:1.25;color:#fff3dc}
+.ct-lanternes span:not(.cache){font-size:16.5px;line-height:1.4}
+.ct-bouton{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font-style:normal;font-family:var(--titre);font-weight:700;
+  font-size:15px;color:var(--noir);background:linear-gradient(180deg,#f1c66b,#c99a3e);box-shadow:0 3px 0 #7a5420}
+.ct-lanternes a:hover .ct-bouton,.ct-lanternes a:focus-visible .ct-bouton{filter:brightness(1.08)}
+.ct-avant{margin-top:22px;padding:18px 20px;border:1px solid #b6852f;border-radius:14px;text-align:left;
+  box-shadow:inset 0 0 0 5px #120c08,inset 0 0 0 6px rgba(241,198,107,.25)}
+.ct-avant h3{margin:0 0 12px;text-align:center;font-family:var(--titre);font-size:21px;color:#fff3dc}
+.ct-avant details{border:1px solid rgba(217,171,82,.45);border-radius:8px;margin-top:8px}
+.ct-avant summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 14px;cursor:pointer;list-style:none;font-size:17px;color:var(--texte)}
+.ct-avant summary::-webkit-details-marker{display:none}
+.ct-avant summary::after{content:"+";font-size:24px;line-height:1;color:var(--or-vif)}
+.ct-avant details[open] summary::after{content:"−"}
+.ct-avant summary:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.ct-avant details p{margin:0;padding:0 14px 12px;font-size:16.5px;line-height:1.5;color:var(--gris)}
+.ct-feu{display:flex;justify-content:center;margin:12px 0 -12px}
+.ct-feu svg{width:84px;height:auto;overflow:visible}
+@media (max-width:640px){
+  .contact:has(.ct-lanternes){padding:22px 16px}
+  .ct-lanternes{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+
+/* ================= 7. LES CHIFFRES À RETENIR : 8 LANTERNES (repris du D) ================= */
+.retenir .entete{margin-bottom:26px}
+.rt-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rt-liste li{display:flex;align-items:flex-start;gap:14px;padding:16px 16px 14px;border:1px solid #b6852f;border-radius:12px;
+  background:linear-gradient(180deg,rgba(33,22,15,.96),rgba(20,13,10,.96));box-shadow:inset 0 0 0 4px rgba(20,13,10,.96),inset 0 0 0 5px rgba(241,198,107,.25)}
+.rt-lanterne{flex:none;width:34px;height:50px;filter:drop-shadow(0 0 7px rgba(241,198,107,.5))}
+.rt-liste strong{display:block;font-family:var(--titre);font-size:26px;line-height:1.1;color:var(--or-vif)}
+.rt-liste p{margin:4px 0 6px;font-size:16px;line-height:1.4;color:var(--texte)}
+.rt-liste a{font-size:14px;color:var(--or-pale)}
+.rt-liste a:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+@media (max-width:1300px){ .retenir{padding-inline:16px} }
+@media (max-width:1100px){ .rt-liste{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .rt-liste{grid-template-columns:minmax(0,1fr);gap:10px} }
+
+/* ================= 8. LE TITRE DE CHAQUE GUIDE MÈNE À SA PAGE « LIVRE OUVERT » ================= */
+main #guides .carte h4 .lv-lien{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s}
+main #guides .carte h4 .lv-lien:hover{background-size:100% 1px;color:#fff3dc}
+main #guides .carte h4 .lv-lien:focus-visible{outline:2px solid var(--or-vif);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){ main #guides .carte h4 .lv-lien{transition:none} }
