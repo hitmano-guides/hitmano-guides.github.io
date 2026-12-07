@@ -66,10 +66,31 @@
 .k-haut-de-page{text-align:right;margin:18px 0 0 !important;font-size:15px}
 .k-haut-de-page a{color:var(--or-pale)}
 
+/* 4 bis. Ce qui est sûr, ce qui reste à vérifier, notre avis */
+.k-commun-haut{max-width:980px;margin:40px auto 0}
+.k-commun-haut h2{font-size:30px}
+.k-note{font-size:19px;color:#fff3dc;padding:12px 16px;border-left:3px solid var(--or);background:rgba(217,171,82,.08);border-radius:0 10px 10px 0}
+.k-legende{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px;color:var(--gris)}
+.k-legende b{color:var(--or-pale)}
+.k-colonnes h3 small,.k-reperes dt small,.k-tableau th small,.k-verifier h3 small{font-family:"EB Garamond",Georgia,serif;font-size:14px;letter-spacing:0;text-transform:none;color:var(--gris);font-weight:400}
+.k-colonnes ul b,.k-verifier b{color:#fff3dc}
+.k-conseils{margin:0;padding-left:1.4em}
+.k-conseils li{margin:0 0 8px}
+.k-conseils li::marker{font-family:var(--titre);color:var(--or-vif);font-weight:700}
+.k-verifier{margin:24px 0 0;padding:16px 20px;border:1px dashed var(--bord-fort);border-radius:12px;background:rgba(11,8,6,.35)}
+.k-verifier h3{font-family:var(--titre);font-size:17px;color:var(--or-pale);margin:0 0 8px}
+.k-verifier ul{margin:0;padding-left:1.2em;color:var(--texte)}
+.k-verifier li{margin:0 0 6px}
+.k-avis,.k-attention{margin:12px 0 0 !important;font-size:17px}
+.k-attention{color:#ffe2d6}
+.k-attention b{color:var(--brique-clair)}
+.k-num{font-family:var(--titre);font-weight:700;color:var(--or-vif);text-align:center !important}
+.k-sous-tableau{margin:14px 0 0 !important;font-size:16px;color:var(--gris)}
+
 /* 5. Pour bien choisir (guides communs), puis les sources */
 .k-commun,.k-sources{max-width:980px;margin:40px auto 0}
 .k-commun h2,.k-sources h2{font-size:26px}
-.k-sources ol{margin:0;padding-left:1.4em;color:var(--texte);font-size:16px}
+.k-sources ul,.k-sources ol{margin:0;padding-left:1.4em;color:var(--texte);font-size:16px}
 .k-sources li{margin:0 0 6px;overflow-wrap:anywhere}
 .k-sources a{color:var(--or-pale)}
 .k-retour{text-align:center;margin:44px 0 0}
@@ -77,7 +98,8 @@
 /* 6. Écrans plus étroits */
 @media (max-width:760px){
   .k-haut .menu{flex-wrap:wrap;justify-content:flex-end}
-  .k-fiche,.k-tableau-cadre,.k-commun,.k-sources{padding:22px 18px}
+  .k-fiche,.k-tableau-cadre,.k-commun,.k-commun-haut,.k-sources{padding:22px 18px}
+  .k-verifier{padding:14px 14px}
   .k-fiche-haut{grid-template-columns:1fr}
-  .k-fiche h2,.k-tableau-cadre h2{font-size:26px}
+  .k-fiche h2,.k-tableau-cadre h2,.k-commun-haut h2{font-size:26px}
 }

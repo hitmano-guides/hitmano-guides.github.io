@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les cartes de Manor Lords · par Hitmano</title>
-<meta name="description" content="Une fiche par carte de Manor Lords, en français : le terrain, les ressources, les atouts, les pièges, pour qui elle est faite, et les guides qui aident.">
+<meta name="description" content="Les 9 cartes de Manor Lords, en français : relief, eau, régions, difficulté, conseils de départ et les guides qui aident. Ce qui est sûr est séparé de ce qui reste à vérifier.">
 <meta name="author" content="Hitmano">
 <meta name="theme-color" content="#0b0806">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
@@ -12,7 +12,7 @@
 <link rel="preload" href="polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="cartes.css?v=1">
+<link rel="stylesheet" href="cartes.css?v=2">
 </head>
 <body data-jeu="manor-lords">
 <!-- LES CARTES : page fabriquée par fabriquer-page-cartes.js depuis fiches-cartes.json. Ne pas la retoucher à la main. -->
@@ -32,269 +32,479 @@
   <div class="k-titre">
     <p class="surtitre">LES CARTES</p>
     <h1>Choisir sa carte</h1>
-    <p class="devise">Une fiche par carte&nbsp;: le terrain, les ressources, ses atouts, ses pièges, et les guides qui t’aident à bien y démarrer.</p>
+    <p class="devise">Neuf cartes, neuf façons de bâtir. Avant de lancer ta partie, regarde le relief, l’eau et la place pour les champs&nbsp;: la carte compte autant que la difficulté.</p>
     <p class="k-version">Fiches pour la version <b>0.8.117</b> du jeu.</p>
     <ul class="k-sommaire" aria-label="Les cartes">
-      <li><a href="#carte-1">Carte 1</a></li>
-      <li><a href="#carte-2">Carte 2</a></li>
-      <li><a href="#carte-3">Carte 3</a></li>
-      <li><a href="#carte-4">Carte 4</a></li>
-      <li><a href="#carte-5">Carte 5</a></li>
-      <li><a href="#carte-6">Carte 6</a></li>
-      <li><a href="#carte-7">Carte 7</a></li>
-      <li><a href="#carte-8">Carte 8</a></li>
-      <li><a href="#carte-9">Carte 9</a></li>
+      <li><a href="#carte-germanic-valley"><b>1</b>Germanic Valley</a></li>
+      <li><a href="#carte-high-peaks"><b>2</b>High Peaks</a></li>
+      <li><a href="#carte-winding-river"><b>3</b>Winding River</a></li>
+      <li><a href="#carte-devil-s-hill"><b>4</b>Devil’s Hill</a></li>
+      <li><a href="#carte-jagged-cliffs"><b>5</b>Jagged Cliffs</a></li>
+      <li><a href="#carte-divided"><b>6</b>Divided</a></li>
+      <li><a href="#carte-lake-lemm"><b>7</b>Lake Lemm</a></li>
+      <li><a href="#carte-twin-lakes"><b>8</b>Twin Lakes</a></li>
+      <li><a href="#carte-wide-valley"><b>9</b>Wide Valley</a></li>
     </ul>
   </div>
 </header>
 
 <main id="k-main">
-  <div class="k-prepa" role="note"><p>Page en préparation&nbsp;: les fiches se remplissent carte par carte.</p></div>
+
+  <!-- ================= POUR TOUTES LES CARTES ================= -->
+  <section class="panneau k-commun-haut" id="k-toutes" aria-labelledby="t-toutes">
+    <p class="petit-titre">AVANT DE CHOISIR</p>
+    <h2 id="t-toutes">Ce qui vaut pour toutes les cartes</h2>
+    <p class="k-note">La difficulté donnée pour chaque carte est notre avis&nbsp;: le jeu ne classe pas ses cartes.</p>
+    <p class="k-legende"><span><b>◇</b> vu par des joueurs ou par une seule source&nbsp;: à vérifier en jeu.</span> <span><b>Notre avis</b>&nbsp;: un conseil de l’équipe, pas une règle du jeu.</span></p>
+    <div class="k-colonnes">
+      <div>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Le jeu compte <b>9 cartes</b> au 07/12/2026&nbsp;: 3 jusqu’en janvier 2025, puis «&nbsp;six nouvelles&nbsp;» selon l’annonce officielle du 23/11/2026.</li>
+            <li>Depuis la mise à jour 5 (19/12/2025), tu <b>choisis ton emplacement de départ</b> et celui des adversaires dans l’écran de préparation.</li>
+            <li>0 à 3 seigneurs adverses sur la carte&nbsp;; le Baron (hors carte) peut être retiré.</li>
+            <li><b>Règle des paires</b> (mise à jour 5)&nbsp;: chaque région a soit poisson soit petit gibier, soit baies soit champignons, soit fer soit sel, plus argile, pierre et fertilité. Dans ta région de départ, deux de ces six ressources sont renforcées&nbsp;: dépôt riche (couronne) ou terre très fertile. Tu peux donc ne voir qu’une seule couronne&nbsp;◇. Pour les autres régions, le wiki (2025) dit «&nbsp;une ou deux&nbsp;» ressources riches&nbsp;◇.</li>
+            <li>La difficulté se règle par le scénario (Détente, Normal, Difficile) et les réglages, <b>pas par la carte</b>.</li>
+            <li>Ce qui rend une carte plus dure&nbsp;: les pentes. Le jeu limite la pente où l’on pose bâtiments, champs et pâturages.</li>
+          </ul>
+      </div>
+      <div>
+        <h3>À vérifier en jeu&nbsp;◇</h3>
+          <ul>
+            <li>Le placement des gisements change à chaque partie (une source de 2024).</li>
+            <li>Le menu de préparation montre peut-être les ressources riches avant de commencer.</li>
+          </ul>
+      </div>
+    </div>
+    <div class="k-guides"><ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li></ul></div>
+  </section>
 
   <!-- ================= LES CARTES CÔTE À CÔTE ================= -->
   <section class="panneau k-tableau-cadre" id="k-tableau" aria-labelledby="t-tableau">
     <p class="petit-titre">EN UN COUP D’ŒIL</p>
-    <h2 id="t-tableau">Les cartes côte à côte</h2>
+    <h2 id="t-tableau">Les 9 cartes côte à côte</h2>
     <div class="k-defile" tabindex="0" role="region" aria-labelledby="t-tableau">
       <table class="k-tableau">
-        <thead><tr><th scope="col">Carte</th><th scope="col">En bref</th><th scope="col">Difficulté</th><th scope="col">Pour qui</th></tr></thead>
+        <thead><tr><th scope="col">Carte</th><th scope="col">Arrivée</th><th scope="col">Régions</th><th scope="col">En un mot</th><th scope="col">Difficulté <small>(notre avis)</small></th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="#carte-1">Carte 1</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-2">Carte 2</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-3">Carte 3</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-4">Carte 4</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-5">Carte 5</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-6">Carte 6</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-7">Carte 7</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-8">Carte 8</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
-          <tr><th scope="row"><a href="#carte-9">Carte 9</a></th><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td><td><span class="k-vide">À venir</span></td></tr>
+          <tr><th scope="row"><a href="#carte-germanic-valley">Germanic Valley</a></th><td>Sortie, 26/04/2024</td><td class="k-num">8</td><td>Plaine douce</td><td>Facile</td></tr>
+          <tr><th scope="row"><a href="#carte-high-peaks">High Peaks</a></th><td>10/01/2025 (MAJ 4)</td><td class="k-num">4</td><td>Grandes collines</td><td>Difficile</td></tr>
+          <tr><th scope="row"><a href="#carte-winding-river">Winding River</a></th><td>10/01/2025 (MAJ 4)</td><td class="k-num">7</td><td>Grande rivière, ponts</td><td>Moyenne</td></tr>
+          <tr><th scope="row"><a href="#carte-devil-s-hill">Devil’s Hill</a></th><td>19/12/2025 (MAJ 5)</td><td class="k-num"><span title="Pas encore publié : à relever en jeu">◇</span></td><td>Colline centrale</td><td>Moyenne</td></tr>
+          <tr><th scope="row"><a href="#carte-jagged-cliffs">Jagged Cliffs</a></th><td>19/12/2025 (MAJ 5)</td><td class="k-num"><span title="Pas encore publié : à relever en jeu">◇</span></td><td>Falaises et vallées</td><td>Difficile&nbsp;◇</td></tr>
+          <tr><th scope="row"><a href="#carte-divided">Divided</a></th><td>19/12/2025 (MAJ 5)</td><td class="k-num"><span title="Pas encore publié : à relever en jeu">◇</span></td><td>Montagne est/ouest</td><td>Moyenne</td></tr>
+          <tr><th scope="row"><a href="#carte-lake-lemm">Lake Lemm</a></th><td>19/12/2025 (MAJ 5)</td><td class="k-num"><span title="Pas encore publié : à relever en jeu">◇</span></td><td>Lac géant</td><td>Facile&nbsp;◇</td></tr>
+          <tr><th scope="row"><a href="#carte-twin-lakes">Twin Lakes</a></th><td>18/03/2026 (MAJ 6)</td><td class="k-num"><span title="Pas encore publié : à relever en jeu">◇</span></td><td>Lacs, falaises de terre</td><td>Moyenne&nbsp;◇</td></tr>
+          <tr><th scope="row"><a href="#carte-wide-valley">Wide Valley</a></th><td>27/08/2026 (MAJ 8)</td><td class="k-num"><span title="Pas encore publié : à relever en jeu">◇</span></td><td>Vallée pentue, commerce</td><td>Moyenne à difficile&nbsp;◇</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="k-sous-tableau">Le nombre de régions des 3 premières cartes vient du wiki officiel d’avril 2025. Nous n’écrivons que ce qui est sûr. Pour 6 cartes, le nombre de régions n’est publié nulle part&nbsp;; nous le relèverons en jeu.</p>
   </section>
 
-  <!-- ================= CARTE 1 ================= -->
-  <section class="panneau k-fiche" id="carte-1" aria-labelledby="t-carte-1">
+  <!-- ================= 1. GERMANIC VALLEY ================= -->
+  <section class="panneau k-fiche" id="carte-germanic-valley" aria-labelledby="t-carte-germanic-valley">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">1</span></figure>
       <div>
-        <p class="petit-titre">CARTE 1</p>
-        <h2 id="t-carte-1">Carte 1</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 1 SUR 9</p>
+        <h2 id="t-carte-germanic-valley">Germanic Valley</h2>
+        <p class="k-bref">La carte des débuts&nbsp;: une grande vallée douce, idéale pour apprendre.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>Sortie, 26/04/2024</dd></div><div><dt>Régions</dt><dd>8</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Facile, c’est le relief le plus doux des cartes décrites par le wiki.</dd></div><div><dt>Pour qui</dt><dd>Premier village, joueur qui apprend.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Carte de la sortie du jeu (26/04/2024). Régions renommées en janvier 2025&nbsp;: les noms d’avant 2025 sont périmés.</li>
+            <li><b>8 régions</b>&nbsp;: Nusslohe (la plus grande), Boswies, Wirnitz, Hagensteig, Leidenfeld, Am Aiberbach, Eichenhau (la plus petite), Schenfurt (wiki, 04/2025).</li>
+            <li><b>Relief&nbsp;:</b> plaines douces, grande vallée entre des collines et des montagnes qu’on ne peut pas franchir&nbsp;; une seule falaise, à Nusslohe.</li>
+            <li><b>Rivière&nbsp;:</b> un long ruisseau, frontière entre Schenfurt, Eichenhau et Leidenfeld, puis Am Aiberbach&nbsp;; il s’arrête à Wirnitz.</li>
+            <li>Rumeurs de ruines de moulin et de grenier à Leidenfeld (wiki). Route ajoutée vers Wirnitz (12/2025). Montagnes au loin et sapins retouchés en 0.8.117.</li>
+            <li><b>Ressources&nbsp;:</b> règle des paires, rien de propre à la carte.</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Pour une première partie, prends un départ près du ruisseau&nbsp;: eau et terrain plat pour les champs.</li>
+            <li>Une petite région comme Eichenhau garde les trajets courts&nbsp;; une grande comme Nusslohe laisse de la place, mais les ressources sont plus loin.</li>
+            <li>Regarde les régions voisines&nbsp;: ce sont elles que tu prendras ensuite.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇</h3>
+      <ul>
+            <li>Les 8 noms de région sont-ils inchangés en 0.8.117&nbsp;?</li>
+          </ul>
+      
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-01.html"><b>1</b>Bien démarrer sa première année</a></li><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-04.html"><b>4</b>Les 15 erreurs de débutant</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 2 ================= -->
-  <section class="panneau k-fiche" id="carte-2" aria-labelledby="t-carte-2">
+  <!-- ================= 2. HIGH PEAKS ================= -->
+  <section class="panneau k-fiche" id="carte-high-peaks" aria-labelledby="t-carte-high-peaks">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">2</span></figure>
       <div>
-        <p class="petit-titre">CARTE 2</p>
-        <h2 id="t-carte-2">Carte 2</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 2 SUR 9</p>
+        <h2 id="t-carte-high-peaks">High Peaks</h2>
+        <p class="k-bref">Petite carte, grandes collines&nbsp;: le terrain se défend presque tout seul.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>10/01/2025 (MAJ 4)</dd></div><div><dt>Régions</dt><dd>4</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Difficile pour bâtir (pentes), plus facile pour se défendre.</dd></div><div><dt>Pour qui</dt><dd>Joueur qui aime défendre et bâtir en hauteur.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Mise à jour 4 (10/01/2025). <b>4 régions</b>&nbsp;: Altbruch, Leuter Flucht (la plus grande), Erlhardt, Lieneck (la plus petite) (wiki, 04/2025).</li>
+            <li><b>Relief&nbsp;:</b> petite carte entre de très grosses montagnes&nbsp;; les plus grandes collines du jeu&nbsp;; des falaises pour bâtir en hauteur.</li>
+            <li><b>Rivière&nbsp;:</b> un ruisseau serpente entre les collines.</li>
+            <li>Le Baron ne peut attaquer que par les deux bouts de la carte&nbsp;; les hauteurs avantagent la défense&nbsp;; les camps de bandits peuvent apparaître partout (wiki).</li>
+            <li>En «&nbsp;Restaurer la paix&nbsp;» (Restoring the Peace), le Baron n’y tient qu’<b>1 région</b> au départ (au lieu de 2).</li>
+            <li><b>Ressources&nbsp;:</b> règle des paires.</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Allume la superposition «&nbsp;Élévation&nbsp;» avant de poser tes champs&nbsp;: les pentes fortes les refusent.</li>
+            <li>Garde ton armée près d’un des deux bouts de la carte&nbsp;: c’est par là que le Baron arrive.</li>
+            <li>Avec 4 régions seulement, chaque région compte&nbsp;: regarde les voisines avant de choisir.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇</h3>
+      <ul>
+            <li>Le scénario «&nbsp;Royaume divisé&nbsp;» (Fractured Realm, 4 seigneurs) est-il possible sur une carte de 4 régions&nbsp;?</li>
+          </ul>
+      
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-25.html"><b>25</b>Le manoir&nbsp;: le château et la défense du domaine</a></li><li><a class="k-lien-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></li><li><a class="k-lien-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 3 ================= -->
-  <section class="panneau k-fiche" id="carte-3" aria-labelledby="t-carte-3">
+  <!-- ================= 3. WINDING RIVER ================= -->
+  <section class="panneau k-fiche" id="carte-winding-river" aria-labelledby="t-carte-winding-river">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">3</span></figure>
       <div>
-        <p class="petit-titre">CARTE 3</p>
-        <h2 id="t-carte-3">Carte 3</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 3 SUR 9</p>
+        <h2 id="t-carte-winding-river">Winding River</h2>
+        <p class="k-bref">Une grande rivière en méandres, des ponts à tenir et sans doute beaucoup de poisson&nbsp;◇.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>10/01/2025 (MAJ 4)</dd></div><div><dt>Régions</dt><dd>7</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Moyenne.</dd></div><div><dt>Pour qui</dt><dd>Joueur qui aime la pêche et les batailles autour des ponts.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Mise à jour 4 (10/01/2025). Les ponts se construisent depuis la même mise à jour.</li>
+            <li><b>7 régions</b>&nbsp;: Wildfeld, Klainau, Tausendbruck, Schachspitz, Furdau, An Der Dorlei (la plus petite), Roheloch (la plus grande) (wiki, 04/2025).</li>
+            <li><b>Relief&nbsp;:</b> proche de Germanic Valley&nbsp;; grandes falaises le long de la rivière à An Der Dorlei et Tausendbruck, plus petites à Roheloch.</li>
+            <li><b>Rivière&nbsp;:</b> une grande rivière en méandres&nbsp;; les ponts relient les villages et sont une position de défense (on tire sur ceux qui traversent).</li>
+            <li>Depuis la mise à jour 5&nbsp;: plus de chances d’avoir des coins de pêche sur les cartes avec beaucoup de régions de rivière (règle dite «&nbsp;temporaire&nbsp;»).</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Regarde où sont les ponts&nbsp;: ce sont tes routes de commerce, et ceux de l’ennemi.</li>
+            <li>Vérifie qu’il y a un coin de pêche dans ta région avant de compter sur le poisson.</li>
+            <li>En guerre, tiens le pont avec des tireurs plutôt que de le traverser.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇</h3>
+      <ul>
+            <li>L’idée que cette carte a plus de coins de pêche est notre déduction de la règle «&nbsp;beaucoup de régions de rivière&nbsp;».</li>
+          </ul>
+      <p class="k-avis"><b>Avis de joueurs&nbsp;◇</b> «&nbsp;on a l’impression d’une très grande carte&nbsp;»&nbsp;; Roheloch citée parmi les régions préférées.</p>
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-09.html"><b>9</b>La nourriture&nbsp;: la pêche, la chasse et la cueillette</a></li><li><a class="k-lien-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 4 ================= -->
-  <section class="panneau k-fiche" id="carte-4" aria-labelledby="t-carte-4">
+  <!-- ================= 4. DEVIL'S HILL ================= -->
+  <section class="panneau k-fiche" id="carte-devil-s-hill" aria-labelledby="t-carte-devil-s-hill">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">4</span></figure>
       <div>
-        <p class="petit-titre">CARTE 4</p>
-        <h2 id="t-carte-4">Carte 4</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 4 SUR 9</p>
+        <h2 id="t-carte-devil-s-hill">Devil’s Hill</h2>
+        <p class="k-bref">Une immense colline au centre&nbsp;: celui qui la tient domine toute la carte.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>19/12/2025 (MAJ 5)</dd></div><div><dt>Régions</dt><dd>◇</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Moyenne.</dd></div><div><dt>Pour qui</dt><dd>Joueur qui veut un château en hauteur.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Mise à jour 5 (19/12/2025).</li>
+            <li><b>Relief&nbsp;:</b> une grande colline au milieu domine le paysage, et les régions sont disposées en cercle autour&nbsp;; le développeur la décrit comme «&nbsp;un très bon emplacement de château&nbsp;» (aperçu du 07/03/2025).</li>
+            <li>Retouchée en 2026&nbsp;: arbres, routes et points de départ ajustés, falaises et collines de terre ajoutées, marchands bloqués corrigés.</li>
+            <li><b>Ressources&nbsp;:</b> règle des paires. L’idée de ressources précieuses sur la colline est restée une idée&nbsp;: elle n’est pas dans le jeu.</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Si tu veux la colline, pense au trajet&nbsp;: le sommet est loin des points de commerce (◇, avis de joueurs).</li>
+            <li>En guerre, tenir la colline donne l’avantage de la pente (guide 30).</li>
+            <li>Les régions sont en cercle&nbsp;: ton voisin direct sera aussi ton premier rival.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇</h3>
+      <ul>
+            <li>Nombre et noms des régions&nbsp;; texte du menu («&nbsp;dominée par une immense colline centrale&nbsp;», lu dans une vidéo).</li>
+          </ul>
+      <p class="k-avis"><b>Avis de joueurs&nbsp;◇</b> «&nbsp;pour une partie à un seul village, le sommet de Devil’s Hill&nbsp;».</p>
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-25.html"><b>25</b>Le manoir&nbsp;: le château et la défense du domaine</a></li><li><a class="k-lien-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 5 ================= -->
-  <section class="panneau k-fiche" id="carte-5" aria-labelledby="t-carte-5">
+  <!-- ================= 5. JAGGED CLIFFS ================= -->
+  <section class="panneau k-fiche" id="carte-jagged-cliffs" aria-labelledby="t-carte-jagged-cliffs">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">5</span></figure>
       <div>
-        <p class="petit-titre">CARTE 5</p>
-        <h2 id="t-carte-5">Carte 5</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 5 SUR 9</p>
+        <h2 id="t-carte-jagged-cliffs">Jagged Cliffs</h2>
+        <p class="k-bref">Beaucoup de falaises rocheuses&nbsp;: une carte pour ceux qui savent déjà jouer (notre avis).</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>19/12/2025 (MAJ 5)</dd></div><div><dt>Régions</dt><dd>◇</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Difficile, car il y a beaucoup de pentes et moins de place pour bâtir.</dd></div><div><dt>Pour qui</dt><dd>Joueur expérimenté.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Mise à jour 5 (19/12/2025). Une zone où les chemins se calculaient mal a été corrigée (2026).</li>
+            <li>Le développeur parle de cartes avec «&nbsp;beaucoup de beaux coins de falaises rocheuses&nbsp;» (02/10/2025).</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Cherche d’abord un fond de vallée plat pour le village et les champs.</li>
+            <li>Allume la superposition «&nbsp;Élévation&nbsp;» avant de tracer.</li>
+            <li>Garde de la place pour les entrepôts&nbsp;: sur une carte pentue, on manque vite de terrain plat.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇ <small>(source&nbsp;: joueurs)</small></h3>
+      <ul>
+            <li>Texte du menu&nbsp;: «&nbsp;remplie de falaises rocheuses et de vallées&nbsp;» (lu dans une vidéo).</li>
+            <li>Petites rivières qu’on traverse à pied, des pics.</li>
+            <li>Nombre et noms des régions.</li>
+          </ul>
+      
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-04.html"><b>4</b>Les 15 erreurs de débutant</a></li><li><a class="k-lien-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 6 ================= -->
-  <section class="panneau k-fiche" id="carte-6" aria-labelledby="t-carte-6">
+  <!-- ================= 6. DIVIDED ================= -->
+  <section class="panneau k-fiche" id="carte-divided" aria-labelledby="t-carte-divided">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">6</span></figure>
       <div>
-        <p class="petit-titre">CARTE 6</p>
-        <h2 id="t-carte-6">Carte 6</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 6 SUR 9</p>
+        <h2 id="t-carte-divided">Divided</h2>
+        <p class="k-bref">Une chaîne de montagnes coupe la carte en deux&nbsp;: l’est contre l’ouest.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>19/12/2025 (MAJ 5)</dd></div><div><dt>Régions</dt><dd>◇</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Moyenne.</dd></div><div><dt>Pour qui</dt><dd>Joueur qui veut une partie à deux camps, et beaucoup de champs.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Mise à jour 5 (19/12/2025). Certains articles de presse l’oublient, mais les notes officielles la citent.</li>
+            <li><b>Relief&nbsp;:</b> «&nbsp;les côtés est et ouest sont séparés par une petite chaîne de montagnes&nbsp;» (développeur, 03/07/2025).</li>
+            <li>Performances améliorées en 12/2025.</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>En scénario «&nbsp;Un duel&nbsp;» (A Duel), la montagne fait une frontière naturelle entre les deux camps&nbsp;: aucune source ne le dit, c’est notre avis.</li>
+            <li>Repère le passage dans la montagne&nbsp;: c’est par là que passeront les armées.</li>
+            <li>Le terrain plat convient à l’agriculture&nbsp;: place tôt tes champs.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇ <small>(source&nbsp;: joueurs)</small></h3>
+      <ul>
+            <li>Plusieurs régions de chaque côté&nbsp;; un chemin permet de franchir la montagne&nbsp;; beaucoup de terrain plat des deux côtés.</li>
+            <li>Une région citée&nbsp;: Gopsberg (orthographe à vérifier).</li>
+            <li>Nombre de régions.</li>
+          </ul>
+      
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a></li><li><a class="k-lien-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a></li><li><a class="k-lien-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 7 ================= -->
-  <section class="panneau k-fiche" id="carte-7" aria-labelledby="t-carte-7">
+  <!-- ================= 7. LAKE LEMM ================= -->
+  <section class="panneau k-fiche" id="carte-lake-lemm" aria-labelledby="t-carte-lake-lemm">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">7</span></figure>
       <div>
-        <p class="petit-titre">CARTE 7</p>
-        <h2 id="t-carte-7">Carte 7</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 7 SUR 9</p>
+        <h2 id="t-carte-lake-lemm">Lake Lemm</h2>
+        <p class="k-bref">La carte du lac géant&nbsp;: de l’eau, de la pêche et, d’après des joueurs, une partie tranquille&nbsp;◇.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>19/12/2025 (MAJ 5)</dd></div><div><dt>Régions</dt><dd>◇</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Facile, d’après les avis de joueurs sur le terrain plat et l’eau.</dd></div><div><dt>Pour qui</dt><dd>Partie paisible, sans armée.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Mise à jour 5 (19/12/2025). S’appelait «&nbsp;Large Lake&nbsp;» dans la bêta d’octobre 2025.</li>
+            <li>«&nbsp;La carte avec un lac géant&nbsp;» (développeur, 02/10/2025).</li>
+            <li>Un emplacement de départ supplémentaire a été ajouté (01/12/2025).</li>
+            <li>Une région citée dans les notes officielles&nbsp;: <b>Mandlach</b> (collision du lac corrigée pour les pêcheurs, 07/2026).</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Mandlach est citée deux fois par des joueurs&nbsp;: bord de l’eau d’un côté, immense plaine de l’autre, arbres tout près, bonne pour jouer sans armée (◇).</li>
+            <li>Vérifie le coin de pêche dans ta région&nbsp;: la règle des paires peut te donner du gibier à la place du poisson.</li>
+            <li>Le lac allonge les trajets autour&nbsp;: place ton marché du bon côté.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇ <small>(source&nbsp;: joueurs)</small></h3>
+      <ul>
+            <li>Un grand lac couvre le centre, avec beaucoup de régions autour&nbsp;; pêche dans le lac et dans la rivière&nbsp;; petites collines.</li>
+            <li>Nombre de régions.</li>
+          </ul>
+      <p class="k-attention"><b>Attention&nbsp;:</b> «&nbsp;Lake Hemm&nbsp;» est une faute de la presse.</p>
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-09.html"><b>9</b>La nourriture&nbsp;: la pêche, la chasse et la cueillette</a></li><li><a class="k-lien-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 8 ================= -->
-  <section class="panneau k-fiche" id="carte-8" aria-labelledby="t-carte-8">
+  <!-- ================= 8. TWIN LAKES ================= -->
+  <section class="panneau k-fiche" id="carte-twin-lakes" aria-labelledby="t-carte-twin-lakes">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">8</span></figure>
       <div>
-        <p class="petit-titre">CARTE 8</p>
-        <h2 id="t-carte-8">Carte 8</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 8 SUR 9</p>
+        <h2 id="t-carte-twin-lakes">Twin Lakes</h2>
+        <p class="k-bref">Deux lacs&nbsp;◇, des falaises de terre et des collines&nbsp;: une carte de bâtisseur.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>18/03/2026 (MAJ 6)</dd></div><div><dt>Régions</dt><dd>◇</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Moyenne.</dd></div><div><dt>Pour qui</dt><dd>Éleveur, bâtisseur qui aime la pierre.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Bêta 16/02/2026, version principale avec la mise à jour 6 (18/03/2026).</li>
+            <li><b>Relief&nbsp;:</b> une partie des falaises de roche est remplacée par des falaises de terre&nbsp;; collines de terre ajoutées&nbsp;; niveau du lac abaissé (mise à jour 6).</li>
+            <li>Coins de pêche qui apparaissaient dans le lac&nbsp;: corrigé (02/2026).</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Une partie publiée en image montre du fer riche et une terre très fertile «&nbsp;en bas à droite&nbsp;»&nbsp;: c’est <b>une</b> partie, pas une règle.</li>
+            <li>Regarde les collines de terre&nbsp;: elles gênent les champs et les pâturages.</li>
+            <li>Prévois de l’élevage si ta région a beaucoup de prairies.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇</h3>
+      <ul>
+            <li>Le nom veut dire «&nbsp;lacs jumeaux&nbsp;», mais la description du menu n’a pas été lue.</li>
+            <li>Nombre de régions.</li>
+            <li>Une région citée par un joueur&nbsp;: Beim Martela (ou «&nbsp;Beim Marterla&nbsp;»), décrite comme pleine de pierre, avec de la place pour les pâturages, chasse et baies&nbsp;; il l’avait prise à une IA.</li>
+          </ul>
+      
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a></li><li><a class="k-lien-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= CARTE 9 ================= -->
-  <section class="panneau k-fiche" id="carte-9" aria-labelledby="t-carte-9">
+  <!-- ================= 9. WIDE VALLEY ================= -->
+  <section class="panneau k-fiche" id="carte-wide-valley" aria-labelledby="t-carte-wide-valley">
     <div class="k-fiche-haut">
       <figure class="k-image k-image-vide"><span class="k-picto" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg></span><figcaption>Image de la carte à venir</figcaption><span class="k-numero" aria-hidden="true">9</span></figure>
       <div>
-        <p class="petit-titre">CARTE 9</p>
-        <h2 id="t-carte-9">Carte 9</h2>
-        <p class="k-bref"><span class="k-vide">À venir</span></p>
-        <dl class="k-reperes"><div><dt>Relief</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Rivières</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Ressources</dt><dd><span class="k-vide">À venir</span></dd></div><div><dt>Difficulté</dt><dd><span class="k-vide">À venir</span></dd></div></dl>
+        <p class="petit-titre">CARTE 9 SUR 9</p>
+        <h2 id="t-carte-wide-valley">Wide Valley</h2>
+        <p class="k-bref">La plus récente, sortie en août 2026&nbsp;: une vallée pentue, avec deux points de commerce proches d’après un joueur&nbsp;◇.</p>
+        <dl class="k-reperes"><div><dt>Arrivée</dt><dd>27/08/2026 (MAJ 8)</dd></div><div><dt>Régions</dt><dd>◇</dd></div><div><dt>Difficulté <small>(notre avis)</small></dt><dd>Moyenne à difficile, selon la région choisie.</dd></div><div><dt>Pour qui</dt><dd>Commerçant, bâtisseur de château.</dd></div></dl>
       </div>
     </div>
     <div class="k-colonnes">
       <div>
-        <h3>Ses atouts</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Ce qui est sûr</h3>
+          <ul>
+            <li>Aperçu 19/07/2026, bêta 01/08/2026, version principale avec la mise à jour 8 (27/08/2026). C’est la dernière carte sortie.</li>
+            <li>Corrigés en 08/2026&nbsp;: poissons volants, pont cassé, plantage au chargement d’une vieille sauvegarde. Depuis la mise à jour 8, les coins de pêche sont plus loin des frontières (règle générale).</li>
+          </ul>
       </div>
       <div>
-        <h3>Ses pièges</h3>
-          <p><span class="k-vide">À venir</span></p>
+        <h3>Conseils de départ <small>(notre avis)</small></h3>
+          <ol class="k-conseils">
+            <li>Pour une grande ville, cherche une des rares régions plates&nbsp;; sinon, vise le commerce.</li>
+            <li>Les deux points de commerce proches sont un atout pour plus tard&nbsp;; au début, nourriture et bois d’abord, pas de route commerciale (guide 4, erreur 12&nbsp;; guide 27).</li>
+            <li>Allume la superposition «&nbsp;Élévation&nbsp;» avant de tracer les champs.</li>
+          </ol>
       </div>
     </div>
-    <p class="k-pour-qui"><b>Pour qui&nbsp;?</b> <span class="k-vide">À venir</span></p>
+    <div class="k-verifier">
+      <h3>À vérifier en jeu&nbsp;◇ <small>(source&nbsp;: une vidéo de joueur, 08/2026)</small></h3>
+      <ul>
+            <li>Beaucoup de collines et de pentes. Plusieurs régions sont trop pentues pour une grande ville ou de grands champs&nbsp;; une ou deux sont assez plates pour une grande ville.</li>
+            <li>Un endroit qui ressemble à un fossé, «&nbsp;fait pour un château&nbsp;»&nbsp;; une toute petite région où l’on ne peut guère mettre qu’un château.</li>
+            <li><b>Deux points de commerce très proches</b> l’un de l’autre.</li>
+            <li>Région citée&nbsp;: Palterloh, bonne «&nbsp;pour jouer sans armée&nbsp;» (joueur, 16/08/2026).</li>
+            <li>Nombre de régions.</li>
+          </ul>
+      
+    </div>
+    <div class="k-guides">
+      <h3>Les guides qui aident sur cette carte</h3>
+      <ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a></li><li><a class="k-lien-guide" href="guide-25.html"><b>25</b>Le manoir&nbsp;: le château et la défense du domaine</a></li></ul>
+    </div>
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
@@ -309,7 +519,11 @@
   <section class="panneau k-sources" id="k-sources" aria-labelledby="t-sources">
     <p class="petit-titre">D’OÙ VIENNENT CES FICHES</p>
     <h2 id="t-sources">Sources</h2>
-    <p><span class="k-vide">À venir</span></p>
+    <ul>
+      <li>Notes officielles des développeurs, sur Steam&nbsp;: mises à jour 4 (10/01/2025), 5 (19/12/2025), 6 (18/03/2026) et 8 (27/08/2026), annonce du 23/11/2026, aperçus de 2025 et 2026.</li>
+      <li>Wiki officiel du jeu (avril 2025)&nbsp;: régions, relief et rivières des trois premières cartes.</li>
+      <li>Avis et vidéos de joueurs (2024 à 2026)&nbsp;: toujours marqués&nbsp;◇ sur cette page.</li>
+    </ul>
   </section>
 
   <p class="k-retour"><a class="bouton" href="index.html#menu">Retour aux guides</a></p>
