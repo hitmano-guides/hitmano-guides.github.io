@@ -1,0 +1,30 @@
+/* Barre du menu COMMUNE à l’accueil, aux cartes et aux calculs — 07/12/2026 (les pages des guides gardent la leur).
+   Le texte de la barre est fabriqué par barre-menu.js ; son style est ici, et seulement ici.
+   Ce fichier est chargé en DERNIER sur chaque page. La place de la barre (fixe sur l'accueil) reste dans base.css et v7.css. */
+
+/* le bouton « Nous contacter » (un bouton sur l'accueil, un lien vers l'accueil ailleurs : même aspect) */
+.contact-bouton{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;cursor:pointer;text-decoration:none;
+  font-family:var(--titre);font-weight:700;font-size:13px;letter-spacing:.1em;color:#1a0f08;
+  background:linear-gradient(180deg,#f6d88f 0%,var(--or) 55%,#b6852f 100%);border:1px solid #f6e2a8;border-radius:999px}
+.contact-bouton:hover{filter:brightness(1.08)}
+.contact-bouton:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
+
+/* même hauteur de barre partout (celle de l’accueil) ; sur l’accueil, la barre qui défile garde ses 8 px (v7.css) */
+.barre{padding-top:16px;padding-bottom:16px}
+
+/* chaque lien sur UNE ligne ; le lien de la page où l'on est, mis en valeur */
+.barre .menu a{white-space:nowrap}
+.barre .menu a[aria-current]{background:rgba(217,171,82,.18);color:#fff3dc}
+
+/* écran large : les 7 liens et le bouton sur une seule rangée de 1180 à 1920 px */
+@media (min-width:761px){
+  .barre .menu{gap:4px;flex-wrap:nowrap}
+  .barre .menu a{letter-spacing:.1em;padding:0 9px}
+}
+/* sous 1180 px, on cache des liens plutôt que de passer sur deux rangées :
+   « Propose tes idées » d'abord (le bouton « Nous contacter » mène aussi à la boîte à idées),
+   puis, sous 1024 px, « Le menu », « Commencer » et « Quoi de neuf » (des parties de l'accueil). */
+@media (min-width:761px) and (max-width:1179px){ .barre .menu li.idee{display:none} }
+@media (min-width:761px) and (max-width:1023px){ .barre .menu li:nth-child(1),.barre .menu li:nth-child(2),.barre .menu li:nth-child(4){display:none} }
+/* en dessous de 761 px : le menu est replié (base.css) ; sous 561 px il ne reste que la marque et « Nous contacter » */
+@media (max-width:560px){ .barre .menu{display:none} }

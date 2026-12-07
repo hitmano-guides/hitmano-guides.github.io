@@ -65,14 +65,3 @@
 .v5-foyer .v5-feu-place{display:none}
 /* entre 761 et 1100 px, le cadrage glisse à gauche pour garder le feu peint dans l'image */
 @media (min-width:761px) and (max-width:1100px){ .v5-img{object-position:24% 50%} }
-
-/* ================= Barre du menu sur UNE ligne (07/12/2026) =================
-   7 liens depuis l'ajout de « Les cartes » : chaque lien reste sur une ligne,
-   lettres un peu moins espacées pour que la barre tienne de 1280 à 1920. */
-.barre .menu{gap:4px}
-.barre .menu a{white-space:nowrap;letter-spacing:.1em;padding:0 9px}
-/* sous 1180 px, les 7 liens ne tiennent plus sur une rangée : on en cache, la barre reste sur une ligne.
-   « Propose tes idées » d’abord (le bouton « Nous contacter » ouvre aussi la boîte à idées), puis, sous 1024 px,
-   « Le menu », « Commencer » et « Quoi de neuf » (ce sont des parties de cette même page, on y arrive en descendant). */
-@media (min-width:761px) and (max-width:1179px){ .barre .menu li.idee{display:none} }
-@media (min-width:761px) and (max-width:1023px){ .barre .menu li:nth-child(1),.barre .menu li:nth-child(2),.barre .menu li:nth-child(4){display:none} }

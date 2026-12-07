@@ -68,6 +68,8 @@
     document.querySelectorAll("[data-contact]").forEach(function(b){ b.addEventListener("click",function(){ fen.showModal(); }); });
     fen.addEventListener("click",function(e){ if(e.target===fen) fen.close(); }); /* clic à côté de la fenêtre */
     fen.querySelectorAll("[data-contact-fermer]").forEach(function(a){ a.addEventListener("click",function(){ fen.close(); }); });
+    /* venu d’une autre page par « Nous contacter » (index.html#contact) : on ouvre la fenêtre */
+    if(location.hash==="#contact"){ fen.showModal(); if(history.replaceState) history.replaceState(null,"",location.pathname+location.search); }
   } else {
     /* très vieux navigateur : le bouton mène simplement à la boîte à idées */
     document.querySelectorAll("[data-contact]").forEach(function(b){ b.addEventListener("click",function(){ location.hash="#idees"; }); });

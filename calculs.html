@@ -13,6 +13,7 @@
 <link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="calculs.css">
+<link rel="stylesheet" href="barre.css?v=1">
 </head>
 <body data-jeu="manor-lords">
 <!-- LES CALCULETTES (préparation, 04/12/2026). Tout se calcule dans le navigateur : rien n'est envoyé sur Internet,
@@ -20,16 +21,21 @@
 <a class="aller" href="#calculettes">Aller aux calculettes</a>
 
 <header class="c-haut">
+<!-- BARRE DU MENU : fabriquée par barre-menu.js : ne pas la retoucher ici -->
   <nav class="barre" aria-label="Navigation principale">
     <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
     <ul class="menu">
       <li><a href="index.html#menu">LE MENU</a></li>
+      <li><a href="index.html#commencer">COMMENCER</a></li>
       <li><a href="index.html#guides">LES GUIDES</a></li>
+      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
       <li><a href="cartes.html">LES CARTES</a></li>
       <li><a href="calculs.html" aria-current="page">CALCULS</a></li>
-      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
     </ul>
+    <a class="contact-bouton" href="index.html#contact">Nous contacter</a>
   </nav>
+<!-- /BARRE DU MENU -->
   <div class="c-titre">
     <p class="surtitre">LES CALCULETTES</p>
     <h1>Faire ses comptes</h1>
