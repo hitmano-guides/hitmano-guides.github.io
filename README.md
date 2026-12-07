@@ -19,9 +19,9 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | | Guide | Pages | Lire | Télécharger |
 |---|---|---|---|---|
 | 🌱 | **1 · Bien démarrer sa première année** | 23 | [Lire en ligne](guides/Guide-Manor-Lords-01-premiere-annee.pdf) | [Télécharger](guides/Guide-Manor-Lords-01-premiere-annee.pdf) |
-| 🌱 | **2 · Passer son premier hiver : les bases** | 31 | [Lire en ligne](guides/Guide-Manor-Lords-02-premier-hiver.pdf) | [Télécharger](guides/Guide-Manor-Lords-02-premier-hiver.pdf) |
+| 🌱 | **2 · Passer son premier hiver : les bases** | 32 | [Lire en ligne](guides/Guide-Manor-Lords-02-premier-hiver.pdf) | [Télécharger](guides/Guide-Manor-Lords-02-premier-hiver.pdf) |
 | 🌱 | **3 · Passer son premier hiver : en mode difficile** | 34 | [Lire en ligne](guides/Guide-Manor-Lords-03-hiver-difficile.pdf) | [Télécharger](guides/Guide-Manor-Lords-03-hiver-difficile.pdf) |
-| 🌱 | **4 · Les 15 erreurs de débutant** | 16 | [Lire en ligne](guides/Guide-Manor-Lords-04-15-erreurs.pdf) | [Télécharger](guides/Guide-Manor-Lords-04-15-erreurs.pdf) |
+| 🌱 | **4 · Les 15 erreurs de débutant** | 21 | [Lire en ligne](guides/Guide-Manor-Lords-04-15-erreurs.pdf) | [Télécharger](guides/Guide-Manor-Lords-04-15-erreurs.pdf) |
 | 🌱 | **5 · Comprendre le jeu et l’écran** | 20 | [Lire en ligne](guides/Guide-Manor-Lords-05-jeu-et-ecran.pdf) | [Télécharger](guides/Guide-Manor-Lords-05-jeu-et-ecran.pdf) |
 | 🌱 | **6 · Choisir sa partie : réglages, carte, emplacement, origine** | 33 | [Lire en ligne](guides/Guide-Manor-Lords-06-choisir-sa-partie.pdf) | [Télécharger](guides/Guide-Manor-Lords-06-choisir-sa-partie.pdf) |
 | 🌱 | **43 · Cinq façons de commencer** | 34 | [Lire en ligne](guides/Guide-Manor-Lords-43-cinq-facons-de-commencer.pdf) | [Télécharger](guides/Guide-Manor-Lords-43-cinq-facons-de-commencer.pdf) |
@@ -43,6 +43,8 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | 🌾 | **46 · Les ressources** | 31 | [Lire en ligne](guides/Guide-Manor-Lords-46-les-ressources.pdf) | [Télécharger](guides/Guide-Manor-Lords-46-les-ressources.pdf) |
 | 💰 | **22 · Le commerce et l’argent** | 32 | [Lire en ligne](guides/Guide-Manor-Lords-22-commerce-argent.pdf) | [Télécharger](guides/Guide-Manor-Lords-22-commerce-argent.pdf) |
 | 💰 | **23 · Le développement et les bonus** | 26 | [Lire en ligne](guides/Guide-Manor-Lords-23-developpement-bonus.pdf) | [Télécharger](guides/Guide-Manor-Lords-23-developpement-bonus.pdf) |
+| 💰 | **24 · Le manoir : les impôts et l’influence** | 26 | [Lire en ligne](guides/Guide-Manor-Lords-24-manoir-impots-influence.pdf) | [Télécharger](guides/Guide-Manor-Lords-24-manoir-impots-influence.pdf) |
+| 💰 | **25 · Le manoir : le château et la défense du domaine** | 22 | [Lire en ligne](guides/Guide-Manor-Lords-25-chateau-defense.pdf) | [Télécharger](guides/Guide-Manor-Lords-25-chateau-defense.pdf) |
 | 💰 | **26 · La conquête : prendre un territoire** | 26 | [Lire en ligne](guides/Guide-Manor-Lords-26-conquete.pdf) | [Télécharger](guides/Guide-Manor-Lords-26-conquete.pdf) |
 | ⚔️ | **28 · L’armée : milice, armes et mercenaires** | 28 | [Lire en ligne](guides/Guide-Manor-Lords-28-armee.pdf) | [Télécharger](guides/Guide-Manor-Lords-28-armee.pdf) |
 | ⚔️ | **29 · Les bandits** | 24 | [Lire en ligne](guides/Guide-Manor-Lords-29-bandits.pdf) | [Télécharger](guides/Guide-Manor-Lords-29-bandits.pdf) |
@@ -56,7 +58,7 @@ Des guides simples et illustrés pour bien gérer ton village dans **Manor Lords
 | 🎯 | **36 · Les techniques de jeu : sauver un village en crise** | 39 | [Lire en ligne](guides/Guide-Manor-Lords-36-village-en-crise.pdf) | [Télécharger](guides/Guide-Manor-Lords-36-village-en-crise.pdf) |
 | 📜 | **La liste des guides** (toute la série) | 2 | [Lire en ligne](guides/Liste-des-guides-Manor-Lords.pdf) | [Télécharger](guides/Liste-des-guides-Manor-Lords.pdf) |
 
-**Bientôt :** les 10 autres guides de la série (46 prévus).
+**Bientôt :** les 8 autres guides de la série (46 prévus).
 
 💡 Une idée, une erreur repérée ? La boîte à idées sera bientôt ouverte sur le site.
 
