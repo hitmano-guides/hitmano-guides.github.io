@@ -1,0 +1,62 @@
+/* Les guides Manor Lords — v14 (essai du 08/12/2026) : « quand on allume le feu, tout le site prend vie ». Voir v14.js.
+   Aucune image n'est retouchée : de la lumière seulement, posée par-dessus. Mêmes couleurs que base.css. */
+
+/* ================= 1. PAR OÙ COMMENCER : LA LUMIÈRE AVANCE SUR LE CHEMIN PEINT ================= */
+/* la torche : une boule de lumière chaude, douce et large, qui éclaire le chemin là où elle passe */
+.sentier .sv-torche{position:absolute;left:0;top:0;z-index:0;width:190px;height:120px;margin:-60px 0 0 -95px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,236,170,.75),rgba(246,190,100,.38) 38%,rgba(232,135,58,.12) 70%,transparent 100%);
+  mix-blend-mode:screen;transition:opacity .45s ease}
+.sentier .sv-torche.sv-marche{opacity:1}
+/* la lueur qui reste à chaque panneau, une fois la lumière passée */
+.sentier .sv-halo{position:absolute;z-index:0;width:150px;height:84px;margin:-42px 0 0 -75px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,226,150,.42),rgba(241,170,80,.16) 55%,transparent 100%);mix-blend-mode:screen;transition:opacity .9s ease-out}
+.sentier .sv-halo.sv-vu{opacity:1}
+.sentier .sentier-liste > li{z-index:1}
+/* le numéro s'allume d'un éclat, au moment où la lumière arrive */
+.sentier-liste > li.eclaire .poteau-num{animation:sv-numero .7s ease-out}
+@keyframes sv-numero{0%{transform:scale(1)}35%{transform:scale(1.22);box-shadow:0 0 0 6px rgba(241,198,107,.25),0 0 30px rgba(255,236,170,.95)}100%{transform:scale(1)}}
+
+/* ================= 2. LA LISTE AUX FEUILLES DORÉES : UNE VAGUE DE LUMIÈRE CHAUDE, PUIS UN REFLET QUI RESTE ================= */
+/* la vague : une large bande de lumière chaude qui traverse le cadre de gauche à droite */
+.serie-arbre::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;z-index:0;
+  background:linear-gradient(100deg,transparent 0,rgba(255,214,140,0) 30%,rgba(255,214,140,.16) 45%,rgba(255,236,170,.24) 50%,rgba(255,214,140,.16) 55%,rgba(255,214,140,0) 70%,transparent 100%) no-repeat;
+  background-size:60% 100%;background-position:-120% 0}
+.serie.lumiere .serie-arbre::before{animation:sv-vague 2.6s ease-in-out both}
+@keyframes sv-vague{0%{opacity:0;background-position:-120% 0}12%{opacity:1}88%{opacity:1}100%{opacity:0;background-position:220% 0}}
+/* chaque feuille brille fort quand la vague passe sur elle (selon sa place, --sv-x de 0 à 1), puis garde un léger reflet doré */
+.serie.lumiere .serie-arbre .feuille.prete svg{animation:sv-feuille 1.3s ease-out both;animation-delay:calc(.25s + var(--sv-x,0) * 2s)}
+@keyframes sv-feuille{
+  0%{filter:none;transform:none}
+  40%{filter:drop-shadow(0 0 12px rgba(255,236,170,1)) brightness(1.5) saturate(1.1);transform:translateY(-2px) scale(1.12)}
+  100%{filter:drop-shadow(0 0 6px rgba(241,198,107,.75)) brightness(1.14);transform:none}}
+.serie.lumiere .serie-arbre .feuille.avenir svg{animation:sv-attente 1.3s ease-out both;animation-delay:calc(.25s + var(--sv-x,0) * 2s)}
+@keyframes sv-attente{40%{filter:drop-shadow(0 0 6px rgba(217,171,82,.6)) brightness(1.25)}100%{filter:drop-shadow(0 0 3px rgba(217,171,82,.45))}}
+/* le reflet qui reste : un petit éclat doré qui glisse de temps en temps sur les feuilles prêtes, très doucement */
+.serie.lumiere .serie-arbre .feuille.prete{position:relative}
+.serie.lumiere .serie-arbre .feuille.prete::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,246,214,.55),transparent);mix-blend-mode:screen;opacity:0;
+  animation:sv-reflet 6s ease-in-out infinite;animation-delay:calc(2.6s + var(--sv-x,0) * 3s)}
+@keyframes sv-reflet{0%,70%,100%{opacity:0}82%{opacity:.8}}
+
+/* ================= 3. J'AI UN PROBLÈME : LE PETIT FEU DEVIENT LA VIDÉO DU FEU DE CAMP ================= */
+.pb-foyer{position:relative}
+.pb-foyer .sv-petit-feu{position:absolute;left:50%;top:50%;width:150%;max-width:300px;aspect-ratio:16/9;height:auto;transform:translate(-50%,-50%);object-fit:cover;
+  pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 1s ease;
+  -webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 0,#000 40%,rgba(0,0,0,.82) 57%,rgba(0,0,0,.5) 71%,rgba(0,0,0,.22) 83%,rgba(0,0,0,.06) 93%,transparent 100%);
+          mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 0,#000 40%,rgba(0,0,0,.82) 57%,rgba(0,0,0,.5) 71%,rgba(0,0,0,.22) 83%,rgba(0,0,0,.06) 93%,transparent 100%)}
+.pb-foyer svg{transition:opacity 1s ease}
+body.v5-feu .pb-foyer.sv-video-ok .sv-petit-feu{opacity:1}
+body.v5-feu .pb-foyer.sv-video-ok svg{opacity:0}
+
+/* ================= 4. MOINS DE MOUVEMENT : TOUT S'ALLUME D'UN COUP, RIEN NE BOUGE ================= */
+@media (prefers-reduced-motion:reduce){
+  .sentier .sv-torche{display:none}
+  .sentier .sv-halo{transition:none}
+  .sentier-liste > li.eclaire .poteau-num{animation:none}
+  .serie.lumiere .serie-arbre::before{animation:none;opacity:0}
+  .serie.lumiere .serie-arbre .feuille.prete svg{animation:none;filter:drop-shadow(0 0 6px rgba(241,198,107,.75)) brightness(1.14)}
+  .serie.lumiere .serie-arbre .feuille.avenir svg{animation:none;filter:drop-shadow(0 0 3px rgba(217,171,82,.45))}
+  .serie.lumiere .serie-arbre .feuille.prete::after{animation:none;opacity:0}
+  .pb-foyer .sv-petit-feu{display:none}
+  .pb-foyer svg{transition:none}
+}
