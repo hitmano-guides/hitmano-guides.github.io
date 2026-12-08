@@ -16,27 +16,33 @@
 .sentier-liste > li.eclaire .poteau-num{animation:sv-numero .7s ease-out}
 @keyframes sv-numero{0%{transform:scale(1)}35%{transform:scale(1.22);box-shadow:0 0 0 6px rgba(241,198,107,.25),0 0 30px rgba(255,236,170,.95)}100%{transform:scale(1)}}
 
-/* ================= 2. LA LISTE AUX FEUILLES DORÉES : UNE VAGUE DE LUMIÈRE CHAUDE, PUIS UN REFLET QUI RESTE ================= */
-/* la vague : une large bande de lumière chaude qui traverse le cadre de gauche à droite */
-.serie-arbre::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;z-index:0;
-  background:linear-gradient(100deg,transparent 0,rgba(255,214,140,0) 30%,rgba(255,214,140,.16) 45%,rgba(255,236,170,.24) 50%,rgba(255,214,140,.16) 55%,rgba(255,214,140,0) 70%,transparent 100%) no-repeat;
-  background-size:60% 100%;background-position:-120% 0}
-.serie.lumiere .serie-arbre::before{animation:sv-vague 2.6s ease-in-out both}
-@keyframes sv-vague{0%{opacity:0;background-position:-120% 0}12%{opacity:1}88%{opacity:1}100%{opacity:0;background-position:220% 0}}
-/* chaque feuille brille fort quand la vague passe sur elle (selon sa place, --sv-x de 0 à 1), puis garde un léger reflet doré */
-.serie.lumiere .serie-arbre .feuille.prete svg{animation:sv-feuille 1.3s ease-out both;animation-delay:calc(.25s + var(--sv-x,0) * 2s)}
+/* ================= 2. LA LISTE AUX FEUILLES DORÉES : UNE FEUILLE PAR GUIDE, ALLUMÉES UNE PAR UNE ================= */
+/* à la lanterne, chaque feuille prête attend son tour (--sv-n = son rang, du guide 1 au dernier guide prêt, calculé par v14.js),
+   éteinte, puis s’allume d’un coup de lumière et reste allumée. Les guides pas encore faits restent éteints. */
+.serie.lumiere .serie-arbre .feuille.prete svg{animation:sv-feuille .9s ease-out both;animation-delay:calc(.3s + var(--sv-n,0) * var(--sv-pas,150ms))}
 @keyframes sv-feuille{
-  0%{filter:none;transform:none}
-  40%{filter:drop-shadow(0 0 12px rgba(255,236,170,1)) brightness(1.5) saturate(1.1);transform:translateY(-2px) scale(1.12)}
+  0%{filter:brightness(.42) saturate(.45);transform:none}
+  35%{filter:drop-shadow(0 0 12px rgba(255,236,170,1)) brightness(1.5) saturate(1.1);transform:translateY(-2px) scale(1.15)}
   100%{filter:drop-shadow(0 0 6px rgba(241,198,107,.75)) brightness(1.14);transform:none}}
-.serie.lumiere .serie-arbre .feuille.avenir svg{animation:sv-attente 1.3s ease-out both;animation-delay:calc(.25s + var(--sv-x,0) * 2s)}
-@keyframes sv-attente{40%{filter:drop-shadow(0 0 6px rgba(217,171,82,.6)) brightness(1.25)}100%{filter:drop-shadow(0 0 3px rgba(217,171,82,.45))}}
-/* le reflet qui reste : un petit éclat doré qui glisse de temps en temps sur les feuilles prêtes, très doucement */
-.serie.lumiere .serie-arbre .feuille.prete{position:relative}
-.serie.lumiere .serie-arbre .feuille.prete::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(255,246,214,.55),transparent);mix-blend-mode:screen;opacity:0;
-  animation:sv-reflet 6s ease-in-out infinite;animation-delay:calc(2.6s + var(--sv-x,0) * 3s)}
-@keyframes sv-reflet{0%,70%,100%{opacity:0}82%{opacity:.8}}
+.serie.lumiere .serie-arbre .feuille:not(.prete) svg{animation:none;filter:none}
+
+/* ================= 2 bis. L'ARBRE DES FAMILLES VIVANT : LA VIDÉO DE SOLO PAR-DESSUS LA PEINTURE (grand écran) ================= */
+.sv-arbre-video{display:none}
+@media (min-width:1101px){
+  .fa-bloc.peint .sv-arbre-video{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+  .fa-bloc.peint .sv-arbre-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .9s linear}
+  .fa-bloc.peint .sv-arbre-video video.sv-devant{opacity:1}
+  body.v5-feu .fa-bloc.peint.sv-arbre-ok .sv-arbre-video{opacity:1}
+}
+
+/* ================= 2 ter. L'EN-TÊTE VIVANT : LA VIDÉO DE SOLO POSÉE EXACTEMENT SUR LA PEINTURE ALLUMÉE ================= */
+/* place et taille calculées par v14.js ; la vidéo apparaît en fondu quand la lumière a fini de monter dans l'arbre */
+.sv-bandeau{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.sv-bandeau video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .9s linear}
+.sv-bandeau video.sv-devant{opacity:1}
+.v5-foyer.v5-feu.v5-vivant.sv-bandeau-ok .sv-bandeau{opacity:1}
 
 /* ================= 3. J'AI UN PROBLÈME : LE PETIT FEU DEVIENT LA VIDÉO DU FEU DE CAMP ================= */
 .pb-foyer{position:relative}
@@ -53,10 +59,8 @@ body.v5-feu .pb-foyer.sv-video-ok svg{opacity:0}
   .sentier .sv-torche{display:none}
   .sentier .sv-halo{transition:none}
   .sentier-liste > li.eclaire .poteau-num{animation:none}
-  .serie.lumiere .serie-arbre::before{animation:none;opacity:0}
   .serie.lumiere .serie-arbre .feuille.prete svg{animation:none;filter:drop-shadow(0 0 6px rgba(241,198,107,.75)) brightness(1.14)}
-  .serie.lumiere .serie-arbre .feuille.avenir svg{animation:none;filter:drop-shadow(0 0 3px rgba(217,171,82,.45))}
-  .serie.lumiere .serie-arbre .feuille.prete::after{animation:none;opacity:0}
   .pb-foyer .sv-petit-feu{display:none}
+  .sv-arbre-video,.sv-bandeau{display:none !important}
   .pb-foyer svg{transition:none}
 }
