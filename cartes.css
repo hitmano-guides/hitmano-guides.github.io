@@ -93,6 +93,14 @@
 .k-sources ul,.k-sources ol{margin:0;padding-left:1.4em;color:var(--texte);font-size:16px}
 .k-sources li{margin:0 0 6px;overflow-wrap:anywhere}
 .k-sources a{color:var(--or-pale)}
+/* version finale : sens français des noms, « non publié », plusieurs blocs dans le cadre en pointillé, sources en petit */
+.k-sens{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0;text-transform:none;color:var(--gris)}
+.k-fiche h2 .k-sens{font-size:20px}
+.k-tableau th .k-sens{display:block;font-size:15px;margin-top:2px}
+.k-non-publie{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-style:italic;color:var(--gris)}
+.k-verifier ul + h3{margin-top:14px}
+.k-traduction{margin-top:4px !important;font-style:italic}
+.k-sources-liste ul{font-size:14px;color:var(--gris)}
 .k-retour{text-align:center;margin:44px 0 0}
 
 /* 6. Écrans plus étroits */
