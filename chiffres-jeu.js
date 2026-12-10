@@ -4,7 +4,7 @@
    Quand le jeu change : on relit ce fichier, on change seulement les lignes concernées,
    puis change « version » et « relu ». La page affiche ces deux valeurs toute seule.
    sur: true  = officiel, ou données du jeu / plusieurs sources qui s'accordent.
-   sur: false = pas sûr : affiché en gris avec son étiquette (règle de Solo, D105, 10/12/2026 : jamais de losange ni de « à vérifier en jeu ») :
+   sur: false = pas sûr : affiché en gris avec son étiquette (règle du propriétaire, 10/12/2026 : jamais de losange ni de « à vérifier en jeu ») :
      etiquette: "joueurs" = « selon des joueurs » · etiquette: "non-publie" = « non publié ». Sources : notre fiche des chiffres.
    Source : notre relecture du 04/12/2026.
    Marques dans les commentaires : [O] officiel · [D] données du jeu (0.8.048 / 0.8.097) · [J] joueurs · [notre choix] marge à nous.

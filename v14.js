@@ -1,4 +1,4 @@
-/* Les guides Manor Lords — v14 (essai du 08/12/2026) : « quand on allume le feu, tout le site prend vie » (idées de Solo).
+/* Les guides Manor Lords — v14 (essai du 08/12/2026) : « quand on allume le feu, tout le site prend vie » (idées du propriétaire).
    Aucune image n'est retouchée : on ne pose que de la LUMIÈRE par-dessus (comme la lumière qui monte dans l'arbre de l'en-tête).
    1. Le feu allumé, chaque grand cadre qui a une lanterne s'allume tout seul quand on arrive dessus ; le feu couvert, ils s'éteignent.
    2. « Par où commencer » : quand la lanterne s'allume, une lumière avance sur le chemin peint, du 1 au 8 ;
@@ -7,8 +7,8 @@
       dans l'ordre, du guide 1 jusqu'au dernier guide prêt ; celles des guides pas encore faits restent éteintes (v14.css).
    4. « J'ai un problème » : le feu allumé, le petit feu du milieu devient la vidéo du feu de camp (la même que l'en-tête,
       chargée seulement à ce moment-là, déjà en cache du navigateur ; lue seulement quand le cadre est à l'écran).
-   5. « Les familles de guides », la grande peinture de l'arbre : le feu allumé, elle devient la vidéo de Solo (arbre-vivant.mp4).
-   6. L'en-tête : le feu allumé, la peinture devient la vidéo de Solo (bandeau-vivant.mp4) : fenêtres, lanterne, lueur dans l'arbre.
+   5. « Les familles de guides », la grande peinture de l'arbre : le feu allumé, elle devient la vidéo du propriétaire (arbre-vivant.mp4).
+   6. L'en-tête : le feu allumé, la peinture devient la vidéo du propriétaire (bandeau-vivant.mp4) : fenêtres, lanterne, lueur dans l'arbre.
    « Réduire les animations » : tout s'allume d'un coup, pas de vidéo, rien ne bouge. */
 (function(){
   var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -105,7 +105,7 @@
     }
   }
 
-  /* ---------- 5. L'arbre des familles vivant : la vidéo de Solo (arbre-vivant.mp4, telle quelle) par-dessus la peinture ----------
+  /* ---------- 5. L'arbre des familles vivant : la vidéo du propriétaire (arbre-vivant.mp4, telle quelle) par-dessus la peinture ----------
      Même cadrage que la peinture (16:9), donc les étiquettes des familles restent sur les bouts de branches.
      Chargée seulement quand le feu est allumé ET que l'arbre est à l'écran ; lue seulement à l'écran.
      2 fois la même vidéo : 0,9 s avant la fin, l'autre repart du début et prend le relais en fondu (la boucle ne saute pas).
@@ -153,7 +153,7 @@
   }
   if(blocArbre&&grandCadre.addEventListener) grandCadre.addEventListener("change",arbreVivant);
 
-  /* ---------- 6. L'en-tête vivant : la vidéo de Solo (bandeau-vivant.mp4, telle quelle) sur la peinture allumée ----------
+  /* ---------- 6. L'en-tête vivant : la vidéo du propriétaire (bandeau-vivant.mp4, telle quelle) sur la peinture allumée ----------
      La vidéo est la peinture 1C recadrée au milieu en 16:9 (il manque 98 px de chaque côté sur 1774) : on la pose
      exactement sur la peinture, quel que soit son cadrage à l'écran (object-fit cover + object-position), et ses bords
      s'effacent sur la peinture fixe. Chargée seulement quand on allume ; elle apparaît en fondu une fois que la lumière

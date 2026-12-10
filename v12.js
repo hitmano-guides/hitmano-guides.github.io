@@ -35,7 +35,7 @@
 
     /* le tracé : 8 points qui montent de gauche à droite en ondulant ; la courbe passe par chacun (comme sur la maquette) */
     function trace(){
-      /* avec la peinture de Solo : les panneaux sont posés sur le chemin peint (points lus sur l'image, en fraction de sa taille) */
+      /* avec la peinture du propriétaire : les panneaux sont posés sur le chemin peint (points lus sur l'image, en fraction de sa taille) */
       var PEINT=[[.08,.87],[.2,.767],[.325,.72],[.45,.684],[.57,.573],[.69,.56],[.81,.44],[.93,.405]];
       if(nav.classList.contains("peint")&&poteaux.length===PEINT.length){ PEINT.forEach(function(p,i){ poteaux[i].style.setProperty("--x",(p[0]*100)+"%"); poteaux[i].style.setProperty("--y",(p[1]*100)+"%"); }); return; }
       var W=nav.clientWidth, H=nav.clientHeight; if(!W||!H||getComputedStyle(svg).display==="none") return;
@@ -82,7 +82,7 @@
   /* places autour du tronc (en % de la zone de l'arbre) : 3 à gauche, 1 en haut, 3 à droite, la suite en bas au centre */
   var PLACES=[[16,20],[13,50],[19,80],[50,13],[84,20],[87,50],[81,80]], BAS=[50,88];
   var bloc=document.createElement("div"); bloc.className="fa-bloc peint";
-  /* avec la peinture de Solo : une feuille au bout de chacune des 8 branches peintes (en % de l'image) */
+  /* avec la peinture du propriétaire : une feuille au bout de chacune des 8 branches peintes (en % de l'image) */
   var PEINT=[[16,19],[9.5,39],[9,60],[31,10],[49,8.5],[64,21],[68,41],[70,59]];
   if(familles.length<=PEINT.length){ PLACES=PEINT.slice(0,familles.length-1); BAS=PEINT[familles.length-1]; }
   var zone=document.createElement("div"); zone.className="fa-arbre"; bloc.appendChild(zone);

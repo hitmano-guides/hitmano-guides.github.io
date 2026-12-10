@@ -5,7 +5,7 @@
 [data-style~="maquettes"]{--brique:#9b3622;--trait:#3a2a1c;--trait2:#6b4a33}
 html.clair [data-style~="maquettes"]{--trait:#dccaa6;--trait2:#c4a676}
 
-/* ---------- l'en-tête : l'image de Solo en grand, le titre posé sur son tiers gauche (sombre) ---------- */
+/* ---------- l'en-tête : l'image du propriétaire en grand, le titre posé sur son tiers gauche (sombre) ---------- */
 [data-style~="maquettes"] .v6-haut{position:relative}
 [data-style~="maquettes"] .v6-haut:has(.v6-entete.vraie){background:#0b0806}
 [data-style~="maquettes"] .v6-entete.vraie{position:relative;margin:0;height:560px;overflow:hidden;border:0}
@@ -85,7 +85,7 @@ html.clair [data-style~="maquettes"] .v6-bloc > h2{color:#2b1d12}
 [data-style~="maquettes"] .v6-departs .v6-fam{min-height:44px}
 
 /* ---------- étape 4 : Les cartes ---------- */
-/* l'en-tête : l'image de Solo à la place du fond de l'arbre, le titre posé sur son tiers sombre */
+/* l'en-tête : l'image du propriétaire à la place du fond de l'arbre, le titre posé sur son tiers sombre */
 [data-style~="maquettes"] .k-haut{position:relative;background:#0b0806}
 [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre{position:absolute;left:0;right:0;bottom:40px;z-index:2;max-width:1240px;margin:0 auto;padding:0 40px;text-align:left}
 [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre > *{max-width:640px}
@@ -107,7 +107,7 @@ html.clair [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre h1{text
 [data-style~="maquettes"] .v6-calque{border-radius:0;border:1px solid var(--trait2);background:var(--noir)}
 
 /* ---------- étape 5 : Les calculettes (les calculs ne changent pas) ---------- */
-/* l'en-tête : plus de fond d'arbre ; image de Solo quand elle arrive, boîte vide 📍 en attendant */
+/* l'en-tête : plus de fond d'arbre ; image du propriétaire quand elle arrive, boîte vide 📍 en attendant */
 [data-style~="maquettes"] .c-haut{position:relative;background:none}
 [data-style~="maquettes"] .c-haut:has(.v6-entete.vraie){background:#0b0806}
 [data-style~="maquettes"] .c-titre{text-align:left;max-width:1240px;margin:0 auto;padding:30px 40px 10px}

@@ -15,7 +15,7 @@ img{max-width:100%;height:auto}
 .cache-focus:focus{position:fixed!important;top:8px;left:8px;width:auto;height:auto;clip:auto;z-index:99;padding:8px 14px;background:var(--or);color:#1a0f08}
 :focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
 
-/* la barre du menu de Solo (même dessin que sur la maquette) */
+/* la barre du menu du propriétaire (même dessin que sur la maquette) */
 .barre{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:16px 28px;background:rgba(11,8,6,.92);backdrop-filter:blur(6px);border-bottom:1px solid #2c1f15}
 .barre .marque{display:flex;align-items:center;gap:10px;font:700 17px var(--titre);letter-spacing:.14em;color:var(--or-pale);text-decoration:none;margin-right:10px}
 .barre .menu{display:flex;gap:4px;list-style:none;margin:0 auto 0 0;padding:0}
@@ -34,7 +34,7 @@ img{max-width:100%;height:auto}
 .a6-carte{background:var(--carte);border:1px solid var(--trait);border-top:3px solid var(--brique)}
 .ico{display:block;flex:none;width:76px;height:76px;background:url(images/icones-batiments.png) no-repeat;background-size:600% 400%;border-radius:6px}
 
-/* l'en-tête : le village doré (image de Solo, telle quelle) */
+/* l'en-tête : le village doré (image du propriétaire, telle quelle) */
 .a6-hero{position:relative;min-height:620px;padding:40px 0 130px;display:flex;align-items:center;
   background:linear-gradient(90deg,#0b0806 0,#0b0806 22%,rgba(11,8,6,0) 58%),url(images/entete-batiments.jpg) center right/cover no-repeat,var(--noir)}
 .a6-hero .a6-wrap{width:100%}
@@ -211,6 +211,6 @@ footer .mentions p{margin:0 0 6px}
 .barre .menu a{font-size:13px;padding:8px 8px}
 body > .barre{padding-left:24px;padding-right:24px}
 .barre .menu a{padding:8px 7px}
-/* 10/12/2026 : le bandeau « Propose tes idées » (image de Solo, 3:1, posée telle quelle) */
+/* 10/12/2026 : le bandeau « Propose tes idées » (image du propriétaire, 3:1, posée telle quelle) */
 .a6-bandeau{margin:24px 0 0;padding:0;border-top:3px solid var(--brique)}
 .a6-bandeau img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}

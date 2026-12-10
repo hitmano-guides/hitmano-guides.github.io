@@ -211,7 +211,7 @@ html.clair .v6-filtres{background:var(--noir)}
 html.clair .v6-noeud b{color:#2b1d12}
 @media (max-width:900px){.v6-village{grid-template-columns:1fr 1fr}.v6-mesure{grid-template-columns:1fr}}
 
-/* 10/12/2026 (demande de Solo) : sur les 46 guides aussi, la petite barre reste collée en haut quand on descend,
+/* 10/12/2026 (demande du propriétaire) : sur les 46 guides aussi, la petite barre reste collée en haut quand on descend,
    avec un lien « Accueil ». Même taille en descendant (rien ne rapetisse, donc rien ne « vibre »).
    Le sommaire « Le guide · Table des matières… » colle juste dessous. */
 .lv-barre{position:sticky;top:0;z-index:60;max-width:none;height:73px;box-sizing:border-box;

@@ -29,7 +29,7 @@
 /* en dessous de 761 px : le menu est replié (base.css) ; sous 561 px il ne reste que la marque et « Nous contacter » */
 @media (max-width:560px){ .barre .menu{display:none} }
 
-/* 10/12/2026 (demande de Solo) : sur toutes les pages, la barre reste collée en haut de l'écran quand on descend.
+/* 10/12/2026 (demande du propriétaire) : sur toutes les pages, la barre reste collée en haut de l'écran quand on descend.
    Elle garde la même taille en descendant : rien ne rapetisse, donc rien ne « vibre » (leçon StarRupture).
    Le fond va d'un bord à l'autre ; le contenu reste centré sur 1240 px comme avant. */
 body > .barre{position:sticky;top:0;z-index:60;max-width:none;
