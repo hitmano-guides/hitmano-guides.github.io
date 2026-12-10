@@ -47,10 +47,13 @@
     return { v: v, err: err };
   }
   function erreurs(liste) { return '<p class="c-erreur" role="alert">' + liste.map(esc).join("<br>") + "</p>"; }
-  function gris(texte) { return '<p class="c-alerte c-gris">◇ ' + texte + " <em>À vérifier en jeu.</em></p>"; }
+  /* étiquettes autorisées (D105) : ✔ sûr, selon des joueurs, non publié — jamais de losange ni de « à vérifier en jeu » */
+  var MARQUES = { sur: '<span class="m m-ok">✔ sûr</span>', joueurs: '<span class="m m-j">selon des joueurs</span>', "non-publie": '<span class="m m-v">non publié</span>' };
+  function marque(e) { return " " + (MARQUES[e] || MARQUES["non-publie"]); }
+  function gris(texte, e) { return '<p class="c-alerte c-gris">' + texte + marque(e) + "</p>"; }
   function notes(ul, liste) {
     ul.innerHTML = liste.map(function (n) {
-      return '<li class="' + (n.sur ? "c-sur" : "c-pas-sur") + '">' + (n.sur ? "" : "◇ ") + esc(n.texte) + (n.sur ? "" : " <em>À vérifier en jeu.</em>") + "</li>";
+      return '<li class="' + (n.sur ? "c-sur" : "c-pas-sur") + '">' + esc(n.texte) + (n.sur ? "" : marque(n.etiquette)) + "</li>";
     }).join("");
   }
   /* Jauge de l'hiver : la part du stock conseillé que tu as déjà (100 % = assez). */
@@ -110,17 +113,17 @@
     h += "</div></div>";
     if (!v["h-stock-comb"] && !v["h-stock-nour"]) h += '<p class="c-phrase"><button type="button" class="c-ouvrir" data-champ="h-stock-comb">Écris ce que tu as déjà en stock</button> pour voir la jauge de l’hiver.</p>';
     h += '<p class="c-phrase">Période&nbsp;: ' + periode + ".</p>";
-    /* Vêtements, bière, chaussures (facultatif, ◇) */
+    /* Vêtements, bière, chaussures (facultatif, selon des joueurs) */
     var lignes = [];
     H.biens.forEach(function (b) {
       var fam = b.niveau === 3 ? v["h-niv3"] : v["h-niv2"];
       if (fam) lignes.push("<b>" + nb(haut(fam * n / b.tousLes)) + "</b> " + b.nom + " (1 tous les " + b.tousLes + " mois, familles de niveau " + b.niveau + " et plus)");
     });
-    if (lignes.length) h += gris("Pour les mêmes " + n + " mois&nbsp;: " + lignes.join(", ") + ".");
+    if (lignes.length) h += gris("Pour les mêmes " + n + " mois&nbsp;: " + lignes.join(", ") + ".", "joueurs");
     if (v["h-niv3"] > v["h-niv2"] && v["h-niv2"] > 0) h += '<p class="c-alerte">Les familles de niveau 3 sont aussi de niveau 2 ou plus&nbsp;: leur nombre ne peut pas dépasser celui de la case du dessus.</p>';
     if (charbon && comb > H.plafondCharbon) h += '<p class="c-alerte">Attention&nbsp;: le stock de charbon est plafonné à ' + nb(H.plafondCharbon) + ". Au-delà, garde une partie en bois de chauffage.</p>";
-    if (v["h-familles"] > v["h-parcelles"] && v["h-parcelles"] > 0) h += gris("Plus de familles que de parcelles&nbsp;: c’est possible avec des extensions. Le combustible, lui, se compte par parcelle.");
-    if (depart !== H.moisDepartConseille) h += gris("Les joueurs conseillent d’avoir tout en stock au 1<sup>er</sup> " + J.mois[H.moisDepartConseille - 1] + ".");
+    if (v["h-familles"] > v["h-parcelles"] && v["h-parcelles"] > 0) h += '<p class="c-phrase">Tu as plus de familles que de parcelles&nbsp;: c’est normal, une parcelle loge 1 famille, ou 2 si tu ajoutes un logement en plus' + marque("sur") + ". Le combustible se compte par parcelle, pas par famille (wiki officiel «&nbsp;Fuel&nbsp;»)" + marque("sur") + ".</p>";
+    if (depart !== H.moisDepartConseille) h += gris("Les joueurs conseillent d’avoir tout en stock au 1<sup>er</sup> " + J.mois[H.moisDepartConseille - 1] + ".", "joueurs");
     out.innerHTML = h;
   }
   notes($("n-hiver"), H.notes);
@@ -142,7 +145,7 @@
   /* ---------- 2. LE CALENDRIER ---------- */
   var C = J.calendrier;
   function ligneCal(c) {
-    return '<li class="' + (c.sur ? "c-sur" : "c-pas-sur") + '"><span class="c-quoi">' + (c.sur ? "" : "◇ ") + esc(c.quoi) + (c.sur ? "" : " <em>À vérifier en jeu.</em>") + "</span>" +
+    return '<li class="' + (c.sur ? "c-sur" : "c-pas-sur") + '"><span class="c-quoi">' + esc(c.quoi) + (c.sur ? "" : marque(c.etiquette)) + "</span>" +
       (c.guide ? '<span class="c-lien">' + lienGuide(c.guide) + "</span>" : "") + "</li>";
   }
   function blocMois(m, titre) {

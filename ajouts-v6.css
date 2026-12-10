@@ -1,0 +1,227 @@
+/* AJOUTS DE LA VERSION 6 (09/12/2026, équipe Web) : idées 1, 4, 5, 7, 8, 10, 11, 13.
+   Chargé après les autres feuilles sur l'accueil, les guides, les calculs, les cartes et les 3 nouvelles pages. */
+
+/* ---- idée 13 : bouton clair / sombre ---- */
+.v6-theme{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin:0 6px;padding:0;cursor:pointer;
+  border:1px solid var(--bord-fort);border-radius:50%;background:transparent;color:var(--or-pale);font-size:20px;line-height:1}
+.v6-theme:hover{background:rgba(217,171,82,.14)}
+.v6-theme:focus-visible{outline:3px solid var(--or-vif);outline-offset:3px}
+.lv-barre .v6-theme{margin-left:auto}
+
+/* ---- idée 1 : version vérifiée, limites connues ---- */
+.v6-verifie{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 12px;border:1px solid #2f7a3e;border-radius:999px;
+  background:rgba(47,122,62,.12);color:#2c6a36;font-size:15px;font-style:normal}
+.v6-verifie span{font-weight:700}
+.v6-haut .v6-verifie,.v6-limites-calc .v6-verifie{color:#9fd8a8;border-color:#4c9a5a;background:rgba(76,154,90,.14)}
+.v6-limites{border-left:4px solid var(--or);padding:4px 0 4px 22px;background:linear-gradient(90deg,rgba(217,171,82,.07),transparent 70%)}
+.v6-limites p,.v6-limites-calc p{max-width:860px;font-size:18px;line-height:1.55}
+.v6-a-venir{color:var(--gris);font-style:italic}
+.v6-limites-calc{max-width:1100px;margin:48px auto;padding:22px 26px;border:1px solid var(--bord);border-left:4px solid var(--or);border-radius:8px;background:var(--carte)}
+.v6-limites-calc h2{margin:0 0 12px;font-family:var(--titre);color:#fff3dc;font-size:24px}
+
+/* ---- idée 10 : la question du joueur ; idée 4 : niveau, pages ---- */
+.v6-question{margin:-4px 0 10px;font-family:var(--titre);font-size:18px;color:#9a3f22}
+.v6-question::before{content:"« "}.v6-question::after{content:" »"}
+.v6-niveau{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px!important}
+.v6-niveau span{padding:2px 10px;border:1px solid #b99a6c;border-radius:999px;font-size:14.5px;color:#5a4028}
+
+/* ---- idée 4 : sommaire collant ---- */
+.v6-som{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 -20px;padding:10px 20px;
+  background:rgba(11,8,6,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--bord)}
+.v6-som a{color:var(--gris);text-decoration:none;font-family:var(--titre);font-size:14px;letter-spacing:.08em;padding:6px 0;border-bottom:2px solid transparent}
+.v6-som a:hover{color:var(--or-pale)}
+.v6-som a.on{color:var(--or-vif);border-bottom-color:var(--or-vif)}
+.v6-som a:focus-visible{outline:2px solid var(--or-vif);outline-offset:3px}
+.livre-page [id]{scroll-margin-top:64px}
+
+/* ---- idée 4 : guides voisins avec leur titre ---- */
+.lv-voisins .v6-voisin{flex:1 1 0;max-width:48%;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 20px;border-radius:12px;min-height:64px}
+.lv-voisins .v6-voisin[rel="next"]{align-items:flex-end;text-align:right}
+.v6-voisin small{font-size:12px;letter-spacing:.14em;color:var(--gris)}
+.v6-voisin span{font-size:15px;line-height:1.3}
+.v6-clavier{margin:12px 0 0;text-align:center;font-size:15px;color:var(--gris)}
+kbd{display:inline-block;min-width:1.6em;padding:0 5px;border:1px solid var(--bord-fort);border-radius:4px;font:inherit;text-align:center}
+
+/* ---- les 3 nouvelles pages ---- */
+.v6-haut{position:relative}
+.v6-entete{margin:0;height:min(32vw,380px);display:grid;place-items:center;border-bottom:1px solid var(--bord);
+  background:repeating-linear-gradient(45deg,rgba(217,171,82,.05) 0 14px,transparent 14px 28px),var(--carte)}
+.v6-entete span{padding:8px 16px;border:2px dashed #6b4a33;color:var(--gris);font-size:15px}
+.v6-entete.vraie{display:block;overflow:hidden;background:none}.v6-entete.vraie img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.v6-titre{max-width:1100px;margin:0 auto;padding:36px 24px 8px}
+.v6-titre h1{margin:0 0 12px;font-family:var(--titre);font-size:clamp(34px,4.4vw,58px);line-height:1.1;color:#fff3dc}
+.v6-titre .devise{max-width:760px;font-size:20px;line-height:1.5;margin:0 0 16px}
+.v6-main{max-width:1100px;margin:0 auto;padding:12px 24px 40px}
+.v6-guide{display:inline-flex;align-items:baseline;gap:8px;color:var(--or-pale)}
+.v6-guide b{font-family:var(--titre);color:var(--or-vif)}
+.v6-note{color:var(--gris);font-size:17px}
+.v6-retour{margin-top:36px;text-align:center}
+.v6-imprimer{margin:8px 0 24px}
+
+/* idée 5 : 10 conseils */
+.v6-conseils{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.v6-conseils li{display:grid;gap:24px;align-items:start;padding:18px;border:1px solid var(--bord);border-radius:10px;background:var(--carte)}
+.v6-conseils h2{margin:0 0 8px;font-family:var(--titre);font-size:22px;color:#fff3dc}
+.v6-conseils h2::before{content:counter(c) ". ";color:var(--or-vif)}
+.v6-conseils p{margin:0 0 8px;font-size:18px;line-height:1.5}
+.v6-lien{font-size:16px!important;color:var(--gris)}
+
+/* idée 8 : FAQ */
+.v6-faq{display:grid;gap:10px}
+.v6-faq details{border:1px solid var(--bord);border-radius:10px;background:var(--carte)}
+.v6-faq summary{cursor:pointer;padding:16px 20px;font-family:var(--titre);font-size:19px;color:#fff3dc;list-style-position:inside}
+.v6-faq summary:focus-visible{outline:2px solid var(--or-vif);outline-offset:-2px}
+.v6-faq details>:not(summary){margin:0 20px 16px;font-size:18px;line-height:1.5}
+
+/* idée 11 : outils des joueurs */
+.v6-attention{margin:8px 0 24px;padding:16px 20px;border:1px solid #b5462a;border-left:5px solid #d36a4f;border-radius:8px;background:rgba(155,54,34,.16);font-size:18px;line-height:1.5}
+
+/* idée 7 : calques */
+.v6-calques p{max-width:860px}
+
+@media (max-width:760px){.v6-conseils li{grid-template-columns:1fr}.lv-voisins .v6-voisin{max-width:none}}
+
+/* ---- idée 13 : MODE CLAIR (choisi par le lecteur, gardé dans son navigateur : pas de cookie) ---- */
+html.clair{color-scheme:light;
+  --noir:#f3ead8;--carte:#fffaf0;--texte:#2b1d12;--gris:#5f4d38;--or:#8a5d12;--or-vif:#9a4f0c;--or-pale:#6e4511;
+  --bord:rgba(138,93,18,.28);--bord-fort:rgba(138,93,18,.6)}
+html.clair body{background:var(--noir);color:var(--texte)}
+html.clair .v6-titre h1,html.clair .v6-conseils h2,html.clair .v6-faq summary,html.clair .v6-limites-calc h2,
+html.clair .lv-bloc>h2,html.clair .lv-titre,html.clair .lv-v-titre,html.clair .k-fiche h2,html.clair .panneau h2{color:#2b1d12}
+html.clair .v6-som{background:rgba(243,234,216,.95)}
+html.clair .lv-barre{background:rgba(243,234,216,.96)}
+html.clair .v6-haut .barre{background:rgba(243,234,216,.96)}
+html.clair .v6-haut .barre .menu a{color:#4a3216}
+html.clair .panneau,html.clair .k-fiche,html.clair .k-colonnes>div{background:var(--carte);color:var(--texte)}
+html.clair footer{background:#e8dcc4;color:#4a3216}
+html.clair .v6-entete{background:repeating-linear-gradient(45deg,rgba(138,93,18,.06) 0 14px,transparent 14px 28px),#efe3cb}
+html.clair .v6-attention{background:#fbe6de;color:#4a1d10}
+html.clair .v6-haut .v6-verifie,html.clair .v6-limites-calc .v6-verifie{color:#246b33;border-color:#2f7a3e;background:rgba(47,122,62,.1)}
+@media print{.v6-theme,.v6-som,.barre,.v6-imprimer,.v6-retour,.v6-entete,.aller{display:none!important}
+  body{background:#fff!important;color:#000!important}.v6-conseils li{break-inside:avoid;background:#fff;border-color:#999}
+  .v6-conseils h2,.v6-titre h1{color:#000!important}}
+@media (prefers-reduced-motion:reduce){.v6-som a,.v6-theme{transition:none}}
+/* le bouton clair/sombre flottant (accueil, cartes, calculs, nouvelles pages) : il ne touche pas à la barre du menu */
+.v6-flottant{position:fixed;left:16px;bottom:16px;z-index:900;margin:0;background:rgba(11,8,6,.88);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+html.clair .v6-flottant{background:rgba(255,250,240,.95)}
+@media print{.v6-flottant{display:none}}
+/* mode clair : cartes et calculettes (leurs titres avaient des couleurs pâles écrites en dur) */
+html.clair main :is(h1,h2,h3){color:#2b1d12}
+html.clair main :is(b,strong){color:#3a240f}
+html.clair main li a:not(.bouton),html.clair main th a{color:#7a3f0c}
+html.clair main :is(input,select,textarea){color:#2b1d12;background-color:#fffaf0;-webkit-text-fill-color:#2b1d12}
+html.clair .petit-titre{color:#9a3f22}
+html.clair :is(.k-note,.k-attention){color:#4a3216}
+/* les en-têtes à image (arbre de braises) restent sombres, avec leur barre de menu */
+html.clair :is(.k-haut,.c-haut){--noir:#0b0806;--carte:#1a120e;--texte:#efe4d2;--gris:#c3b199;--or:#d9ab52;--or-vif:#f1c66b;--or-pale:#f3dfb0;--bord:rgba(217,171,82,.24);--bord-fort:rgba(217,171,82,.55);color:var(--texte)}
+
+/* ---- LOT 2 et suites du lot 1 (09/12/2026) ---- */
+/* icônes : la planche 6 × 4 posée telle quelle, on n'en montre qu'une case */
+.ico{display:inline-block;flex:none;width:72px;height:72px;background:url(images/icones-batiments.png) 0 0/600% 400% no-repeat;border-radius:8px}
+/* les étiquettes : sûr, selon des joueurs, non publié */
+.m{display:inline-block;margin:0 2px;padding:1px 8px;border-radius:999px;font-size:13px;font-style:normal;white-space:nowrap;vertical-align:1px;border:1px solid}
+.m-ok{color:#9fd8a8;border-color:#4c9a5a;background:rgba(76,154,90,.12)}
+.m-j{color:#f3dfb0;border-color:rgba(217,171,82,.55);background:rgba(217,171,82,.1)}
+.m-v{color:#f0b49f;border-color:#b5462a;background:rgba(155,54,34,.14)}
+html.clair .m-ok{color:#246b33;border-color:#2f7a3e}html.clair .m-j{color:#6e4511;border-color:#8a5d12}html.clair .m-v{color:#8a2a14;border-color:#b5462a}
+.v6-legende{font-size:15px;color:var(--gris);line-height:2}
+/* 10 conseils : icône ou numéro */
+.v6-conseils li{grid-template-columns:96px 1fr}
+.v6-conseil-ico{width:96px;height:96px}
+.v6-conseil-num{display:grid;place-items:center;width:84px;height:84px;margin:6px;border:2px solid var(--or);border-radius:50%;font-family:var(--titre);font-size:40px;font-weight:700;color:var(--or-vif);background:radial-gradient(circle,rgba(217,171,82,.16),transparent 70%)}
+.v6-conseils h2::before{content:none}
+/* calques */
+.v6-calques-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.v6-calque{padding:14px 16px;border:1px solid var(--bord);border-radius:8px}
+.v6-calque h3{margin:0 0 6px;font-family:var(--titre);font-size:18px}.v6-calque h3 small{font-family:inherit;font-size:13px;color:var(--gris)}
+.v6-calque p{margin:4px 0;font-size:16.5px;line-height:1.45}
+.v6-gestes li{margin:4px 0;font-size:17px}
+/* tous les bâtiments */
+.v6-filtres{position:sticky;top:0;z-index:40;margin:18px 0 6px;padding:12px 0;background:var(--noir)}
+.v6-cherche input{width:min(520px,100%);min-height:46px;padding:0 16px;border:1px solid var(--bord-fort);border-radius:999px;background:var(--carte);color:var(--texte);font:inherit;font-size:18px}
+.v6-cherche input:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.v6-familles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v6-fam{min-height:40px;padding:0 14px;border:1px solid var(--bord-fort);border-radius:999px;background:transparent;color:var(--texte);font:inherit;font-size:15px;cursor:pointer}
+.v6-fam small{color:var(--gris)}.v6-fam.on{background:var(--or);color:#1a0f08;border-color:var(--or)}.v6-fam.on small{color:#3a240f}
+.v6-fam:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.v6-compte{color:var(--gris);font-size:15px}
+.v6-bats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.v6-bat{display:flex;gap:16px;padding:16px;border:1px solid var(--bord);border-radius:10px;background:var(--carte)}
+.v6-bat[hidden]{display:none}
+.v6-bat-ico{width:72px;height:72px}
+.v6-bat h3{margin:0 0 6px;font-family:var(--titre);font-size:19px;color:#fff3dc}.v6-bat h3 small{display:block;font-family:inherit;font-size:13px;color:var(--gris);font-weight:400}
+.v6-bat p{margin:4px 0;font-size:16px;line-height:1.45}
+.v6-bat-phrase{font-size:17.5px!important}
+.v6-bat-detail{color:var(--gris)}
+.v6-bat-guides .v6-guide{margin-right:10px;font-size:15px}
+.v6-bat-src{font-size:13.5px!important;color:var(--gris)}
+.v6-bat-src .v6-guide b{font-size:13px}
+html.clair .v6-bat h3,html.clair .v6-bug h3,html.clair .v6-bloc h2{color:#2b1d12}
+html.clair .v6-filtres{background:var(--noir)}
+/* bugs connus */
+.v6-bloc{margin-top:36px}.v6-bloc h2{font-family:var(--titre);font-size:26px;color:#fff3dc;margin:0 0 14px}
+.v6-bug{padding:16px 18px;margin:0 0 12px;border:1px solid var(--bord);border-left:4px solid var(--or);border-radius:8px;background:var(--carte)}
+.v6-bug h3{margin:0 0 8px;font-size:19px;color:#fff3dc;font-family:var(--titre)}
+.v6-bug p{margin:4px 0;font-size:16.5px;line-height:1.45}
+.v6-liste li{margin:6px 0;font-size:17px;line-height:1.45}
+/* les plus lus (liste tenue à la main) */
+.v6-plus-lus{margin:18px 0;padding:14px 18px;border:1px solid rgba(217,171,82,.35);border-radius:10px;background:rgba(26,18,14,.85)}
+.v6-plus-lus h3{margin:0 0 8px;font-family:var(--titre);color:#fff3dc}.v6-plus-lus ol{margin:0;padding-left:22px}.v6-plus-lus li{margin:4px 0}.v6-plus-lus p{margin:6px 0 0;font-size:14px;color:var(--gris)}
+@media (max-width:900px){.v6-bats,.v6-calques-liste{grid-template-columns:1fr}}
+@media print{.v6-filtres{display:none}}
+/* limites propres à chaque guide, outils des joueurs */
+.v6-limites h3{margin:18px 0 6px;font-family:var(--titre);font-size:19px}
+.v6-limites-propres li{margin:6px 0;line-height:1.5}
+.v6-outil h3 a{color:inherit;text-decoration-color:var(--or)}
+/* ---- LOT 3 : remonter une chaîne, mon village ---- */
+.v6-jeveux{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin:22px 0 18px;font-size:22px}
+.v6-jeveux input,.v6-jeveux select,.v6-village input{min-height:52px;padding:0 14px;border:1px solid var(--or);border-radius:8px;background:var(--carte);color:var(--texte);font:inherit}
+.v6-jeveux input{width:120px;font-size:26px;font-weight:700;color:var(--or-vif);text-align:center}
+.v6-jeveux select{font-size:19px;max-width:100%}
+.v6-jeveux input:focus-visible,.v6-jeveux select:focus-visible,.v6-village input:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.v6-pastille{flex-basis:100%;margin:0;font-size:15px;color:var(--gris)}
+.v6-graphe{padding:24px;border:1px solid var(--bord);border-radius:12px;background:var(--carte)}
+.v6-noeuds{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.v6-noeud{display:flex;flex-direction:column;gap:4px;min-width:170px;max-width:240px;padding:14px 16px;border:1px solid var(--or);border-radius:8px;background:rgba(217,171,82,.08);color:var(--texte);font:inherit;text-align:left;cursor:pointer;transition:opacity .2s}
+.v6-noeud b{font-family:var(--titre);font-size:17px;color:#fff3dc}.v6-noeud span{font-size:14.5px;color:var(--gris)}.v6-noeud em{font-style:normal;font-size:17px;color:var(--or-vif);font-weight:700}
+.v6-noeud .m{align-self:flex-start}
+.v6-noeud.source{border-style:dashed}.v6-noeud.produit{cursor:default;border-color:#9fd8a8;background:rgba(76,154,90,.12)}
+.v6-noeud.on{box-shadow:0 0 0 2px var(--or-vif)}.v6-noeud.estompe{opacity:.35}
+.v6-noeud:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+.v6-fleche{align-self:center;font-size:26px;color:var(--or)}
+.v6-graphe-legende{margin:16px 0 0;font-size:14.5px;color:var(--gris);line-height:2}
+.v6-detail{margin-top:16px;padding:14px 18px;border-left:4px solid var(--or);border-radius:6px;background:rgba(0,0,0,.25)}
+.v6-detail h3{margin:0 0 6px;font-family:var(--titre)}.v6-detail p{margin:5px 0;font-size:16.5px}
+.v6-tuiles-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.v6-tuile-res{padding:16px 18px;border:1px solid var(--bord);border-top:3px solid #9b3622;border-radius:8px;background:var(--carte)}
+.v6-tuile-res b{display:block;font-family:var(--titre);font-size:32px;color:var(--or-vif)}.v6-tuile-res span{display:block;font-size:17px}.v6-tuile-res small{color:var(--gris)}
+.v6-formule{font-size:15.5px;line-height:1.6;color:var(--gris)}
+.v6-mesure{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bord)}
+.v6-mesure label{font-size:15.5px}.v6-mesure input{width:90px;min-height:40px;margin:0 4px;padding:0 8px;border:1px solid var(--bord-fort);border-radius:6px;background:var(--carte);color:var(--texte);font:inherit}
+.v6-mesure output{font-size:15.5px;color:var(--gris)}.v6-mesure output b{color:var(--or-vif);font-size:19px}
+.v6-departs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 4px}
+.v6-village{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+.v6-village label{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.v6-village input{font-size:22px;font-weight:700;color:var(--or-vif)}
+.v6-table-village{overflow-x:auto;margin:18px 0}
+.v6-table-village table{width:100%;border-collapse:collapse;font-size:16.5px}
+.v6-table-village th,.v6-table-village td{padding:10px 12px;border-bottom:1px solid var(--bord);text-align:left;vertical-align:top}
+.v6-table-village thead th{font-family:var(--titre);color:var(--or-vif);font-size:15px;letter-spacing:.04em}
+.v6-table-village td b{font-size:20px;color:var(--or-vif)}
+html.clair .v6-noeud b{color:#2b1d12}
+@media (max-width:900px){.v6-village{grid-template-columns:1fr 1fr}.v6-mesure{grid-template-columns:1fr}}
+
+/* 10/12/2026 (demande de Solo) : sur les 46 guides aussi, la petite barre reste collée en haut quand on descend,
+   avec un lien « Accueil ». Même taille en descendant (rien ne rapetisse, donc rien ne « vibre »).
+   Le sommaire « Le guide · Table des matières… » colle juste dessous. */
+.lv-barre{position:sticky;top:0;z-index:60;max-width:none;height:73px;box-sizing:border-box;
+  padding-left:max(20px,calc((100% - 1180px) / 2 + 20px));padding-right:max(20px,calc((100% - 1180px) / 2 + 20px));
+  background:rgba(11,8,6,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lv-accueil{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--or-pale);text-decoration:none;
+  font-family:var(--titre);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;margin-right:auto}
+.lv-accueil:hover{background:rgba(217,171,82,.14)}
+.lv-accueil:focus-visible{outline:2px solid var(--or-vif);outline-offset:3px}
+.lv-barre .lv-accueil + * .v6-theme,.lv-barre .v6-theme{margin-left:0}
+.v6-som{top:73px}
+.livre-page [id]{scroll-margin-top:136px}
+html.clair .lv-accueil{color:#4a3216}

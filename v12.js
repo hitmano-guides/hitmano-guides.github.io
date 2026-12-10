@@ -107,7 +107,7 @@
     '<li><span class="fa-pastille fa-p-neuf" aria-hidden="true">✦</span><span><b>Nouveau</b>&nbsp;: un des six guides les plus récents.</span></li></ul>';
   bloc.appendChild(leg);
   serie.insertBefore(bloc,arbre);
-  /* la section montre maintenant les familles : nouveau titre (relu par Amy et Ursula), le HTML de la section reste celui du site en ligne */
+  /* la section montre maintenant les familles : nouveau titre, le HTML de la section reste celui du site en ligne */
   var tS=document.getElementById("t-serie"); if(tS) tS.textContent="Les familles de guides";
 
   /* le tronc et les branches : du pied (en bas au centre) jusqu'à la fourche, puis une branche vers chaque feuille */

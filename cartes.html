@@ -13,20 +13,35 @@
 <link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="cartes.css?v=3">
+<!-- V6 tete -->
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="ajouts-v6.css?v=1">
+<!-- /V6 tete -->
 <link rel="stylesheet" href="barre.css?v=1">
+<link rel="stylesheet" href="style-maquettes.css?v=1">
 </head>
-<body data-jeu="manor-lords">
+<body data-style="maquettes" data-jeu="manor-lords">
 <!-- LES CARTES : page fabriquée par fabriquer-page-cartes.js depuis fiches-cartes.json. Ne pas la retoucher à la main. -->
 <a class="aller" href="#k-tableau">Aller aux cartes</a>
 
-<header class="k-haut">
+
+
+
+
+
+
+
+
+
+
 <!-- BARRE DU MENU : fabriquée par barre-menu.js : ne pas la retoucher ici -->
   <nav class="barre" aria-label="Navigation principale">
     <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
     <ul class="menu">
+      <li><a href="index.html">ACCUEIL</a></li>
       <li><a href="index.html#menu">LE MENU</a></li>
-      <li><a href="index.html#commencer">COMMENCER</a></li>
-      <li><a href="index.html#guides">LES GUIDES</a></li>
+      <li><a href="commencer.html">COMMENCER</a></li>
+      <li><a href="guides.html">LES GUIDES</a></li>
       <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
       <li><a href="cartes.html" aria-current="page">LES CARTES</a></li>
       <li><a href="calculs.html">CALCULS</a></li>
@@ -35,6 +50,11 @@
     <a class="contact-bouton" href="index.html#contact">Nous contacter</a>
   </nav>
 <!-- /BARRE DU MENU -->
+
+<header class="k-haut">
+<!-- V6 entete -->
+<figure class="v6-entete vraie"><img src="images/entete-cartes.jpg" alt="" width="2000" height="667" decoding="async"></figure>
+<!-- /V6 entete -->
   <div class="k-titre">
     <p class="surtitre">LES CARTES</p>
     <h1>Choisir sa carte</h1>
@@ -86,6 +106,35 @@
     <div class="k-guides"><ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li></ul></div>
   </section>
 
+<!-- V6 calques -->
+  <section class="panneau v6-calques" id="k-calques" aria-labelledby="t-calques">
+    <p class="petit-titre">AVANT DE BÂTIR</p>
+    <h2 id="t-calques">Lire les calques de la carte</h2>
+    <p>Dans le jeu, des <b>calques</b> colorent la carte pour montrer ce qui ne se voit pas à l’œil nu. Regarde-les avant de poser tes champs, tes puits et tes fermes&nbsp;: c’est le conseil qui revient le plus chez les joueurs.</p>
+    <p class="k-note">Aucune page officielle ne donne la liste des calques&nbsp;: ce qui suit vient de nos guides et de conseils de joueurs. Les noms affichés dans la version française du jeu et la touche pour ouvrir les calques ne sont publiés nulle part <span class="m m-v">non publié</span>. Selon des joueurs, on les trouve dans le menu de construction, touche C.</p>
+    <div class="v6-calques-liste">
+      <div class="v6-calque"><h3>L’eau souterraine <small>(Underground water)</small></h3><p><b>Ce qu’il montre&nbsp;:</b> les zones où l’eau est proche du sol.</p><p><b>À quoi il sert&nbsp;:</b> poser les puits dans la zone bleue. Seulement si le réglage de départ «&nbsp;puits sur eau souterraine&nbsp;» est actif&nbsp;; avec «&nbsp;puits n’importe où&nbsp;», ce calque ne limite rien.</p><p><span class="m m-j">selon des joueurs</span> <span class="m m-ok">✔ sûr</span> (réglage)</p></div>
+      <div class="v6-calque"><h3>La fertilité <small>(Fertility)</small></h3><p><b>Ce qu’il montre&nbsp;:</b> la qualité de la terre pour chaque groupe de cultures&nbsp;: on choisit la culture pour voir sa fertilité.</p><p><b>À quoi il sert&nbsp;:</b> poser champs et fermes sur le vert. Vert = bon, jaune = encore correct, orange et au-delà = le rendement baisse.</p><p><span class="m m-ok">✔ sûr</span> (principe) <span class="m m-j">selon des joueurs</span> (couleurs)</p></div>
+      <div class="v6-calque"><h3>Les gisements et ressources <small>(Resources)</small></h3><p><b>Ce qu’il montre&nbsp;:</b> fer, sel, argile, pierre, baies, gibier, poisson&nbsp;; une couronne = gisement riche.</p><p><b>À quoi il sert&nbsp;:</b> choisir son emplacement de départ, puis poser la carrière, la mine, le camp de chasse ou la cabane de cueilleur sur le gisement. Règle des paires, région par région&nbsp;: chaque région n’a qu’une ressource de chaque paire (poisson ou petit gibier, baies ou champignons, fer ou sel), plus argile, pierre et fertilité (le détail est dans «&nbsp;Ce qui vaut pour toutes les cartes&nbsp;»).</p><p><span class="m m-ok">✔ sûr</span> (règle, mise à jour 5) <span class="m m-j">selon des joueurs</span> (usage)</p></div>
+      <div class="v6-calque"><h3>La cueillette <small>(Forage)</small></h3><p><b>Ce qu’il montre&nbsp;:</b> les petites zones de baies et de champignons.</p><p><b>À quoi il sert&nbsp;:</b> vérifier avant de bâtir&nbsp;: un bâtiment posé dessus efface la zone.</p><p><span class="m m-j">selon des joueurs</span></p></div>
+      <div class="v6-calque"><h3>L’altitude <small>(Elevation)</small></h3><p><b>Ce qu’il montre&nbsp;:</b> les hauteurs.</p><p><b>À quoi il sert&nbsp;:</b> en hauteur, les cultures donnent moins. Les moutons donnent 1 laine de plus en altitude depuis la version 0.8.117.</p><p><span class="m m-j">selon des joueurs</span> <span class="m m-ok">✔ sûr</span> (moutons)</p></div>
+      <div class="v6-calque"><h3>Le terrain, en traçant les routes <small>(terrain overlay)</small></h3><p><b>Ce qu’il montre&nbsp;:</b> un calque de terrain s’affiche quand on trace une route (mise à jour 8).</p><p><b>À quoi il sert&nbsp;:</b> faire suivre aux routes le bord des bonnes terres, avant de bâtir.</p><p><span class="m m-ok">✔ sûr</span> (existe) <span class="m m-j">selon des joueurs</span> (conseil)</p></div>
+      <div class="v6-calque"><h3>Les lieux de travail <small>(Show workplace)</small></h3><p><b>Ce qu’il montre&nbsp;:</b> les bâtiments qui ont des postes libres.</p><p><b>À quoi il sert&nbsp;:</b> répartir les familles sans travail vers les bâtiments qui ont des postes libres.</p><p><span class="m m-j">selon des joueurs</span></p></div>
+      <div class="v6-calque"><h3>Les camps de bandits</h3><p><b>Ce qu’il montre&nbsp;:</b> les camps, dangereux mais avec du butin.</p><p><b>À quoi il sert&nbsp;:</b> les repérer avant de s’installer.</p><p><span class="m m-j">selon des joueurs</span></p></div>
+    </div>
+    <h3>Placer champs et fermes en 6 gestes</h3>
+    <ol class="v6-gestes">
+      <li>Mets en pause (Espace) dès le début. <span class="m m-ok">✔ sûr</span></li>
+      <li>Calque de l’eau&nbsp;: repère où poser ton premier puits (si le réglage «&nbsp;puits sur eau souterraine&nbsp;» est actif). <span class="m m-j">selon des joueurs</span></li>
+      <li>Calque de fertilité, culture par culture&nbsp;: repère le vert. <span class="m m-j">selon des joueurs</span></li>
+      <li>Trace le contour des bonnes terres avec des routes, avant de bâtir. <span class="m m-j">selon des joueurs</span></li>
+      <li>Pose la ferme au centre de ses champs. <span class="m m-j">selon des joueurs</span></li>
+      <li>Ne bâtis pas de maisons sur la bonne terre. <span class="m m-j">selon des joueurs</span></li>
+    </ol>
+    <p>Depuis la version 0.8.117, la rotation des cultures est toujours active, et les cultures d’hiver (blé, seigle) sont séparées de celles de printemps (lin, orge, avoine) <span class="m m-ok">✔ sûr</span>.</p>
+    <div class="k-guides"><ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-16.html"><b>16</b>La culture&nbsp;: champs, graines, fertilité, fumier</a></li><li><a class="k-lien-guide" href="guide-13.html"><b>13</b>Tracer son village&nbsp;: parcelles, routes et marché</a></li></ul></div>
+  </section>
+<!-- /V6 calques -->
   <!-- ================= LES CARTES CÔTE À CÔTE ================= -->
   <section class="panneau k-tableau-cadre" id="k-tableau" aria-labelledby="t-tableau">
     <p class="petit-titre">EN UN COUP D’ŒIL</p>
@@ -526,7 +575,7 @@
     </ul></div>
   </section>
 
-  <p class="k-retour"><a class="bouton" href="index.html#menu">Retour aux guides</a></p>
+  <p class="k-retour"><a class="bouton" href="guides.html">Retour aux guides</a></p>
 </main>
 
 <footer>
@@ -537,5 +586,11 @@
   </div>
 </footer>
 <script src="compteur.js" defer></script>
+<!-- V6 theme -->
+<button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button>
+<!-- /V6 theme -->
+<!-- V6 script -->
+<script src="ajouts-v6.js?v=1" defer></script>
+<!-- /V6 script -->
 </body>
 </html>

@@ -12,18 +12,34 @@
 <link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="livre.css?v=2">
+<!-- V6 tete -->
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="ajouts-v6.css?v=1">
+<!-- /V6 tete -->
+<link rel="stylesheet" href="style-maquettes.css?v=1">
 </head>
-<body data-jeu="manor-lords" class="page-livre">
+<body data-style="maquettes" data-jeu="manor-lords" class="page-livre">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="lire" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
   <symbol id="telecharger" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <nav class="lv-barre" aria-label="Navigation">
   <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
-  <a class="lv-retour" href="index.html#g36">← Tous les guides</a>
+  <!-- V6 accueil -->
+<a class="lv-accueil" href="index.html">Accueil</a>
+<!-- /V6 accueil -->
+<!-- V6 theme -->
+<button type="button" class="v6-theme" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button>
+<!-- /V6 theme -->
+<a class="lv-retour" href="guides.html#g36">← Tous les guides</a>
 </nav>
 <main class="livre-page">
-  <p class="lv-fil"><a href="index.html">Accueil</a> › <a href="index.html#techniques">Les techniques de jeu</a> › Guide n°&nbsp;36</p>
+<!-- V6 sommaire -->
+  <nav class="v6-som" aria-label="Dans cette page">
+    <a href="#t-livre">Le guide</a><a href="#t-table">Table des matières</a><a href="#t-feuilleter">Feuilleter</a><a href="#t-limites">Limites connues</a>
+  </nav>
+<!-- /V6 sommaire -->
+  <p class="lv-fil"><a href="index.html">Accueil</a> › <a href="guides.html#techniques">Les techniques de jeu</a> › Guide n°&nbsp;36</p>
 
   <!-- ================= LE LIVRE OUVERT : la couverture à gauche, la fiche à droite ================= -->
   <section class="lv-livre" aria-labelledby="t-livre">
@@ -32,8 +48,17 @@
     </div>
     <div class="lv-droite">
       <p class="lv-sur">N°&nbsp;36 · <span>Intermédiaire</span></p>
+<!-- V6 verifie -->
+      <p class="v6-verifie"><span aria-hidden="true">✔</span> Vérifié sur la version <b>0.8.117</b> du jeu · relu le 5&nbsp;déc. 2026</p>
+<!-- /V6 verifie -->
       <h1 id="t-livre">Les techniques de jeu&nbsp;: sauver un village en crise</h1>
+<!-- V6 question -->
+      <p class="v6-question">Mon village est en crise&nbsp;: que faire tout de suite&nbsp;?</p>
+<!-- /V6 question -->
       <p class="lv-accroche">Famine, froid, feu, pillards, argent&nbsp;: quoi faire d’abord, et dans quel ordre.</p>
+<!-- V6 niveau -->
+      <p class="v6-niveau"><span>Niveau&nbsp;: <b>Intermédiaire</b></span><span>39 pages</span></p>
+<!-- /V6 niveau -->
       <h2>Pour qui</h2>
       <p>Tu as déjà passé un premier hiver et tu veux aller plus loin.</p>
       <h2>Dans ce guide</h2>
@@ -92,11 +117,24 @@
     </ul>
   </section>
 
+<!-- V6 limites -->
+  <section class="lv-bloc v6-limites" aria-labelledby="t-limites">
+    <h2 id="t-limites">Limites connues</h2>
+    <p>Ce guide est écrit et relu pour la version <b>0.8.117</b> du jeu. Une mise à jour peut changer un chiffre ou une règle&nbsp;: la date de relecture est en haut de la fiche.</p>
+    <p>Le jeu n’affiche pas tous ses chiffres. Ce que nous tenons de joueurs, et non des notes officielles, est marqué «&nbsp;selon des joueurs&nbsp;» ; ce que le jeu ne publie pas est marqué «&nbsp;non publié&nbsp;».</p>
+    <h3>Propres à ce guide</h3>
+    <ul class="v6-limites-propres"><li>Aucun chiffre n’a été mesuré en jeu (doublement du combustible, durée des maladies, vitesse de relogement). <span class="m m-v">non publié</span></li></ul>
+  </section>
+<!-- /V6 limites -->
   <nav class="lv-voisins" aria-label="Guides voisins">
-    <a class="lv-voisin" href="guide-35.html" rel="prev">← Guide n°&nbsp;35</a>
-    <a class="lv-voisin" href="guide-37.html" rel="next">Guide n°&nbsp;37 →</a>
+    <a class="lv-voisin v6-voisin" href="guide-35.html" rel="prev"><small>← Guide précédent</small><span>35 · Les techniques de jeu&nbsp;: trucs et astuces</span></a>
+    <a class="lv-voisin v6-voisin" href="guide-37.html" rel="next"><small>Guide suivant →</small><span>37 · Les techniques de jeu&nbsp;: devenir riche vite</span></a>
   </nav>
+  <p class="v6-clavier">Astuce&nbsp;: les flèches <kbd>←</kbd> <kbd>→</kbd> du clavier passent au guide voisin.</p>
 </main>
 <script src="compteur.js" defer></script>
+<!-- V6 script -->
+<script src="ajouts-v6.js?v=1" defer></script>
+<!-- /V6 script -->
 </body>
 </html>

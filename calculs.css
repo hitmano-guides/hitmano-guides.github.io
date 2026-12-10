@@ -78,7 +78,7 @@
 .c-source{margin:14px 0 0;font-size:15.5px;color:var(--gris)}
 .c-notes{margin:18px 0 8px;padding:0 0 0 20px;font-size:16.5px}
 .c-notes li{margin:0 0 4px}
-.c-notes .c-pas-sur{color:var(--gris);list-style:none;margin-left:-20px}
+.c-notes .c-pas-sur{color:var(--gris)}   /* 10/12/2026 : plus de losange en tête, la note garde sa puce comme les autres ; son étiquette est au bout */
 .c-guide{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--bord);font-size:17.5px}
 .c-retour{text-align:center;margin:44px 0 0}
 

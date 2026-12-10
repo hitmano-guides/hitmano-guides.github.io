@@ -1,0 +1,169 @@
+/* STYLE DES MAQUETTES pour les pages intérieures (plan du 10/12/2026, appliqué étape par étape).
+   Chargé en DERNIER, seulement sur les pages qui ont <body data-style="maquettes"> : retirer l'attribut et le lien = retour en arrière.
+   Même dessin que le nouvel accueil : sur-titres dorés espacés, grands titres Cinzel, cartes brunes à filet brique, boutons dorés.
+   Les couleurs passent par les variables du site : le mode clair (html.clair) reste disponible. */
+[data-style~="maquettes"]{--brique:#9b3622;--trait:#3a2a1c;--trait2:#6b4a33}
+html.clair [data-style~="maquettes"]{--trait:#dccaa6;--trait2:#c4a676}
+
+/* ---------- l'en-tête : l'image de Solo en grand, le titre posé sur son tiers gauche (sombre) ---------- */
+[data-style~="maquettes"] .v6-haut{position:relative}
+[data-style~="maquettes"] .v6-haut:has(.v6-entete.vraie){background:#0b0806}
+[data-style~="maquettes"] .v6-entete.vraie{position:relative;margin:0;height:560px;overflow:hidden;border:0}
+[data-style~="maquettes"] .v6-entete.vraie img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center;max-width:none}
+[data-style~="maquettes"] .v6-entete.vraie::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#0b0806 0,rgba(11,8,6,.92) 24%,rgba(11,8,6,0) 60%),linear-gradient(0deg,#0b0806 0,rgba(11,8,6,0) 30%)}
+[data-style~="maquettes"] .v6-entete.vraie + .v6-titre{position:absolute;left:0;right:0;bottom:56px;z-index:2;max-width:1240px;margin:0 auto;padding:0 40px}
+[data-style~="maquettes"] .v6-entete.vraie + .v6-titre > *{max-width:620px}
+/* image pas encore faite : boîte vide avec le 📍 */
+[data-style~="maquettes"] .v6-entete:not(.vraie){display:grid;place-items:center;max-width:1160px;height:200px;margin:34px auto 0;border:2px dashed var(--trait2);background:transparent;color:var(--gris);font-size:16px}
+[data-style~="maquettes"] .v6-entete:not(.vraie) span{border:0;background:none;padding:0}
+[data-style~="maquettes"] .v6-titre{max-width:1240px;margin:0 auto;padding:30px 40px 0}
+[data-style~="maquettes"] .v6-titre .surtitre{margin:0;font:600 13px var(--titre);letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+[data-style~="maquettes"] .v6-titre h1{margin:8px 0 12px;font-family:var(--titre);font-weight:600;font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:.04em;color:var(--or-pale);text-shadow:0 4px 30px #000}
+[data-style~="maquettes"] .v6-titre .devise{margin:0 0 14px;font-style:italic;font-size:23px;line-height:1.4;color:var(--or-pale)}
+/* sur l'image, le titre reste clair même en mode clair (l'image est sombre) */
+html.clair [data-style~="maquettes"] .v6-entete.vraie + .v6-titre h1,
+html.clair [data-style~="maquettes"] .v6-entete.vraie + .v6-titre .devise{color:#f3dfb0}
+html.clair [data-style~="maquettes"] .v6-entete.vraie + .v6-titre .surtitre{color:#d9ab52}
+html.clair [data-style~="maquettes"] .v6-titre h1{text-shadow:none}
+
+/* ---------- le corps ---------- */
+[data-style~="maquettes"] .v6-main{max-width:1240px;margin:0 auto;padding:40px 40px 0}
+[data-style~="maquettes"] .v6-bloc{margin-top:56px}
+[data-style~="maquettes"] .v6-bloc > h2,[data-style~="maquettes"] .v6-main > h2{font-family:var(--titre);font-weight:600;font-size:32px;letter-spacing:.04em;color:var(--or-pale);margin:0 0 16px}
+html.clair [data-style~="maquettes"] .v6-bloc > h2{color:#2b1d12}
+[data-style~="maquettes"] .v6-note{color:var(--gris)}
+[data-style~="maquettes"] .bouton{border-radius:3px;font-family:var(--titre);letter-spacing:.12em;text-transform:uppercase;box-shadow:none;
+  border:1px solid #f6e2a8;background:linear-gradient(180deg,#f6d88f,#d9ab52 55%,#b6852f);color:#1a0f08}
+[data-style~="maquettes"] .v6-retour{margin:56px 0 0;text-align:center}
+[data-style~="maquettes"] .v6-attention{background:var(--carte);border:1px solid var(--trait);border-left:4px solid var(--brique);border-radius:0}
+
+/* les cartes : fond brun, filet brique en haut (FAQ, 10 conseils, outils) */
+[data-style~="maquettes"] .v6-faq details,
+[data-style~="maquettes"] .v6-conseils > li,
+[data-style~="maquettes"] .v6-outil{background:var(--carte);border:1px solid var(--trait);border-top:3px solid var(--brique);border-radius:0;box-shadow:none}
+[data-style~="maquettes"] .v6-faq details[open]{border-top-color:var(--or-vif)}
+[data-style~="maquettes"] .v6-faq summary{font-family:var(--titre);letter-spacing:.04em;color:var(--or-vif)}
+[data-style~="maquettes"] .v6-conseils{gap:18px}
+[data-style~="maquettes"] .v6-conseils h2{color:var(--or-vif)}
+[data-style~="maquettes"] .v6-outil h3{color:var(--or-vif)}
+
+/* ---------- le pied de page ---------- */
+[data-style~="maquettes"] footer{margin-top:80px;border-top:1px solid var(--trait)}
+[data-style~="maquettes"] footer::before{display:none}
+
+/* ---------- étape 2 : Tous les bâtiments, Bugs connus ---------- */
+/* fiches de bâtiments et de bugs : cartes brunes à filet brique */
+[data-style~="maquettes"] .v6-bat,
+[data-style~="maquettes"] .v6-bug{background:var(--carte);border:1px solid var(--trait);border-top:3px solid var(--brique);border-radius:0;box-shadow:none}
+[data-style~="maquettes"] .v6-bat h3,[data-style~="maquettes"] .v6-bug h3{font-family:var(--titre);letter-spacing:.04em;color:var(--or-vif)}
+[data-style~="maquettes"] .v6-bats{gap:18px}
+/* le filtre par catégorie : rectangles bordés, comme « J'ai un problème » sur l'accueil */
+[data-style~="maquettes"] .v6-filtres{background:transparent;border:0;padding:0}
+[data-style~="maquettes"] .v6-fam{border-radius:0;border:1px solid var(--trait2);background:rgba(217,171,82,.05);font-size:16px}
+[data-style~="maquettes"] .v6-fam:hover{border-color:var(--or)}
+[data-style~="maquettes"] .v6-fam.on{background:var(--or);border-color:var(--or);color:#1a0f08}
+[data-style~="maquettes"] .v6-cherche input{border-radius:3px;border:1px solid var(--or);background:var(--noir)}
+[data-style~="maquettes"] .v6-cherche input:focus{outline:none;box-shadow:0 0 0 3px rgba(243,223,176,.45)}
+/* la liste des bugs déjà corrigés et « pas un bug » : une carte simple */
+[data-style~="maquettes"] .v6-bloc .v6-liste{background:var(--carte);border:1px solid var(--trait);padding:16px 20px 16px 40px;margin:0}
+
+/* ---------- étape 3 : Remonter une chaîne, Mon village (les calculs ne changent pas) ---------- */
+/* champs de saisie : cadre or, comme la recherche de l'accueil */
+[data-style~="maquettes"] .v6-jeveux input,[data-style~="maquettes"] .v6-jeveux select,
+[data-style~="maquettes"] .v6-mesures input,[data-style~="maquettes"] .v6-village input{border-radius:3px;border:1px solid var(--or);background:var(--noir)}
+[data-style~="maquettes"] .v6-jeveux input:focus,[data-style~="maquettes"] .v6-jeveux select:focus,
+[data-style~="maquettes"] .v6-mesures input:focus,[data-style~="maquettes"] .v6-village input:focus{outline:none;box-shadow:0 0 0 3px rgba(243,223,176,.45)}
+/* le graphe : un grand cadre brun ; chaque étape en carte à filet brique */
+[data-style~="maquettes"] .v6-graphe{background:var(--carte);border:1px solid var(--trait);border-radius:0}
+[data-style~="maquettes"] .v6-noeud{border-radius:0;border:1px solid var(--trait2);border-top:3px solid var(--brique);background:var(--noir)}
+[data-style~="maquettes"] .v6-noeud h3,[data-style~="maquettes"] .v6-noeud b:first-child{font-family:var(--titre);letter-spacing:.04em}
+/* les résultats et le tableau de Mon village */
+[data-style~="maquettes"] .v6-tuile-res{border-radius:0;border:1px solid var(--trait);border-top:3px solid var(--brique);background:var(--carte)}
+[data-style~="maquettes"] .v6-village,[data-style~="maquettes"] .v6-table-village{background:var(--carte);border:1px solid var(--trait);border-radius:0}
+[data-style~="maquettes"] .v6-table-village th{font-family:var(--titre);font-weight:600;letter-spacing:.06em;color:var(--or)}
+[data-style~="maquettes"] .v6-departs .v6-fam{min-height:44px}
+
+/* ---------- étape 4 : Les cartes ---------- */
+/* l'en-tête : l'image de Solo à la place du fond de l'arbre, le titre posé sur son tiers sombre */
+[data-style~="maquettes"] .k-haut{position:relative;background:#0b0806}
+[data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre{position:absolute;left:0;right:0;bottom:40px;z-index:2;max-width:1240px;margin:0 auto;padding:0 40px;text-align:left}
+[data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre > *{max-width:640px}
+[data-style~="maquettes"] .k-titre .surtitre{margin:0;font:600 13px var(--titre);letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+[data-style~="maquettes"] .k-titre h1{margin:8px 0 12px;font-family:var(--titre);font-weight:600;font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:.04em;color:var(--or-pale);text-shadow:0 4px 30px #000}
+[data-style~="maquettes"] .k-titre .devise{margin:0 0 10px;font-style:italic;font-size:21px;line-height:1.4;color:var(--or-pale)}
+[data-style~="maquettes"] .k-sommaire{justify-content:flex-start;gap:8px;margin-top:14px}
+[data-style~="maquettes"] .k-sommaire a{border-radius:0;border:1px solid var(--trait2);background:rgba(11,8,6,.7)}
+[data-style~="maquettes"] .k-sommaire a:hover{border-color:var(--or)}
+html.clair [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre h1,
+html.clair [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre .devise,
+html.clair [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre .k-version{color:#f3dfb0}
+html.clair [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre .surtitre{color:#d9ab52}
+html.clair [data-style~="maquettes"] .k-haut .v6-entete.vraie + .k-titre h1{text-shadow:0 4px 30px #000}
+/* fiches, calques et tableau : cadres bruns à filet brique */
+[data-style~="maquettes"] .panneau{border-radius:0;border:1px solid var(--trait);border-top:3px solid var(--brique);background:var(--carte);box-shadow:none}
+[data-style~="maquettes"] .panneau h2{font-family:var(--titre);letter-spacing:.04em}
+[data-style~="maquettes"] .k-image,[data-style~="maquettes"] .k-image img{border-radius:0}
+[data-style~="maquettes"] .v6-calque{border-radius:0;border:1px solid var(--trait2);background:var(--noir)}
+
+/* ---------- étape 5 : Les calculettes (les calculs ne changent pas) ---------- */
+/* l'en-tête : plus de fond d'arbre ; image de Solo quand elle arrive, boîte vide 📍 en attendant */
+[data-style~="maquettes"] .c-haut{position:relative;background:none}
+[data-style~="maquettes"] .c-haut:has(.v6-entete.vraie){background:#0b0806}
+[data-style~="maquettes"] .c-titre{text-align:left;max-width:1240px;margin:0 auto;padding:30px 40px 10px}
+[data-style~="maquettes"] .c-titre > *{max-width:760px}
+[data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre{position:absolute;left:0;right:0;bottom:40px;z-index:2;padding:0 40px}
+[data-style~="maquettes"] .c-titre .surtitre{margin:0;font:600 13px var(--titre);letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+[data-style~="maquettes"] .c-titre h1{margin:8px 0 12px;font-family:var(--titre);font-weight:600;font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:.04em;color:var(--or-pale);text-shadow:0 4px 30px #000}
+[data-style~="maquettes"] .c-titre .devise{margin:0 0 10px;font-style:italic;font-size:21px;line-height:1.4;color:var(--or-pale)}
+[data-style~="maquettes"] .c-sommaire{justify-content:flex-start;gap:8px;margin-top:14px}
+[data-style~="maquettes"] .c-sommaire a{border-radius:0;border:1px solid var(--trait2);background:rgba(217,171,82,.05)}
+[data-style~="maquettes"] .c-sommaire a:hover{border-color:var(--or);background:rgba(217,171,82,.12)}
+html.clair [data-style~="maquettes"] .c-titre h1{text-shadow:none}
+html.clair [data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre h1,
+html.clair [data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre .devise,
+html.clair [data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre .c-version{color:#f3dfb0}
+html.clair [data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre .surtitre{color:#d9ab52}
+html.clair [data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre h1{text-shadow:0 4px 30px #000}
+/* les champs et les résultats */
+[data-style~="maquettes"] .c-champs input,[data-style~="maquettes"] .c-champs select{border-radius:3px;border:1px solid var(--or);background:var(--noir)}
+[data-style~="maquettes"] .c-champs input:focus,[data-style~="maquettes"] .c-champs select:focus{outline:none;box-shadow:0 0 0 3px rgba(243,223,176,.45)}
+[data-style~="maquettes"] .c-resultat{border-radius:0;border:1px solid var(--trait2);border-left:3px solid var(--or)}
+[data-style~="maquettes"] .v6-limites-calc{border-radius:0;border:1px solid var(--trait);border-top:3px solid var(--brique);background:var(--carte)}
+
+/* ---------- étape 6 : les 46 pages des guides (la couverture et les PDF ne changent pas) ---------- */
+[data-style~="maquettes"] .lv-livre{border-radius:4px}
+[data-style~="maquettes"] .lv-themes li{border-radius:0}
+/* table des matières, limites : cadres bruns à filet brique, comme les autres pages */
+[data-style~="maquettes"] .lv-table{border-radius:0;border:1px solid var(--trait);border-top:3px solid var(--brique);background:var(--carte);box-shadow:none}
+[data-style~="maquettes"] .lv-bloc h2{font-family:var(--titre);font-weight:600;letter-spacing:.05em;color:var(--or-pale)}
+[data-style~="maquettes"] .v6-limites{border-radius:0;border:1px solid var(--trait);border-left:4px solid var(--brique);background:var(--carte);padding:22px 26px}
+/* sommaire collant et voisins : le dessin des boutons de l'accueil */
+[data-style~="maquettes"] .v6-som a{letter-spacing:.14em}
+[data-style~="maquettes"] .lv-voisin{border-radius:0;border:1px solid var(--trait2);background:rgba(217,171,82,.05)}
+[data-style~="maquettes"] .lv-voisin:hover{border-color:var(--or);background:rgba(217,171,82,.12)}
+[data-style~="maquettes"] .lv-retour{border-radius:0}
+
+/* ---------- 10/12/2026 : pages « Tous les guides » et « Par où commencer » ---------- */
+/* les familles : rectangles bordés, comme le filtre des bâtiments */
+[data-style~="maquettes"] .v6-gnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+[data-style~="maquettes"] .v6-gnav a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid var(--trait2);background:rgba(217,171,82,.05);color:var(--texte);text-decoration:none;font-size:16px}
+[data-style~="maquettes"] .v6-gnav a:hover{border-color:var(--or)}
+[data-style~="maquettes"] .v6-gnav small{color:var(--gris)}
+[data-style~="maquettes"] .v6-gfam{scroll-margin-top:20px}
+[data-style~="maquettes"] .v6-gfam[hidden]{display:none}
+/* chaque guide : une carte à filet brique, avec sa petite couverture telle quelle */
+[data-style~="maquettes"] .v6-gliste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+[data-style~="maquettes"] .v6-gcarte[hidden]{display:none}
+[data-style~="maquettes"] .v6-gcarte a{display:grid;grid-template-columns:96px 1fr;gap:16px;height:100%;padding:14px;background:var(--carte);border:1px solid var(--trait);border-top:3px solid var(--brique);color:var(--texte);text-decoration:none}
+[data-style~="maquettes"] .v6-gcarte a:hover,[data-style~="maquettes"] .v6-gcarte a:focus-visible{border-color:var(--or);border-top-color:var(--brique)}
+[data-style~="maquettes"] .v6-gcarte img{width:96px;height:auto;display:block;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+[data-style~="maquettes"] .v6-gtexte{display:flex;flex-direction:column;gap:4px;min-width:0}
+[data-style~="maquettes"] .v6-gnum{font:600 12px var(--titre);letter-spacing:.24em;text-transform:uppercase;color:var(--or)}
+[data-style~="maquettes"] .v6-gtexte b{font-family:var(--titre);font-weight:600;font-size:18px;line-height:1.25;letter-spacing:.02em;color:var(--or-vif)}
+[data-style~="maquettes"] .v6-gresume{font-size:16px;line-height:1.45;color:var(--gris)}
+[data-style~="maquettes"] .v6-gniv{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+[data-style~="maquettes"] .v6-gniv span{padding:1px 9px;border:1px solid var(--trait2);font-size:13px;color:var(--texte)}
+/* le parcours : les cartes des 10 conseils, numérotées */
+[data-style~="maquettes"] .v6-parcours .v6-lien .v6-guide{margin-right:10px}
+[data-style~="maquettes"] .v6-gcarte{scroll-margin-top:20px}

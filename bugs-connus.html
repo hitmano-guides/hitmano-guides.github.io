@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les bugs connus de la version 0.8.117 · Les guides Manor Lords · par Hitmano</title>
+<meta name="description" content="Les bugs connus de Manor Lords en version 0.8.117 : reconnus par le studio, signalés par des joueurs, déjà corrigés, et ce qui n’est pas un bug.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+<link rel="preload" href="polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="barre.css?v=1">
+<!-- V6 tete -->
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="ajouts-v6.css?v=1">
+<!-- /V6 tete -->
+<link rel="stylesheet" href="style-maquettes.css?v=1">
+</head>
+<body data-style="maquettes" data-jeu="manor-lords" class="v6-page">
+<!-- Page fabriquée par documents\site-guides-fabrique\ajouts-v6.js : ne pas la retoucher à la main. -->
+<a class="aller" href="#v6-main">Aller au contenu</a>
+<!-- BARRE DU MENU : fabriquée par barre-menu.js : ne pas la retoucher ici -->
+  <nav class="barre" aria-label="Navigation principale">
+    <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <ul class="menu">
+      <li><a href="index.html">ACCUEIL</a></li>
+      <li><a href="index.html#menu">LE MENU</a></li>
+      <li><a href="commencer.html">COMMENCER</a></li>
+      <li><a href="guides.html">LES GUIDES</a></li>
+      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
+      <li><a href="cartes.html">LES CARTES</a></li>
+      <li><a href="calculs.html">CALCULS</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
+    </ul>
+    <a class="contact-bouton" href="index.html#contact">Nous contacter</a>
+  </nav>
+<!-- /BARRE DU MENU -->
+<header class="v6-haut">
+  <figure class="v6-entete vraie"><img src="images/entete-bugs.jpg" alt="" width="2000" height="667" decoding="async"></figure>
+  <div class="v6-titre">
+    <p class="surtitre">BUGS CONNUS</p>
+    <h1>Les bugs connus de la version 0.8.117</h1>
+    <p class="devise">Ce qui coince encore, ce qui est déjà corrigé, et ce qui n’est pas un bug.</p>
+    <p class="v6-verifie"><span aria-hidden="true">✔</span> Écrit pour la version <b>0.8.117</b> du jeu</p>
+  </div>
+</header>
+<main id="v6-main" class="v6-main">
+  <p class="k-note v6-note-version">Version <b>0.8.117</b> du jeu.</p>
+  <aside class="v6-attention" role="note"><b>À savoir.</b> Le studio ne publie pas de liste de bugs connus pour la version 0.8.117. Ce qui suit vient de ses annonces officielles et de signalements de joueurs, présentés comme des signalements, pas comme des faits.</aside>
+  <section class="v6-bloc" aria-labelledby="t-bug-a"><h2 id="t-bug-a">Reconnus par le studio</h2>
+      <article class="v6-bug"><h3>Bœufs : embouteillages de transport, surtout au-delà d’environ 20 bœufs.</h3>
+        <p><b>Ce que dit le studio&nbsp;:</b> le 27/09/2026, c’est probablement réglé, mais cela « peut encore demander des améliorations, surtout quand on dépasse 20+ ».</p>
+        <p><b>En attendant&nbsp;:</b> Ralentis la vitesse du jeu (de ×12 à ×4) pour relancer le calcul des trajets <span class="m m-j">selon des joueurs</span>, ou ajoute un poteau d’attache ou une étable.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> reconnu / <span class="m m-v">non publié</span> état en 0.8.117</p><p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.110, 27/09/2026 · <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p></article>
+      <article class="v6-bug"><h3>Plantage au chargement d’une très vieille sauvegarde.</h3>
+        <p><b>Ce que dit le studio&nbsp;:</b> « Corrigé, tant que vous ne chargez pas depuis une très vieille version » (27/09/2026).</p>
+        <p><b>En attendant&nbsp;:</b> Évite de charger des sauvegardes de versions très anciennes et copie tes sauvegardes avant toute bêta.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p><p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.110</p></article>
+      <article class="v6-bug"><h3>Mods : plantages très probables.</h3>
+        <p><b>Ce que dit le studio&nbsp;:</b> Le studio demande de retirer tous les mods avant la bêta.</p>
+        <p><b>En attendant&nbsp;:</b> Désactive les mods.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p><p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.110</p></article>
+      <article class="v6-bug"><h3>Après une bêta, le retour à la version normale peut empêcher d’ouvrir la partie.</h3>
+        <p><b>Ce que dit le studio&nbsp;:</b> Non dit par le studio ; signalé par des joueurs.</p>
+        <p><b>En attendant&nbsp;:</b> Sauvegarde avant, et ne joue pas ta grande partie en bêta.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p><p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p></article>
+  </section>
+  <section class="v6-bloc" aria-labelledby="t-bug-b"><h2 id="t-bug-b">Signalés par des joueurs (non confirmés)</h2>
+      <article class="v6-bug"><h3>Rendement des légumes jugé trop bas en 0.8.117</h3>
+        <p><b>Ce qu’on en sait&nbsp;:</b> Plainte d’un joueur sur Steam. Rappel : les notes officielles (0.8.097 et mise à jour 8) annoncent une baisse d’environ 30 %, voulue : ce n’est pas un bug.</p>
+        <p><b>En attendant&nbsp;:</b> Voir le guide 17.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p><p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a> · nos recherches</p></article>
+      <article class="v6-bug"><h3>Chasseurs qui ne chassent plus (« 8X speed »)</h3>
+        <p><b>Ce qu’on en sait&nbsp;:</b> Un joueur, bêta 0.8.097. Vérifie d’abord la limite de chasse.</p>
+        <p><b>En attendant&nbsp;:</b> Réduis la vitesse du jeu et vérifie la limite.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p><p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a> · titre d’un fil Steam</p></article>
+      <article class="v6-bug"><h3>La mémoire monte jusqu’à environ 32 Go en 5 minutes, puis le jeu plante</h3>
+        <p><b>Ce qu’on en sait&nbsp;:</b> Un joueur, version 0.8.050 (01/2026). Autres : fuite de VRAM (02/2026). Aucune confirmation officielle.</p>
+        <p><b>En attendant&nbsp;:</b> Baisse les réglages et sauvegarde souvent.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p><p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a> · nos recherches</p></article>
+      <article class="v6-bug"><h3>Chutes de performance et températures élevées</h3>
+        <p><b>Ce qu’on en sait&nbsp;:</b> Fil Steam « Beta Game Bugs and Crashes », bêta 0.8.086 (juin 2026). Signalement ancien.</p>
+        <p><b>En attendant&nbsp;:</b> Voir la FAQ « Mon PC rame ».</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p><p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p></article>
+      <article class="v6-bug"><h3>Murs de bois : des ennemis les « traversent » si tes soldats sont trop près du mur</h3>
+        <p><b>Ce qu’on en sait&nbsp;:</b> Joueurs ; non confirmé corrigé.</p>
+        <p><b>En attendant&nbsp;:</b> Utilise des murs de pierre.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> / <span class="m m-v">non publié</span></p><p class="v6-bat-src">Sources&nbsp;: nos recherches</p></article>
+  </section>
+  <section class="v6-bloc" aria-labelledby="t-bug-c"><h2 id="t-bug-c">Déjà corrigés (de la 0.8.111 à la 0.8.117)</h2>
+    <p>Corrigés d’après les annonces officielles du 29/09/2026, du 24/10/2026 et du 31/10/2026 <span class="m m-ok">✔ sûr</span>. Inutile de les signaler encore.</p>
+    <ul class="v6-liste"><li>Zeidler : chance de miel inversée (plus de bois = moins de miel) : corrigé.</li><li>Déplacer la cabane du zeidler la retransformait en cabane du forestier : corrigé.</li><li>Étals de marché : déplacer un étal libérait de la place, et le transfert d’étals entre marchés posait problème : corrigé.</li><li>Ouvriers qui préféraient la construction décorative à la construction utile ; plusieurs ouvriers sur la même place : corrigé.</li><li>Routes larges non appliquées à certains bâtiments améliorés : corrigé.</li><li>Modules de château buggés au chargement d’une sauvegarde : corrigé.</li><li>Bœufs affamés près d’un pâturage ; bœufs qui labouraient avant la fin de la récolte ; bannière de problème muette ; pillards volant fumier et engrais : corrigés.</li><li>Le jeu plantait quand des soldats sur un mur du manoir étaient attaqués : corrigé.</li><li>Aussi corrigés en 0.8.111 (29/09/2026) : plantage quand un ouvrier meurt dans l’effondrement d’une mine profonde ; plantages liés aux textures ; chasseur avec chien sans bonus ; plusieurs bugs d’affichage des champs.</li></ul>
+  </section>
+  <section class="v6-bloc" aria-labelledby="t-bug-d"><h2 id="t-bug-d">Ce n’est pas un bug</h2>
+    <ul class="v6-liste"><li>Artisan qui ne fabrique rien : aucune « recette active » choisie (mise à jour 8) <span class="m m-ok">✔ sûr</span>.</li><li>Camp de bûcherons qui s’arrête : surplus de bois égal à la capacité de stockage <span class="m m-ok">✔ sûr</span>.</li><li>Rendement des légumes plus bas : −30 % voulu <span class="m m-ok">✔ sûr</span>.</li><li>Clavier AZERTY déroutant : le jeu lit la position des touches <span class="m m-ok">✔ sûr</span>.</li><li>Taverne qui ne sert rien : sans travailleur, ou boisson non distribuée <span class="m m-ok">✔ sûr</span>.</li></ul>
+  </section>
+  <section class="v6-bloc" aria-labelledby="t-bug-e"><h2 id="t-bug-e">Signaler un bug</h2>
+    <p>Signale-le sur les forums Steam du jeu (discussions des bugs) ou sur le Discord officiel. Sauvegarde d’abord (dossier SaveGames, voir <a href="faq.html">la FAQ</a>) <span class="m m-ok">✔ sûr</span>.</p>
+  </section>
+  <p class="v6-note">Pour les plantages et les ralentissements&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a>. Pour ce qui coince dans ton village&nbsp;: <a class="v6-guide" href="guide-33.html"><b>33</b>Les problèmes fréquents</a>.</p>
+  <p class="v6-retour"><a class="bouton" href="guides.html">Retour aux guides</a></p>
+</main>
+<footer>
+  <div class="mentions">
+    <p class="mention">Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse.</p>
+    <p>© 2026 Hitmano · gratuit · sans compte · sans publicité · version 0.8.117 du jeu</p>
+  </div>
+</footer>
+<script src="compteur.js" defer></script>
+<!-- V6 theme -->
+<button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button>
+<!-- /V6 theme -->
+<!-- V6 script -->
+<script src="ajouts-v6.js?v=1" defer></script>
+<!-- /V6 script -->
+</body>
+</html>

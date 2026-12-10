@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tous les bâtiments · Les guides Manor Lords · par Hitmano</title>
+<meta name="description" content="Tous les bâtiments de Manor Lords sur une page, en français : une phrase chacun, ce qu’ils produisent, et le guide qui en parle.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+<link rel="preload" href="polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="barre.css?v=1">
+<!-- V6 tete -->
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="ajouts-v6.css?v=1">
+<!-- /V6 tete -->
+<link rel="stylesheet" href="style-maquettes.css?v=1">
+</head>
+<body data-style="maquettes" data-jeu="manor-lords" class="v6-page">
+<!-- Page fabriquée par documents\site-guides-fabrique\ajouts-v6.js : ne pas la retoucher à la main. -->
+<a class="aller" href="#v6-main">Aller au contenu</a>
+<!-- BARRE DU MENU : fabriquée par barre-menu.js : ne pas la retoucher ici -->
+  <nav class="barre" aria-label="Navigation principale">
+    <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <ul class="menu">
+      <li><a href="index.html">ACCUEIL</a></li>
+      <li><a href="index.html#menu">LE MENU</a></li>
+      <li><a href="commencer.html">COMMENCER</a></li>
+      <li><a href="guides.html">LES GUIDES</a></li>
+      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
+      <li><a href="cartes.html">LES CARTES</a></li>
+      <li><a href="calculs.html">CALCULS</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
+    </ul>
+    <a class="contact-bouton" href="index.html#contact">Nous contacter</a>
+  </nav>
+<!-- /BARRE DU MENU -->
+<header class="v6-haut">
+  <figure class="v6-entete vraie"><img src="images/entete-batiments.jpg" alt="" width="2000" height="667" decoding="async"></figure>
+  <div class="v6-titre">
+    <p class="surtitre">TOUS LES BÂTIMENTS</p>
+    <h1>Tous les bâtiments, une phrase chacun</h1>
+    <p class="devise">Cherche un bâtiment ou choisis une catégorie&nbsp;: à quoi il sert, ce qu’il produit, et le guide qui en parle.</p>
+    <p class="v6-verifie"><span aria-hidden="true">✔</span> Écrit pour la version <b>0.8.117</b> du jeu</p>
+  </div>
+</header>
+<main id="v6-main" class="v6-main">
+  <p class="k-note v6-note-version">Fiches pour la version <b>0.8.117</b>. Les noms français sont ceux de nos guides&nbsp;; le nom affiché dans le jeu en français peut être différent. Les coûts ne sont donnés que quand une source les publie.</p>
+  <p class="v6-legende"><span class="m m-ok">✔ sûr</span> = notes officielles ou wiki officiel · <span class="m m-j">selon des joueurs</span> = un site ou des joueurs · <span class="m m-v">non publié</span> = chiffre non publié, ou sources anciennes ou en désaccord</p>
+  <form class="v6-filtres" role="search" aria-label="Chercher un bâtiment" onsubmit="return false">
+    <label class="v6-cherche"><span class="cache">Chercher un bâtiment</span><input type="search" id="v6-bat-mot" placeholder="Un mot : pain, fer, laine, puits…" autocomplete="off"></label>
+    <div class="v6-familles" role="group" aria-label="Catégories">
+      <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">Tous <small>60</small></button>
+      <button type="button" class="v6-fam" data-fam="bois" aria-pressed="false">Bois <small>6</small></button>
+      <button type="button" class="v6-fam" data-fam="pierre-et-mines" aria-pressed="false">Pierre et mines <small>4</small></button>
+      <button type="button" class="v6-fam" data-fam="industrie" aria-pressed="false">Industrie <small>9</small></button>
+      <button type="button" class="v6-fam" data-fam="agriculture-et-elevage" aria-pressed="false">Agriculture et élevage <small>9</small></button>
+      <button type="button" class="v6-fam" data-fam="nourriture" aria-pressed="false">Nourriture <small>4</small></button>
+      <button type="button" class="v6-fam" data-fam="stockage-et-transport" aria-pressed="false">Stockage et transport <small>6</small></button>
+      <button type="button" class="v6-fam" data-fam="habitation-et-vie" aria-pressed="false">Habitation et vie <small>6</small></button>
+      <button type="button" class="v6-fam" data-fam="commerce" aria-pressed="false">Commerce <small>2</small></button>
+      <button type="button" class="v6-fam" data-fam="administration-et-defense" aria-pressed="false">Administration et défense <small>3</small></button>
+      <button type="button" class="v6-fam" data-fam="artisans" aria-pressed="false">Artisans <small>11</small></button>
+    </div>
+  </form>
+  <p class="v6-compte" id="v6-bat-compte" aria-live="polite">60 bâtiments</p>
+  <div class="v6-bats" id="v6-bats">
+      <article class="v6-bat" data-famille="bois" data-texte="camp de bûcherons logging camp il coupe les arbres et en fait des troncs pour construire. produit des troncs, pas du bois de chauffage. jusqu’à 3 bœufs depuis la mise à jour 8. il s’arrête de travailler si le stock de bois de la région est plein.">
+        <span class="ico v6-bat-ico" style="background-position:0% 33.333%" aria-hidden="true"></span>
+        <div><h3>Camp de bûcherons <small>Logging camp</small></h3>
+        <p class="v6-bat-phrase">Il coupe les arbres et en fait des troncs pour construire.</p>
+        <p class="v6-bat-detail">Produit des troncs, pas du bois de chauffage. Jusqu’à 3 bœufs depuis la mise à jour 8. Il s’arrête de travailler si le stock de bois de la région est plein.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-02.html"><b>2</b>Passer son premier hiver&nbsp;: les bases</a> <a class="v6-guide" href="guide-20.html"><b>20</b>La forêt par secteurs</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> <a class="v6-guide" href="guide-33.html"><b>33</b>Les problèmes fréquents</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="bois" data-texte="cabane du fendeur / de bûcheron woodcutter’s lodge elle fait le bois de chauffage que brûlent les maisons. produit du bois de chauffage. elle s’arrête quand l’entrepôt contient 2 000 bois.">
+        
+        <div><h3>Cabane du fendeur / de bûcheron <small>Woodcutter’s lodge</small></h3>
+        <p class="v6-bat-phrase">Elle fait le bois de chauffage que brûlent les maisons.</p>
+        <p class="v6-bat-detail">Produit du bois de chauffage. Elle s’arrête quand l’entrepôt contient 2&nbsp;000 bois.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> rôle / <span class="m m-v">non publié</span> nom français</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-02.html"><b>2</b>Passer son premier hiver&nbsp;: les bases</a> <a class="v6-guide" href="guide-03.html"><b>3</b>Passer son premier hiver&nbsp;: en mode difficile</a> <a class="v6-guide" href="guide-20.html"><b>20</b>La forêt par secteurs</a> <a class="v6-guide" href="guide-33.html"><b>33</b>Les problèmes fréquents</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="bois" data-texte="scierie sawpit elle scie les troncs en planches. 1 tronc → 5 planches. efficacité +20 % avec la perk foresterie expérimentée.">
+        <span class="ico v6-bat-ico" style="background-position:20% 33.333%" aria-hidden="true"></span>
+        <div><h3>Scierie <small>Sawpit</small></h3>
+        <p class="v6-bat-phrase">Elle scie les troncs en planches.</p>
+        <p class="v6-bat-detail">1 tronc → 5 planches. Efficacité +20 % avec le bonus Foresterie expérimentée.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-20.html"><b>20</b>La forêt par secteurs</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="bois" data-texte="cabane du forestier forester’s hut elle plante des arbres pour que la forêt se reconstitue. plante des arbres (densité −66 % depuis 0.8.117). 3 familles depuis màj 8.">
+        
+        <div><h3>Cabane du forestier <small>Forester’s hut</small></h3>
+        <p class="v6-bat-phrase">Elle plante des arbres pour que la forêt se reconstitue.</p>
+        <p class="v6-bat-detail">Plante des arbres (densité −66 % depuis la 0.8.117). 3 familles depuis la mise à jour 8.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-20.html"><b>20</b>La forêt par secteurs</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="bois" data-texte="cabane du zeidler / apiculteur des bois zeidler’s hut la cabane du forestier peut devenir une cabane d’apiculteur de forêt (bonus apiculture des bois). ruches en forêt au printemps et en été ; récolte du miel et de la cire en automne.">
+        
+        <div><h3>Cabane du zeidler / apiculteur des bois <small>Zeidler’s hut</small></h3>
+        <p class="v6-bat-phrase">La cabane du forestier peut devenir une cabane d’apiculteur de forêt (bonus Apiculture des bois).</p>
+        <p class="v6-bat-detail">Ruches en forêt au printemps et en été ; récolte du miel et de la cire en automne.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="bois" data-texte="charbonnière charcoal kiln elle double le bois de chauffage en le transformant en charbon. 1 bois de chauffage → 2 charbons. plafond de stock 1 000. +25 % avec foresterie expérimentée.">
+        
+        <div><h3>Charbonnière <small>Charcoal kiln</small></h3>
+        <p class="v6-bat-phrase">Elle double le bois de chauffage en le transformant en charbon.</p>
+        <p class="v6-bat-detail">1 bois de chauffage → 2 charbons. Plafond de stock 1&nbsp;000. +25 % avec Foresterie expérimentée.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-03.html"><b>3</b>Passer son premier hiver&nbsp;: en mode difficile</a> <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="carrière stonecutter camp elle extrait la pierre d'un gisement de pierre. produit de la pierre brute. 4 familles ; stock d’environ 50.">
+        <span class="ico v6-bat-ico" style="background-position:40% 33.333%" aria-hidden="true"></span>
+        <div><h3>Carrière <small>Stonecutter camp</small></h3>
+        <p class="v6-bat-phrase">Elle extrait la pierre d’un gisement de pierre.</p>
+        <p class="v6-bat-detail">Produit de la pierre brute. 4 familles ; stock d’environ 50.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · wiki officiel (2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="fosse de mine mining pit elle sort le minerai de fer, l'argile ou le sel d'un gisement. produit : minerai, argile ou sel selon le gisement. entretien en outils. 4 familles.">
+        <span class="ico v6-bat-ico" style="background-position:60% 33.333%" aria-hidden="true"></span>
+        <div><h3>Fosse de mine <small>Mining pit</small></h3>
+        <p class="v6-bat-phrase">Elle sort le minerai de fer, l’argile ou le sel d’un gisement.</p>
+        <p class="v6-bat-detail">Produit : minerai, argile ou sel selon le gisement. Entretien en outils. 4 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="mine profonde deep mine une fosse sur gisement riche, améliorée, qui ne s'épuise plus. amélioration d'une fosse (perk « deep mining »). un joueur parle d’un rendement « plus que triplé » (août 2026, version 0.8.090).">
+        <span class="ico v6-bat-ico" style="background-position:60% 33.333%" aria-hidden="true"></span>
+        <div><h3>Mine profonde <small>Deep mine</small></h3>
+        <p class="v6-bat-phrase">Une fosse sur gisement riche, améliorée, qui ne s’épuise plus.</p>
+        <p class="v6-bat-detail">Amélioration d’une fosse (bonus « Deep mining »). Un joueur parle d’un rendement « plus que triplé » (août 2026, version 0.8.090).</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> / <span class="m m-v">non publié</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-23.html"><b>23</b>Le développement et les bonus</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="tailleur de pierre stonemason’s station il taille la pierre brute en pierre taillée. 1 pierre brute → 1 pierre taillée.">
+        
+        <div><h3>Tailleur de pierre <small>Stonemason’s station</small></h3>
+        <p class="v6-bat-phrase">Il taille la pierre brute en pierre taillée.</p>
+        <p class="v6-bat-detail">1 pierre brute → 1 pierre taillée.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: citybuilder.tools</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="bas fourneau bloomery il fond le minerai pour faire des lingots de fer. 1 minerai → 1 lingot. besoin : combustible + outils d'entretien. 2 familles.">
+        <span class="ico v6-bat-ico" style="background-position:80% 33.333%" aria-hidden="true"></span>
+        <div><h3>Bas fourneau <small>Bloomery</small></h3>
+        <p class="v6-bat-phrase">Il fond le minerai pour faire des lingots de fer.</p>
+        <p class="v6-bat-detail">1 minerai → 1 lingot. Besoin : combustible + outils d’entretien. 2 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-12.html"><b>12</b>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="forge smithy elle fabrique les outils à partir des lingots. lingots → outils (rapport non publié). combustible + entretien. 2 familles.">
+        <span class="ico v6-bat-ico" style="background-position:100% 33.333%" aria-hidden="true"></span>
+        <div><h3>Forge <small>Smithy</small></h3>
+        <p class="v6-bat-phrase">Elle fabrique les outils à partir des lingots.</p>
+        <p class="v6-bat-detail">Lingots → outils (rapport non publié). Combustible + entretien. 2 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> rôle / <span class="m m-v">non publié</span> rapport</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-12.html"><b>12</b>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (08/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="four à tuiles clay furnace il cuit l'argile en tuiles. 1 argile → 1 tuile. combustible, pas d'entretien. 3 familles depuis màj 8 (5 avant).">
+        
+        <div><h3>Four à tuiles <small>Clay furnace</small></h3>
+        <p class="v6-bat-phrase">Il cuit l’argile en tuiles.</p>
+        <p class="v6-bat-detail">1 argile → 1 tuile. Combustible, pas d’entretien. 3 familles depuis la mise à jour 8 (5 avant).</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · notes officielles, mise à jour 8 (27/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="malterie malthouse elle fait germer l'orge pour la brasserie. 1 orge → 1 malt. combustible. 2 familles.">
+        
+        <div><h3>Malterie <small>Malthouse</small></h3>
+        <p class="v6-bat-phrase">Elle fait germer l’orge pour la brasserie.</p>
+        <p class="v6-bat-detail">1 orge → 1 malt. Combustible. 2 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="tannerie tannery elle transforme les peaux en cuir. 1 peau → 1 cuir. ni combustible ni entretien. 3 familles.">
+        <span class="ico v6-bat-ico" style="background-position:80% 100.000%" aria-hidden="true"></span>
+        <div><h3>Tannerie <small>Tannery</small></h3>
+        <p class="v6-bat-phrase">Elle transforme les peaux en cuir.</p>
+        <p class="v6-bat-detail">1 peau → 1 cuir. Ni combustible ni entretien. 3 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/10/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="tisserand weaver’s workshop il file la laine et tisse le lin. 1 laine → 1 fil ; 1 lin → 1 toile. 3 familles.">
+        <span class="ico v6-bat-ico" style="background-position:100% 100.000%" aria-hidden="true"></span>
+        <div><h3>Tisserand <small>Weaver’s workshop</small></h3>
+        <p class="v6-bat-phrase">Il file la laine et tisse le lin.</p>
+        <p class="v6-bat-detail">1 laine → 1 fil ; 1 lin → 1 toile. 3 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-12.html"><b>12</b>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="teinturier dyer’s workshop il fait des teintures avec des baies. baies → teintures. 4 familles.">
+        
+        <div><h3>Teinturier <small>Dyer’s workshop</small></h3>
+        <p class="v6-bat-phrase">Il fait des teintures avec des baies.</p>
+        <p class="v6-bat-detail">Baies → teintures. 4 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="chantier de construction construction yard il stocke les matériaux et les livre aux chantiers ; il bâtit plus vite quand il est entretenu. construction +50 % si bien entretenu ; charrette à bœufs pour le bois ; « constructions avancées » exigent des bâtisseurs affectés ici. coût non publié.">
+        
+        <div><h3>Chantier de construction <small>Construction Yard</small></h3>
+        <p class="v6-bat-phrase">Il stocke les matériaux et les livre aux chantiers ; il bâtit plus vite quand il est entretenu.</p>
+        <p class="v6-bat-detail">Construction +50 % si bien entretenu ; charrette à bœufs pour le bois ; « constructions avancées » exigent des bâtisseurs affectés ici. Coût non publié.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-13.html"><b>13</b>Tracer son village&nbsp;: parcelles, routes et marché</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="industrie" data-texte="tas de fumier dunghill des familles y ramassent le fumier et fabriquent de l'engrais. fumier des animaux de pâture → engrais. épandage en été sur jachère ; effet d’environ 2 ans. c’est le seul endroit où stocker le fumier. coût non publié.">
+        
+        <div><h3>Tas de fumier <small>Dunghill</small></h3>
+        <p class="v6-bat-phrase">Des familles y ramassent le fumier et fabriquent de l’engrais.</p>
+        <p class="v6-bat-detail">Fumier des animaux de pâture → engrais. Épandage en été sur jachère ; effet d’environ 2 ans. C’est le seul endroit où stocker le fumier. Coût non publié.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-16.html"><b>16</b>La culture&nbsp;: champs, graines, fertilité, fumier</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="champ field l'espace où l'on cultive blé, seigle, lin, orge ou avoine. cultures d'hiver : blé, seigle ; de printemps : lin, orge, avoine. rotation toujours active (0.8.110+). récolte en automne.">
+        
+        <div><h3>Champ <small>Field</small></h3>
+        <p class="v6-bat-phrase">L’espace où l’on cultive blé, seigle, lin, orge ou avoine.</p>
+        <p class="v6-bat-detail">Cultures d’hiver : blé, seigle ; de printemps : lin, orge, avoine. Rotation toujours active (0.8.110+). Récolte en automne.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-16.html"><b>16</b>La culture&nbsp;: champs, graines, fertilité, fumier</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="ferme farmhouse les familles y travaillent les champs : labour, semis, récolte, battage. 8 familles ; stock d’environ 1 200 récoltes. amélioration « aire de battage pavée » (battage +15 %).">
+        <span class="ico v6-bat-ico" style="background-position:0% 66.667%" aria-hidden="true"></span>
+        <div><h3>Ferme <small>Farmhouse</small></h3>
+        <p class="v6-bat-phrase">Les familles y travaillent les champs : labour, semis, récolte, battage.</p>
+        <p class="v6-bat-detail">8 familles ; stock d’environ 1&nbsp;200 récoltes. Amélioration « aire de battage pavée » (battage +15 %).</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> / <span class="m m-j">selon des joueurs</span> chiffres</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-16.html"><b>16</b>La culture&nbsp;: champs, graines, fertilité, fumier</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="pâturage pasture l'espace où paissent moutons, vaches, bœufs. animaux de pâture : fumier ; l'hiver, aliment pour animaux obligatoire. capacité +20 % avec la perk pratique pastorale.">
+        
+        <div><h3>Pâturage <small>Pasture</small></h3>
+        <p class="v6-bat-phrase">L’espace où paissent moutons, vaches, bœufs.</p>
+        <p class="v6-bat-detail">Animaux de pâture : fumier ; l’hiver, aliment pour animaux obligatoire. Capacité +20 % avec le bonus Pratique pastorale.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a> <a class="v6-guide" href="guide-19.html"><b>19</b>Bœufs, chevaux et transport</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="ferme d’élevage livestock farm, ancienne bergerie elle récolte la laine, fait l'aliment pour animaux et s'occupe du bétail. avoine → aliment pour animaux (rapport 1 pour 2). 3 familles.">
+        
+        <div><h3>Ferme d’élevage <small>Livestock farm, ancienne bergerie</small></h3>
+        <p class="v6-bat-phrase">Elle récolte la laine, fait l’aliment pour animaux et s’occupe du bétail.</p>
+        <p class="v6-bat-detail">Avoine → aliment pour animaux (rapport 1 pour 2). 3 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="poste de bétail livestock trading post on y achète et vend des animaux. 4 places de pâture, 2 places d'écurie.">
+        
+        <div><h3>Poste de bétail <small>Livestock trading post</small></h3>
+        <p class="v6-bat-phrase">On y achète et vend des animaux.</p>
+        <p class="v6-bat-detail">4 places de pâture, 2 places d’écurie.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a> <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="camp de chasse hunting camp il chasse le gibier : viande et peaux. limite de chasse réglable. stock 12 + 36 garde-manger.">
+        <span class="ico v6-bat-ico" style="background-position:40% 100.000%" aria-hidden="true"></span>
+        <div><h3>Camp de chasse <small>Hunting camp</small></h3>
+        <p class="v6-bat-phrase">Il chasse le gibier : viande et peaux.</p>
+        <p class="v6-bat-detail">Limite de chasse réglable. Stock 12 + 36 garde-manger.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-09.html"><b>9</b>La nourriture&nbsp;: la pêche, la chasse et la cueillette</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="cabane de pêcheur fishing hut elle pêche carpes et anguilles dans les points de pêche. 15 emplacements de pêche par point depuis 0.8.117 ; pêche possible l'hiver avec la perk pisciculture.">
+        <span class="ico v6-bat-ico" style="background-position:60% 100.000%" aria-hidden="true"></span>
+        <div><h3>Cabane de pêcheur <small>Fishing hut</small></h3>
+        <p class="v6-bat-phrase">Elle pêche carpes et anguilles dans les points de pêche.</p>
+        <p class="v6-bat-detail">15 emplacements de pêche par point depuis la 0.8.117 ; pêche possible l’hiver avec le bonus Pisciculture.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-09.html"><b>9</b>La nourriture&nbsp;: la pêche, la chasse et la cueillette</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="cabane de cueilleur forager hut elle cueille baies et champignons ; amélioration : jardin d'herbes. baies, champignons ; herbes avec l'amélioration. 4 familles.">
+        
+        <div><h3>Cabane de cueilleur <small>Forager hut</small></h3>
+        <p class="v6-bat-phrase">Elle cueille baies et champignons ; amélioration : jardin d’herbes.</p>
+        <p class="v6-bat-detail">Baies, champignons ; herbes avec l’amélioration. 4 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-09.html"><b>9</b>La nourriture&nbsp;: la pêche, la chasse et la cueillette</a> <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="rucher apiary il produit du miel ; saisonnier depuis màj 8. miel. limite de ruchers par région.">
+        <span class="ico v6-bat-ico" style="background-position:20% 100.000%" aria-hidden="true"></span>
+        <div><h3>Rucher <small>Apiary</small></h3>
+        <p class="v6-bat-phrase">Il produit du miel ; saisonnier depuis la mise à jour 8.</p>
+        <p class="v6-bat-detail">Miel. Limite de ruchers par région.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> saisonnier / <span class="m m-v">non publié</span> limite</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="nourriture" data-texte="moulin à vent windmill il moud le grain en farine ; meilleur loin des arbres et des bâtiments. 1 grain → 1 farine. 3 familles.">
+        <span class="ico v6-bat-ico" style="background-position:20% 66.667%" aria-hidden="true"></span>
+        <div><h3>Moulin à vent <small>Windmill</small></h3>
+        <p class="v6-bat-phrase">Il moud le grain en farine ; meilleur loin des arbres et des bâtiments.</p>
+        <p class="v6-bat-detail">1 grain → 1 farine. 3 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · citybuilder.tools</p></div>
+      </article>
+      <article class="v6-bat" data-famille="nourriture" data-texte="four communal communal oven il cuit la farine en pain. 1 farine → 2 pains (seigle : 1).">
+        <span class="ico v6-bat-ico" style="background-position:40% 66.667%" aria-hidden="true"></span>
+        <div><h3>Four communal <small>Communal oven</small></h3>
+        <p class="v6-bat-phrase">Il cuit la farine en pain.</p>
+        <p class="v6-bat-detail">1 farine → 2 pains (seigle : 1).</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> · <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="nourriture" data-texte="chariot de nourriture food cart il vend du pain contre de la richesse régionale, dans le marché. 4 de richesse → 1 pain (perk « fournisseurs étrangers »).">
+        
+        <div><h3>Chariot de nourriture <small>Food cart</small></h3>
+        <p class="v6-bat-phrase">Il vend du pain contre de la richesse régionale, dans le marché.</p>
+        <p class="v6-bat-detail">4 de richesse → 1 pain (bonus « Fournisseurs étrangers »).</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="nourriture" data-texte="chariot de bois de chauffage firewood cart il vend du bois de chauffage contre de la richesse, dans le marché. 1 richesse → 1 bois de chauffage.">
+        
+        <div><h3>Chariot de bois de chauffage <small>Firewood cart</small></h3>
+        <p class="v6-bat-phrase">Il vend du bois de chauffage contre de la richesse, dans le marché.</p>
+        <p class="v6-bat-detail">1 richesse → 1 bois de chauffage.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="stockage-et-transport" data-texte="grenier granary il garde la nourriture et monte des étals au marché. stock d’environ 500 (grand grenier : environ 2 500). chaque grenier ne sert que ses propres étals (mise à jour 5). 3 familles.">
+        <span class="ico v6-bat-ico" style="background-position:60% 0.000%" aria-hidden="true"></span>
+        <div><h3>Grenier <small>Granary</small></h3>
+        <p class="v6-bat-phrase">Il garde la nourriture et monte des étals au marché.</p>
+        <p class="v6-bat-detail">Stock d’environ 500 (grand grenier : environ 2&nbsp;500). Chaque grenier ne sert que ses propres étals (mise à jour 5). 3 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> règle étals / <span class="m m-j">selon des joueurs</span> chiffres</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-33.html"><b>33</b>Les problèmes fréquents</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="stockage-et-transport" data-texte="entrepôt storehouse il garde ce qui n'est pas de la nourriture ; réglable par filtres. stock d’environ 250 (grand entrepôt : environ 2 500). 3 familles.">
+        <span class="ico v6-bat-ico" style="background-position:40% 0.000%" aria-hidden="true"></span>
+        <div><h3>Entrepôt <small>Storehouse</small></h3>
+        <p class="v6-bat-phrase">Il garde ce qui n’est pas de la nourriture ; réglable par filtres.</p>
+        <p class="v6-bat-detail">Stock d’environ 250 (grand entrepôt : environ 2&nbsp;500). 3 familles.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-33.html"><b>33</b>Les problèmes fréquents</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="stockage-et-transport" data-texte="poste de mules pack station il échange des marchandises avec une autre région qu'on possède. 20 marchandises par trajet.">
+        
+        <div><h3>Poste de mules <small>Pack station</small></h3>
+        <p class="v6-bat-phrase">Il échange des marchandises avec une autre région qu’on possède.</p>
+        <p class="v6-bat-detail">20 marchandises par trajet.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a> <a class="v6-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="stockage-et-transport" data-texte="poteau d’attache hitching post on y commande bœufs et chevaux ; ses familles guident les bœufs. 1 place d'écurie ; amélioration petite écurie.">
+        
+        <div><h3>Poteau d’attache <small>Hitching post</small></h3>
+        <p class="v6-bat-phrase">On y commande bœufs et chevaux ; ses familles guident les bœufs.</p>
+        <p class="v6-bat-detail">1 place d’écurie ; amélioration petite écurie.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-19.html"><b>19</b>Bœufs, chevaux et transport</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="stockage-et-transport" data-texte="abri à charrettes à bras handcart shelter il abrite les charrettes à bras de l'entrepôt ou du grenier. 2 places niveau 1, 6 niveau 2 (🔎).">
+        
+        <div><h3>Abri à charrettes à bras <small>Handcart shelter</small></h3>
+        <p class="v6-bat-phrase">Il abrite les charrettes à bras de l’entrepôt ou du grenier.</p>
+        <p class="v6-bat-detail">2 places niveau 1, 6 niveau 2 (<span class="m m-v">non publié</span>).</p>
+        <p class="v6-bat-marque"><span class="m m-v">non publié</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="stockage-et-transport" data-texte="routes et tentes de sans-abri roads, homeless tents les routes accélèrent tout ; les tentes accueillent les arrivants sans logement. —">
+        
+        <div><h3>Routes et tentes de sans-abri <small>Roads, homeless tents</small></h3>
+        <p class="v6-bat-phrase">Les routes accélèrent tout ; les tentes accueillent les arrivants sans logement.</p>
+        <p class="v6-bat-detail">—</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-13.html"><b>13</b>Tracer son village&nbsp;: parcelles, routes et marché</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="habitation-et-vie" data-texte="parcelle de bourgeois burgage plot on y loge des familles ; elle reçoit une extension de cour et monte de niveau (1 à 4). niveau 4 ajouté le 21/09/2026 (0.8.104). niveaux : coûts en bois, planches, tuiles, richesse. combustible : par parcelle.">
+        <span class="ico v6-bat-ico" style="background-position:80% 0.000%" aria-hidden="true"></span>
+        <div><h3>Parcelle de bourgeois <small>Burgage plot</small></h3>
+        <p class="v6-bat-phrase">On y loge des familles ; elle reçoit une extension de cour et monte de niveau (1 à 4).</p>
+        <p class="v6-bat-detail">Niveau 4 ajouté le 21/09/2026 (0.8.104). Niveaux : coûts en bois, planches, tuiles, richesse. Combustible : par parcelle.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-07.html"><b>7</b>Les habitants, les maisons et l’approbation</a> <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-13.html"><b>13</b>Tracer son village&nbsp;: parcelles, routes et marché</a> <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (Burgage plot) · relu 05/12/2026</p></div>
+      </article>
+      <article class="v6-bat" data-famille="habitation-et-vie" data-texte="puits well il donne l'eau et aide à lutter contre le feu ; le puits de pierre est une amélioration. coût : environ 1 tronc. l’eau souterraine dépend des réglages.">
+        <span class="ico v6-bat-ico" style="background-position:0% 0.000%" aria-hidden="true"></span>
+        <div><h3>Puits <small>Well</small></h3>
+        <p class="v6-bat-phrase">Il donne l’eau et aide à lutter contre le feu ; le puits de pierre est une amélioration.</p>
+        <p class="v6-bat-detail">Coût : environ 1 tronc. L’eau souterraine dépend des réglages.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-15.html"><b>15</b>Incendies, sécheresse, maladie et ordre public</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="habitation-et-vie" data-texte="place du marché marketplace c'est là que les familles tiennent leurs étals ; un bon rapport offre/demande garde l'approbation haute. stock d’un étal : environ 20 (50 selon un autre site : les sources ne sont pas d’accord).">
+        <span class="ico v6-bat-ico" style="background-position:20% 0.000%" aria-hidden="true"></span>
+        <div><h3>Place du marché <small>Marketplace</small></h3>
+        <p class="v6-bat-phrase">C’est là que les familles tiennent leurs étals ; un bon rapport offre/demande garde l’approbation haute.</p>
+        <p class="v6-bat-detail">Stock d’un étal : environ 20 (50 selon un autre site : les sources ne sont pas d’accord).</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> / <span class="m m-v">non publié</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-38.html"><b>38</b>Les techniques de jeu&nbsp;: gagner du temps de marche</a> <a class="v6-guide" href="guide-42.html"><b>42</b>Les techniques de jeu&nbsp;: le marché bien rempli</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="habitation-et-vie" data-texte="taverne / petite taverne small tavern elle donne le divertissement de niveau 1 et sert la bière. besoin d'au moins un travailleur et de bière. elle garde les boissons comme un grenier (mise à jour 6).">
+        <span class="ico v6-bat-ico" style="background-position:80% 66.667%" aria-hidden="true"></span>
+        <div><h3>Taverne / petite taverne <small>Small tavern</small></h3>
+        <p class="v6-bat-phrase">Elle donne le divertissement de niveau 1 et sert la bière.</p>
+        <p class="v6-bat-detail">Besoin d’au moins un travailleur et de bière. Elle garde les boissons comme un grenier (mise à jour 6).</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> / <span class="m m-ok">✔ sûr</span> conservation</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-33.html"><b>33</b>Les problèmes fréquents</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="habitation-et-vie" data-texte="église en bois wooden church elle satisfait la foi, bénit la terre des morts ; ses ouvriers enterrent. amélioration : petite église en pierre ; grande église en pierre depuis màj 8. donne 100 d’influence (mise à jour 8) ✅.">
+        
+        <div><h3>Église en bois <small>Wooden church</small></h3>
+        <p class="v6-bat-phrase">Elle satisfait la foi, bénit la terre des morts ; ses ouvriers enterrent.</p>
+        <p class="v6-bat-detail">Amélioration : petite église en pierre ; grande église en pierre depuis la mise à jour 8. Donne 100 d’influence (mise à jour 8) <span class="m m-ok">✔ sûr</span>.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> / <span class="m m-j">selon des joueurs</span> coût</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-07.html"><b>7</b>Les habitants, les maisons et l’approbation</a> <a class="v6-guide" href="guide-15.html"><b>15</b>Incendies, sécheresse, maladie et ordre public</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="habitation-et-vie" data-texte="fosse commune corpse pit pour enterrer les pillards. —">
+        
+        <div><h3>Fosse commune <small>Corpse pit</small></h3>
+        <p class="v6-bat-phrase">Pour enterrer les pillards.</p>
+        <p class="v6-bat-detail">—</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-15.html"><b>15</b>Incendies, sécheresse, maladie et ordre public</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="commerce" data-texte="poste de commerce trading post il échange des biens contre de la richesse régionale avec d'autres régions. 4 familles ; stock d’environ 500 ; filtres de stockage ajoutés (màj 8).">
+        
+        <div><h3>Poste de commerce <small>Trading post</small></h3>
+        <p class="v6-bat-phrase">Il échange des biens contre de la richesse régionale avec d’autres régions.</p>
+        <p class="v6-bat-detail">4 familles ; stock d’environ 500 ; filtres de stockage ajoutés (mise à jour 8).</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> / <span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="commerce" data-texte="étal de marché market stall étal monté par une famille ; c'est ainsi que les habitants reçoivent leur nourriture. stock par étal : voir « place du marché ».">
+        <span class="ico v6-bat-ico" style="background-position:20% 0.000%" aria-hidden="true"></span>
+        <div><h3>Étal de marché <small>Market stall</small></h3>
+        <p class="v6-bat-phrase">Étal monté par une famille ; c’est ainsi que les habitants reçoivent leur nourriture.</p>
+        <p class="v6-bat-detail">Stock par étal : voir « Place du marché ».</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-42.html"><b>42</b>Les techniques de jeu&nbsp;: le marché bien rempli</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="administration-et-defense" data-texte="manoir manor le centre du pouvoir : impôts, influence, suite de soldats. 100 d’influence depuis la mise à jour 8 (250 avant). un seul par région. combustible.">
+        <span class="ico v6-bat-ico" style="background-position:100% 0.000%" aria-hidden="true"></span>
+        <div><h3>Manoir <small>Manor</small></h3>
+        <p class="v6-bat-phrase">Le centre du pouvoir : impôts, influence, suite de soldats.</p>
+        <p class="v6-bat-detail">100 d’influence depuis la mise à jour 8 (250 avant). Un seul par région. Combustible.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> / <span class="m m-v">non publié</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a> <a class="v6-guide" href="guide-25.html"><b>25</b>Le manoir&nbsp;: le château et la défense du domaine</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="administration-et-defense" data-texte="murs, tours, tour de garnison, porte château les modules du château. 2 niveaux : bois puis pierre depuis màj 5. tour extérieure niveau 1 = 4 grumes (màj 8). pas de murs de ville dans le jeu.">
+        
+        <div><h3>Murs, tours, tour de garnison, porte <small>château</small></h3>
+        <p class="v6-bat-phrase">Les modules du château.</p>
+        <p class="v6-bat-detail">2 niveaux : bois puis pierre depuis la mise à jour 5. Tour extérieure niveau 1 = 4 grumes (mise à jour 8). Pas de murs de ville dans le jeu.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-25.html"><b>25</b>Le manoir&nbsp;: le château et la défense du domaine</a> <a class="v6-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: nos recherches · notes officielles, mise à jour 5 (19/12/2025) · notes officielles, mise à jour 8 (27/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="administration-et-defense" data-texte="camp de colons settlers camp il fonde une nouvelle région conquise. il faut au moins 250 de trésor.">
+        
+        <div><h3>Camp de colons <small>Settlers camp</small></h3>
+        <p class="v6-bat-phrase">Il fonde une nouvelle région conquise.</p>
+        <p class="v6-bat-detail">Il faut au moins 250 de trésor.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-26.html"><b>26</b>La conquête&nbsp;: prendre un territoire</a> <a class="v6-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="tailleur tailor’s shop il fait vêtements et gambisons. 1 fil ou toile → 1 vêtement.">
+        <span class="ico v6-bat-ico" style="background-position:100% 100.000%" aria-hidden="true"></span>
+        <div><h3>Tailleur <small>Tailor’s shop</small></h3>
+        <p class="v6-bat-phrase">Il fait vêtements et gambisons.</p>
+        <p class="v6-bat-detail">1 fil ou toile → 1 vêtement.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-12.html"><b>12</b>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="cordonnier cobbler’s shop il fait les chaussures (parcelle niveau 3). 1 ou 2 cuirs → 1 paire (désaccord 🔎).">
+        
+        <div><h3>Cordonnier <small>Cobbler’s shop</small></h3>
+        <p class="v6-bat-phrase">Il fait les chaussures (parcelle niveau 3).</p>
+        <p class="v6-bat-detail">1 ou 2 cuirs → 1 paire (désaccord <span class="m m-v">non publié</span>).</p>
+        <p class="v6-bat-marque"><span class="m m-v">non publié</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-12.html"><b>12</b>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="atelier de forgeron blacksmith’s workshop il fait armes et pièces de fer. lingots → armes (rapports en désaccord).">
+        <span class="ico v6-bat-ico" style="background-position:100% 33.333%" aria-hidden="true"></span>
+        <div><h3>Atelier de forgeron <small>Blacksmith’s workshop</small></h3>
+        <p class="v6-bat-phrase">Il fait armes et pièces de fer.</p>
+        <p class="v6-bat-detail">Lingots → armes (rapports en désaccord).</p>
+        <p class="v6-bat-marque"><span class="m m-v">non publié</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-28.html"><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="armurerie armorer’s shop elle fait casques, mailles et plates. casque : 2 lingots ; cotte de mailles : 3 ; armure de plates : 6.">
+        
+        <div><h3>Armurerie <small>Armorer’s shop</small></h3>
+        <p class="v6-bat-phrase">Elle fait casques, mailles et plates.</p>
+        <p class="v6-bat-detail">Casque : 2 lingots ; cotte de mailles : 3 ; armure de plates : 6.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-28.html"><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · manorlordsguide.com</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="menuisier joiner’s shop il fait boucliers et pièces de bois. 2 planches → 1 grand bouclier ; 1 planche → 1 petit bouclier ; 2 planches → 1 pièce de bois.">
+        
+        <div><h3>Menuisier <small>Joiner’s shop</small></h3>
+        <p class="v6-bat-phrase">Il fait boucliers et pièces de bois.</p>
+        <p class="v6-bat-detail">2 planches → 1 grand bouclier ; 1 planche → 1 petit bouclier ; 2 planches → 1 pièce de bois.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-28.html"><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · nos recherches</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="fabricant d’arcs bowyer’s shop il fait arcs et arbalètes. 1 planche → 1 arc long.">
+        
+        <div><h3>Fabricant d’arcs <small>Bowyer’s shop</small></h3>
+        <p class="v6-bat-phrase">Il fait arcs et arbalètes.</p>
+        <p class="v6-bat-detail">1 planche → 1 arc long.</p>
+        <p class="v6-bat-marque"><span class="m m-v">non publié</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-28.html"><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="boucher butcher’s shop il fait viande et saucisses ; amélioration butcher's gantry (+20 %). 1 porc + 1 sel → 2 saucisses.">
+        
+        <div><h3>Boucher <small>Butcher’s shop</small></h3>
+        <p class="v6-bat-phrase">Il fait viande et saucisses ; amélioration Butcher’s Gantry (+20 %).</p>
+        <p class="v6-bat-detail">1 porc + 1 sel → 2 saucisses.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="brasserie brewery elle fait bière, cidre et hydromel. 1 malt → 2 bières ; pommes « 4:1 » ; miel « 1:1 ».">
+        <span class="ico v6-bat-ico" style="background-position:60% 66.667%" aria-hidden="true"></span>
+        <div><h3>Brasserie <small>Brewery</small></h3>
+        <p class="v6-bat-phrase">Elle fait bière, cidre et hydromel.</p>
+        <p class="v6-bat-detail">1 malt → 2 bières ; pommes « 4:1 » ; miel « 1:1 ».</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · notes officielles, mise à jour 8 (27/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="boulangerie bakery elle cuit le pain (parcelle niveau 3 depuis màj 6). 1 farine de blé → 4 pains.">
+        <span class="ico v6-bat-ico" style="background-position:40% 66.667%" aria-hidden="true"></span>
+        <div><h3>Boulangerie <small>Bakery</small></h3>
+        <p class="v6-bat-phrase">Elle cuit le pain (parcelle niveau 3 depuis la mise à jour 6).</p>
+        <p class="v6-bat-detail">1 farine de blé → 4 pains.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · notes officielles, mise à jour 6 (18/03/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="fromager cheesemonger il fait le fromage (parcelle niveau 3). 1 lait + 1 sel → 2 fromages.">
+        
+        <div><h3>Fromager <small>Cheesemonger</small></h3>
+        <p class="v6-bat-phrase">Il fait le fromage (parcelle niveau 3).</p>
+        <p class="v6-bat-detail">1 lait + 1 sel → 2 fromages.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a> <a class="v6-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="artisans" data-texte="poissonnier fishmonger il fume le poisson (0.8.117). poisson + sel → poisson fumé.">
+        
+        <div><h3>Poissonnier <small>Fishmonger</small></h3>
+        <p class="v6-bat-phrase">Il fume le poisson (0.8.117).</p>
+        <p class="v6-bat-detail">Poisson + sel → poisson fumé.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-09.html"><b>9</b>La nourriture&nbsp;: la pêche, la chasse et la cueillette</a> <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
+      </article>
+  </div>
+  <p class="v6-rien" id="v6-bat-rien" hidden>Aucun bâtiment ne correspond. Essaie un autre mot.</p>
+  <aside class="v6-attention" role="note"><b>Pas dans le jeu</b> (pour ne rien te promettre à tort)&nbsp;: les murs de ville, le camp de siège, le bureau des impôts.</aside>
+  <p class="v6-note">Tout le détail, fiche par fiche&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a>. Les artisans d’arrière-cour&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a>.</p>
+  <p class="v6-retour"><a class="bouton" href="guides.html">Retour aux guides</a></p>
+</main>
+<footer>
+  <div class="mentions">
+    <p class="mention">Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse.</p>
+    <p>© 2026 Hitmano · gratuit · sans compte · sans publicité · version 0.8.117 du jeu</p>
+  </div>
+</footer>
+<script src="compteur.js" defer></script>
+<!-- V6 theme -->
+<button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button>
+<!-- /V6 theme -->
+<!-- V6 script -->
+<script src="ajouts-v6.js?v=1" defer></script>
+<!-- /V6 script -->
+</body>
+</html>

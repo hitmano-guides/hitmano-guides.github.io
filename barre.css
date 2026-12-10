@@ -23,8 +23,20 @@
 }
 /* sous 1180 px, on cache des liens plutôt que de passer sur deux rangées :
    « Propose tes idées » d'abord (le bouton « Nous contacter » mène aussi à la boîte à idées),
-   puis, sous 1024 px, « Le menu », « Commencer » et « Quoi de neuf » (des parties de l'accueil). */
+   puis, sous 1024 px, « Le menu », « Commencer » et « Quoi de neuf » (« Accueil », 1er lien depuis le 10/12/2026, reste toujours). */
 @media (min-width:761px) and (max-width:1179px){ .barre .menu li.idee{display:none} }
-@media (min-width:761px) and (max-width:1023px){ .barre .menu li:nth-child(1),.barre .menu li:nth-child(2),.barre .menu li:nth-child(4){display:none} }
+@media (min-width:761px) and (max-width:1023px){ .barre .menu li:nth-child(2),.barre .menu li:nth-child(3),.barre .menu li:nth-child(5){display:none} }
 /* en dessous de 761 px : le menu est replié (base.css) ; sous 561 px il ne reste que la marque et « Nous contacter » */
 @media (max-width:560px){ .barre .menu{display:none} }
+
+/* 10/12/2026 (demande de Solo) : sur toutes les pages, la barre reste collée en haut de l'écran quand on descend.
+   Elle garde la même taille en descendant : rien ne rapetisse, donc rien ne « vibre » (leçon StarRupture).
+   Le fond va d'un bord à l'autre ; le contenu reste centré sur 1240 px comme avant. */
+body > .barre{position:sticky;top:0;z-index:60;max-width:none;
+  padding-left:max(16px,calc((100% - 1240px) / 2 + 16px));padding-right:max(16px,calc((100% - 1240px) / 2 + 16px));
+  background:rgba(11,8,6,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid rgba(217,171,82,.22)}
+html.clair body > .barre{background:rgba(243,234,216,.96);border-bottom-color:rgba(120,80,30,.3)}
+html.clair body > .barre .menu a{color:#4a3216}
+html.clair body > .barre .marque{color:#3a240f}
+/* les ancres (#…) s'arrêtent sous la barre, pas derrière */
+html{scroll-padding-top:96px}
