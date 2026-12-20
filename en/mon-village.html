@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My village: what your families eat, drink and burn · Manor Lords Guides · by Hitmano</title>
+<meta name="description" content="Manor Lords in English: from your families and your plots, see what you need each month (food, drink, clothing, shoes, fuel) and trace each chain.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icone-32.png">
+<link rel="preload" href="../polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../barre.css?v=1">
+
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="../ajouts-v6.css?v=1">
+
+<link rel="stylesheet" href="../style-maquettes.css?v=1">
+<link rel="stylesheet" href="../langue.css?v=3">
+<link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/mon-village.html">
+<link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/mon-village.html">
+</head>
+<body data-style="maquettes" data-jeu="manor-lords" class="v6-page">
+
+<a class="aller" href="#v6-main">Skip to content</a>
+
+  <nav class="barre" aria-label="Main navigation">
+    <a class="marque" href="index.html"><img src="../images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <ul class="menu">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="index.html#menu">MENU</a></li>
+      <li><a href="commencer.html">GET STARTED</a></li>
+      <li><a href="guides.html">THE GUIDES</a></li>
+      <li><a href="index.html#nouveau">WHAT'S NEW</a></li>
+      <li><a href="cartes.html">MAPS</a></li>
+      <li><a href="calculs.html">CALCULATORS</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span> SHARE YOUR IDEAS</a></li>
+    </ul>
+    <span class="langue" role="group" aria-label="Language"><a href="../mon-village.html" hreflang="fr" lang="fr" aria-label="Français : lire cette page en français">FR</a><b aria-current="true">EN</b></span>
+    <a class="contact-bouton" href="index.html#contact">Contact us</a>
+  </nav>
+
+<header class="v6-haut">
+  <figure class="v6-entete vraie"><img src="../images/entete-mon-village.jpg" alt="" width="2000" height="667" decoding="async"></figure>
+  <div class="v6-titre">
+    <p class="surtitre">MY VILLAGE</p>
+    <h1>My village, month by month</h1>
+    <p class="devise">From your families and your plots: see what you need each month, with the formula, and trace the chain in one click.</p>
+    <p class="v6-verifie"><span aria-hidden="true">✔</span> Written for version <b>0.8.117</b> of the game</p>
+  </div>
+</header>
+<main id="v6-main" class="v6-main">
+  <div class="v6-departs" role="group" aria-label="Starting examples">
+    <span>Start from an example, then change the numbers:</span>
+    <button type="button" class="v6-fam" data-depart="10,0,0,8">Village</button>
+    <button type="button" class="v6-fam" data-depart="20,15,0,25">Town</button>
+    <button type="button" class="v6-fam" data-depart="20,30,15,45">City</button>
+  </div>
+  <p class="k-note">These three starting points are our examples, not game figures.</p>
+  <form class="v6-village" id="v6-village" onsubmit="return false" aria-label="My village">
+    <label>Families in level 1 houses <input type="number" id="v6-n1" min="0" max="999" value="10" inputmode="numeric"></label>
+    <label>Families at level 2 <input type="number" id="v6-n2" min="0" max="999" value="0" inputmode="numeric"></label>
+    <label>Families at level 3 <input type="number" id="v6-n3" min="0" max="999" value="0" inputmode="numeric"></label>
+    <label>Burgage plots <input type="number" id="v6-p" min="0" max="999" value="8" inputmode="numeric"></label>
+  </form>
+  <p class="k-note">A burgage plot houses 1 family, or 2 if you add an extra dwelling <span class="m m-ok">✔ confirmed</span>; at level 3, sources disagree: the extra dwelling adds 1 or 2 families (<span class="m m-v">not published</span>). That's why we ask you for both the number of families and the number of plots. Food is counted <b>per family</b>, fuel <b>per plot</b>.</p>
+  <div class="v6-table-village" role="region" aria-label="Monthly needs" tabindex="0">
+    <table><thead><tr><th scope="col">Need</th><th scope="col">Per month</th><th scope="col">Formula</th><th scope="col">Confirmed?</th><th scope="col">Trace the chain</th></tr></thead>
+    <tbody id="v6-besoins"></tbody></table>
+  </div>
+  <ul class="v6-liste">
+    <li>Food: 1 per family per month, of any kind <span class="m m-ok">✔ confirmed</span>.</li>
+    <li>Drink (ale, cider or mead): 1 every 3 months per family <span class="m m-ok">✔ confirmed</span>. From which level? 2 or 3 depending on the source (<span class="m m-v">not published</span>): we count it from level 2.</li>
+    <li>Clothing: 1 every 6 months per family, from level 2. Shoes: 1 every 12 months, at level 3 (both: <span class="m m-j">according to players</span>).</li>
+    <li>Fuel (firewood or charcoal, it's a single need): 1 per plot per month, 2 in December, January and February <span class="m m-ok">✔ confirmed</span>.</li>
+  </ul>
+  <p class="v6-note">House needs, level by level: <a class="v6-guide" href="guide-07.html"><b>7</b>Residents, houses and approval</a> · food: <a class="v6-guide" href="guide-08.html"><b>8</b>Food: meals and drinks</a> · winter: <a class="v6-guide" href="guide-02.html"><b>2</b>Getting through your first winter: the basics</a>. The other calculators: <a href="calculs.html">Calculators</a>.</p>
+  <script type="application/json" id="v6-chaines">{"chaines":{"pain-boulangerie":{"nom":"bread (backyard bakery)","unite":"bread","guides":[8,10,11],"etapes":[{"atelier":"Bakery (backyard)","sortie":"bread","entree":"flour","r":[1,4],"m":"sur","plus":"fuel (oven)","note":"backyard artisan"},{"atelier":"Windmill","sortie":"flour","entree":"grain","r":[1,1],"m":"joueurs"}],"source":{"nom":"Wheat fields + Farmhouse","sortie":"grain","note":"The harvest per field per month isn't published."}},"pain-four":{"nom":"bread (communal oven)","unite":"bread","guides":[8,10],"etapes":[{"atelier":"Communal Oven","sortie":"bread","entree":"flour","r":[1,2],"m":"joueurs","plus":"fuel"},{"atelier":"Windmill","sortie":"flour","entree":"grain","r":[1,1],"m":"joueurs"}],"source":{"nom":"Wheat fields + Farmhouse","sortie":"grain","note":"The harvest per field per month isn't published."}},"biere":{"nom":"ale","unite":"ale","guides":[10,12],"etapes":[{"atelier":"Brewery","sortie":"ale","entree":"malt","r":[1,2],"m":"sur","note":"backyard artisan"},{"atelier":"Malthouse","sortie":"malt","entree":"barley","r":[1,1],"m":"sur","fam":"2 families","plus":"fuel, no maintenance"}],"source":{"nom":"Barley fields + Farmhouse","sortie":"barley","note":"The harvest per field per month isn't published."}},"vetement-laine":{"nom":"clothing (wool)","unite":"clothing","guides":[10,12],"etapes":[{"atelier":"Tailor's Shop","sortie":"clothing","entree":"yarn","r":[1,1],"m":"sur","note":"backyard artisan"},{"atelier":"Weaver's Workshop","sortie":"yarn","entree":"wool","r":[1,1],"m":"sur","fam":"3 families"}],"source":{"nom":"Sheep (pasture or backyard pen)","sortie":"wool","note":"Wool per sheep per year isn't published (2 wool per shearing according to the official notes; the number of shearings isn't published)."}},"vetement-lin":{"nom":"clothing (linen)","unite":"clothing","guides":[10,12],"etapes":[{"atelier":"Tailor's Shop","sortie":"clothing","entree":"linen","r":[1,1],"m":"sur","note":"backyard artisan"},{"atelier":"Weaver's Workshop","sortie":"linen","entree":"flax","r":[1,1],"m":"sur","fam":"3 families"}],"source":{"nom":"Flax fields + Farmhouse","sortie":"flax","note":"The harvest per field per month isn't published."}},"chaussures":{"nom":"pairs of shoes","unite":"pairs","guides":[10,11],"etapes":[{"atelier":"Cobbler's Shop","sortie":"pairs","entree":"leather","r":[[1,1],[2,1]],"m":"np","note":"artisan, level 3 plot. Sources disagree: 1 leather per pair (our guides) or 2 (wiki)"},{"atelier":"Tannery","sortie":"leather","entree":"hides","r":[1,1],"m":"sur","fam":"3 families","plus":"no fuel or maintenance"}],"source":{"nom":"Livestock","sortie":"hides","note":"Hides per animal aren't published."}},"lingots":{"nom":"iron slabs","unite":"iron slabs","guides":[10],"etapes":[{"atelier":"Bloomery","sortie":"iron slabs","entree":"ore","r":[1,1],"m":"sur","fam":"2 families","plus":"fuel, tools"}],"source":{"nom":"Mining Pit (iron deposit)","sortie":"ore","note":"A mine's monthly output isn't published (4 families, tools)."}},"casques":{"nom":"helmets","unite":"helmets","guides":[10],"etapes":[{"atelier":"Armorer's Shop","sortie":"helmets","entree":"iron slabs","r":[2,1],"m":"sur","note":"backyard artisan"},{"atelier":"Bloomery","sortie":"iron slabs","entree":"ore","r":[1,1],"m":"sur","fam":"2 families","plus":"fuel, tools"}],"source":{"nom":"Mining Pit (iron deposit)","sortie":"ore","note":"A mine's monthly output isn't published."}},"mailles":{"nom":"mail armor","unite":"mail armor","guides":[10],"etapes":[{"atelier":"Armorer's Shop","sortie":"mail armor","entree":"iron slabs","r":[3,1],"m":"sur","note":"backyard artisan"},{"atelier":"Bloomery","sortie":"iron slabs","entree":"ore","r":[1,1],"m":"sur","fam":"2 families","plus":"fuel, tools"}],"source":{"nom":"Mining Pit (iron deposit)","sortie":"ore","note":"A mine's monthly output isn't published."}},"plates":{"nom":"plate armor","unite":"plate armor","guides":[10],"etapes":[{"atelier":"Armorer's Shop","sortie":"plate armor","entree":"iron slabs","r":[6,1],"m":"sur","note":"backyard artisan"},{"atelier":"Bloomery","sortie":"iron slabs","entree":"ore","r":[1,1],"m":"sur","fam":"2 families","plus":"fuel, tools"}],"source":{"nom":"Mining Pit (iron deposit)","sortie":"ore","note":"A mine's monthly output isn't published."}},"armes-cote":{"nom":"sidearms","unite":"sidearms","guides":[10,11],"etapes":[{"atelier":"Blacksmith's Shop","sortie":"sidearms","entree":"iron slabs","r":[[1,2],[2,1]],"m":"np","note":"artisan. Sources disagree: 1 slab makes 2 weapons, or it takes 2 slabs for 1 weapon"},{"atelier":"Bloomery","sortie":"iron slabs","entree":"ore","r":[1,1],"m":"sur","fam":"2 families","plus":"fuel, tools"}],"source":{"nom":"Mining Pit (iron deposit)","sortie":"ore","note":"A mine's monthly output isn't published."}},"planches":{"nom":"planks","unite":"planks","guides":[10,20],"etapes":[{"atelier":"Sawpit","sortie":"planks","entree":"timber","r":[1,5],"m":"sur","fam":"1 or 2 families (sources disagree)"}],"source":{"nom":"Logging Camp","sortie":"timber","note":"Timber per month isn't published."}},"charbon":{"nom":"charcoal","unite":"charcoal","guides":[2,10],"etapes":[{"atelier":"Charcoal Kiln","sortie":"charcoal","entree":"firewood","r":[1,2],"m":"sur","plus":"stock capped at 1,000"}],"source":{"nom":"Woodcutter's Lodge","sortie":"firewood","note":"Firewood per month isn't published."}},"tuiles":{"nom":"roof tiles","unite":"roof tiles","guides":[10],"etapes":[{"atelier":"Clay Furnace","sortie":"roof tiles","entree":"clay","r":[1,1],"m":"sur","fam":"3 families since Update 8","plus":"fuel, no maintenance"}],"source":{"nom":"Mining Pit (clay deposit)","sortie":"clay","note":"A mine's monthly output isn't published."}},"fromage":{"nom":"cheese","unite":"cheese","guides":[8,11],"etapes":[{"atelier":"Cheesemonger","sortie":"cheese","entree":"milk","autres":"salt","r":[1,2],"m":"sur","note":"artisan, level 3 plot; 1 milk + 1 salt → 2 cheese"}],"source":{"nom":"Cows (milk) · salt deposit","sortie":"milk","note":"Milk per cow and salt per month aren't published."}},"saucisses":{"nom":"sausages","unite":"sausages","guides":[8,11],"etapes":[{"atelier":"Butcher's Shop","sortie":"sausages","entree":"pigs","autres":"salt","r":[1,2],"m":"sur","note":"backyard artisan; 1 pig + 1 salt → 2 sausages"}],"source":{"nom":"Pigs (Animal Pen) · salt deposit","sortie":"pigs","note":"Pigs and salt per month aren't published."}}},"guides":{"2":"<a class=\"v6-guide\" href=\"guide-02.html\"><b>2</b>Getting through your first winter: the basics</a>","8":"<a class=\"v6-guide\" href=\"guide-08.html\"><b>8</b>Food: meals and drinks</a>","10":"<a class=\"v6-guide\" href=\"guide-10.html\"><b>10</b>Workshops: production chains</a>","11":"<a class=\"v6-guide\" href=\"guide-11.html\"><b>11</b>Workshops: artisans and backyard trades</a>","12":"<a class=\"v6-guide\" href=\"guide-12.html\"><b>12</b>Workshops: making a workshop as efficient as possible</a>","20":"<a class=\"v6-guide\" href=\"guide-20.html\"><b>20</b>The forest, sector by sector</a>"}}</script>
+  <p class="v6-retour"><a class="bouton" href="guides.html">Back to the guides</a></p>
+</main>
+<footer>
+  <div class="mentions">
+    <p class="mention">Unofficial player guides. Manor Lords is a game by Slavic Magic, published by Hooded Horse.</p>
+    <p>© 2026 Hitmano · free · no account · no ads · game version 0.8.117</p>
+  </div>
+</footer>
+<script src="../compteur.js" defer></script>
+
+<button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Light mode" title="Light mode"><span aria-hidden="true">☀</span></button>
+
+
+<script src="ajouts-v6.js?v=20261220en" defer></script>
+
+</body>
+</html>

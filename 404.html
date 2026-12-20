@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>if(/^\/en\//.test(location.pathname))location.replace("/en/404.html")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page introuvable · Les guides Manor Lords</title>
 <meta name="robots" content="noindex">
@@ -28,8 +29,10 @@ a.contour{color:var(--or-pale);border:1px solid rgba(217,171,82,.55)}
 a.contour:hover{border-color:var(--or);background:rgba(217,171,82,.08)}
 a:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
 </style>
+<link rel="stylesheet" href="/langue.css?v=3">
 </head>
 <body>
+<div style="position:absolute;top:14px;right:14px"><span class="langue" role="group" aria-label="Langue"><b aria-current="true">FR</b><a href="/en/404.html" hreflang="en" lang="en" aria-label="English: read this page in English">EN</a></span></div>
 <main>
   <img src="/images/icone-180.png" alt="" width="96" height="96">
   <h1>Cette page n’existe pas, ou plus</h1>
@@ -40,6 +43,6 @@ a:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
     <a class="bouton contour" href="/guides/Liste-des-guides-Manor-Lords.pdf" target="_blank" rel="noopener">Voir la liste des 46 guides</a>
   </div>
 </main>
-<script src="compteur.js" defer></script>
+<script src="/compteur.js" defer></script>
 </body>
 </html>

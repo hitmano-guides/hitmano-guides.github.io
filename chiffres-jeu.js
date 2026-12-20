@@ -110,7 +110,7 @@ window.CHIFFRES_JEU = {
     { id: "gambison", nom: "Gambison", unite: "gambisons", guide: 10, depart: "Champ de lin (ferme)", etages: [
       { batiment: "Tailleur", entrees: [{ de: "toiles", qte: 1 }], sortie: 2 },
       { batiment: "Tisserand", entrees: [{ de: "lins (la plante)", qte: 1 }], sortie: 1 } ] },
-    { id: "chaussures", nom: "Chaussures", unite: "paires de chaussures", guide: 10, depart: "Peaux (chasse ou élevage)", etages: [
+    { id: "chaussures", nom: "Chaussures", unite: "paires de chaussures", guide: 10, depart: "Peaux (élevage : chèvres et vaches)", etages: [
       { batiment: "Cordonnier", entrees: [{ de: "cuirs", qte: 1 }], sortie: 1 },
       { batiment: "Tannerie (ni combustible ni entretien)", entrees: [{ de: "peaux", qte: 1 }], sortie: 1 } ] },
     { id: "pain-four", nom: "Pain de blé (four communal)", unite: "pains", guide: 8, depart: "Champ de blé (ferme)", etages: [

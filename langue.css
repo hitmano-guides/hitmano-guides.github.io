@@ -1,0 +1,23 @@
+/* Bouton FR / EN : il mène à la même page dans l'autre langue */
+.langue{flex:none;display:inline-flex;align-items:center;min-height:40px;margin:0 8px;border:1px solid rgba(217,171,82,.55);border-radius:999px;overflow:hidden;
+  font:600 14px/1 "EB Garamond",Georgia,serif;letter-spacing:.06em}
+.langue b,.langue a{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:40px;padding:0 10px;text-decoration:none}
+.langue b{background:#d9ab52;color:#1a1208}
+.langue a,.langue a:visited{color:#f0d9a8;background:transparent}
+.langue a:hover{background:rgba(217,171,82,.2)}
+.langue a:focus-visible{outline:3px solid #f0c46a;outline-offset:-3px}
+html.clair .langue{border-color:#8a6a34}
+html.clair .langue a,html.clair .langue a:visited{color:#4a3216}
+
+/* la barre fait de la place au bouton : elle va d'un bord à l'autre, et « Propose tes idées » se cache plus tôt (« Nous contacter » y mène aussi) */
+@media (min-width:761px){ body > .barre{padding-left:24px;padding-right:24px} body > .barre .menu{margin:0 auto 0 12px} }
+@media (min-width:761px) and (max-width:1400px){ .barre .menu li.idee{display:none} }
+@media (min-width:761px) and (max-width:1179px){ .barre .menu li:nth-child(2),.barre .menu li:nth-child(3),.barre .menu li:nth-child(5){display:none} }
+/* textes écrits par le style : version anglaise */
+html[lang="en"] .v6-question::before{content:"“"}html[lang="en"] .v6-question::after{content:"”"}
+html[lang="en"] main #guides .famille .carte .numero-rond::before{content:"No. "}
+@media print{.langue{display:none!important}}
+/* thème clair : l'étiquette verte est posée sur une image sombre, elle garde donc ses couleurs claires */
+html.clair .v6-haut .v6-verifie{color:#9fd8a8;border-color:#4c9a5a;background:rgba(20,28,18,.72)}
+/* fiches anglaises : la phrase de l'étiquette verte est plus longue, elle passe à la ligne normalement */
+html[lang="en"] [class^="lv-"] .v6-verifie,html[lang="en"] .livre .v6-verifie{display:inline-block;font-size:14px;line-height:1.5;border-radius:18px}

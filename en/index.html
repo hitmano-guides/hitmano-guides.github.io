@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manor Lords guides in English · by Hitmano</title>
+<meta name="description" content="Free player guides for Manor Lords, in English, as PDFs: getting started, surviving your first winter, avoiding beginner mistakes, understanding the screen, game techniques.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icone-32.png">
+<link rel="apple-touch-icon" href="../images/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Manor Lords Guides">
+<meta property="og:title" content="Manor Lords Guides · by Hitmano">
+<meta property="og:description" content="Free player guides in English, to download as PDFs.">
+<meta property="og:url" content="https://guide.manorlords.xperium.be/en/">
+<meta property="og:image" content="https://guide.manorlords.xperium.be/en/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing golden tree on a black background, with the title Manor Lords, by Hitmano">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../barre.css?v=1">
+<link rel="stylesheet" href="../accueil-v6.css?v=1">
+<link rel="stylesheet" href="../langue.css?v=3">
+<link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/">
+<link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/">
+</head>
+<body id="haut" data-accueil="v6">
+<a class="cache cache-focus" href="#menu">Skip to menu</a>
+
+
+  <nav class="barre" aria-label="Main navigation">
+    <a class="marque" href="#haut"><img src="../images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <ul class="menu">
+      <li><a href="index.html" aria-current="page">HOME</a></li>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="commencer.html">GET STARTED</a></li>
+      <li><a href="guides.html">THE GUIDES</a></li>
+      <li><a href="#nouveau">WHAT'S NEW</a></li>
+      <li><a href="cartes.html">MAPS</a></li>
+      <li><a href="calculs.html">CALCULATORS</a></li>
+      <li class="idee"><a href="#idees"><span class="emoji" aria-hidden="true">💡</span> SHARE YOUR IDEAS</a></li>
+    </ul>
+    <span class="langue" role="group" aria-label="Language"><a href="../index.html" hreflang="fr" lang="fr" aria-label="Français : lire cette page en français">FR</a><b aria-current="true">EN</b></span>
+    <button type="button" class="contact-bouton" data-contact aria-haspopup="dialog">Contact us</button>
+  </nav>
+
+
+
+<header class="a6-hero">
+  <div class="a6-wrap">
+    <p class="a6-sur">The guides</p>
+    <h1>Manor<br>Lords</h1>
+    <p class="a6-devise">Clear, illustrated player guides in English, to help your village grow.</p>
+    
+    <form class="a6-rech" role="search" aria-label="Search for a guide" id="a6-rech">
+      <label for="a6-mot" class="cache">Search the guides for a word</label>
+      <input type="search" id="a6-mot" placeholder="Search the guides: winter, market, beer…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div class="a6-trouve" id="a6-trouve" role="status" aria-live="polite" hidden></div>
+    <p class="a6-boutons"><a class="a6-bt" href="guides.html">See the guides</a><a class="a6-bt a6-bt2" href="commencer.html">Where do I start?</a></p>
+    <p class="a6-note">Free · no account · no ads · version 0.8.117</p>
+  </div>
+</header>
+
+<main class="a6-wrap">
+  <nav class="a6-place" id="menu" aria-label="Site menu">
+    <a class="a6-carte a6-porte" href="commencer.html"><i class="ico" style="background-position:80% 0%" aria-hidden="true"></i><span><b>I'm new</b><span>Where to start, the 1st year and the 1st winter</span></span></a>
+    <a class="a6-carte a6-porte" href="#probleme"><i class="ico" style="background-position:0% 0%" aria-hidden="true"></i><span><b>I have a problem</b><span>One trouble, one answer, the right guide</span></span></a>
+    <a class="a6-carte a6-porte" href="guides.html"><i class="ico" style="background-position:100% 0%" aria-hidden="true"></i><span><b>All 46 guides</b><span>PDFs, by family, one topic at a time</span></span></a>
+    <a class="a6-carte a6-porte" href="cartes.html"><i class="ico" style="background-position:40% 33.333%" aria-hidden="true"></i><span><b>Maps</b><span>The game's 9 maps side by side</span></span></a>
+    <a class="a6-carte a6-porte" href="remonter-une-chaine.html"><i class="ico" style="background-position:20% 66.666%" aria-hidden="true"></i><span><b>Trace a chain</b><span>“I want 40 bread: what do I need?”</span></span></a>
+    <a class="a6-carte a6-porte" href="mon-village.html"><i class="ico" style="background-position:0% 66.666%" aria-hidden="true"></i><span><b>My village</b><span>What your families eat, drink and burn</span></span></a>
+    <a class="a6-carte a6-porte" href="tous-les-batiments.html"><i class="ico" style="background-position:60% 0%" aria-hidden="true"></i><span><b>All buildings</b><span>One sentence each, with the guide</span></span></a>
+    <a class="a6-carte a6-porte" href="calculs.html"><i class="ico" style="background-position:100% 33.333%" aria-hidden="true"></i><span><b>Calculators</b><span>Winter, the calendar, production chains</span></span></a>
+  </nav>
+
+  <section class="a6-sec" id="probleme" aria-labelledby="t-probleme">
+    <p class="a6-sur">When things go wrong</p>
+    <h2 id="t-probleme">I have a problem</h2>
+    <p class="a6-intro">Pick what's happening to you: we'll tell you what to do, and which guide to open.</p>
+    <div class="a6-pb">
+      <a class="a6-grave" href="#pb-faim">My village is starving</a> <a class="" href="#pb-bois">Winter is coming, not enough wood</a> <a class="" href="#pb-maisons">My houses won't level up</a> <a class="" href="#pb-approbation">Approval is dropping</a> <a class="a6-grave" href="#pb-pillards">Raiders are coming</a> <a class="a6-grave" href="#pb-feu">A fire has broken out</a> <a class="" href="#pb-materiaux">I'm short of materials</a> <a class="" href="#pb-debut">I'm new, where do I start?</a>
+    </div>
+    <div class="a6-reponses">
+      <p class="a6-indice">Click a problem: the answer appears here, with the guide that helps.</p>
+      <article class="pb-reponse pb-grave" id="pb-faim">
+        <img src="images/Guide-Manor-Lords-36-village-in-crisis-EN.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>My village is starving</h3>
+          <p>Pause and count what you'll be missing until spring: what your families eat, minus your stock. In winter, send workers hunting and lower the tax to delay departures.</p>
+          <p class="pb-guide">The guide that helps: <b>#36 · Game techniques: saving a village in crisis</b>, chapter “Food crisis”.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-36-village-in-crisis-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #36 (new tab)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-bois">
+        <img src="images/Guide-Manor-Lords-02-surviving-first-winter-EN.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Winter is coming, not enough wood</h3>
+          <p>Count burgage plots, not families: each burns 1 fuel a month, and 2 in December, January and February. From October to March, aim for plots × 9, plus a 20% margin (our advice).</p>
+          <p class="pb-guide">The guide that helps: <b>#2 · Getting through your first winter: the basics</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-02-surviving-first-winter-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #2 (new tab)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-maisons">
+        <img src="images/Guide-Manor-Lords-33-common-problems-EN.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>My houses won't level up</h3>
+          <p>Click the house: the red line is the missing need (water, fuel, clothing, drink…). You also need a free ox to bring the timber, and a free family to build.</p>
+          <p class="pb-guide">The guide that helps: <b>#33 · Common problems</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-33-common-problems-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #33 (new tab)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-approbation">
+        <img src="images/Guide-Manor-Lords-07-residents-houses-and-approval-EN.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Approval is dropping</h3>
+          <p>Check the tax first: above about 10% (a players' rule of thumb), approval may keep falling. Then change only one thing at a time, and wait one in-game month before the next.</p>
+          <p class="pb-guide">The guide that helps: <b>#7 · Residents, houses and approval</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-07-residents-houses-and-approval-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #7 (new tab)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse pb-grave" id="pb-pillards">
+        <img src="images/Guide-Manor-Lords-36-village-in-crisis-EN.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>Raiders are coming</h3>
+          <p>Pause as soon as they're spotted: rally your troops and let them rest before the fight. Stay close to home, with your spearmen grouped facing the enemy (players' advice).</p>
+          <p class="pb-guide">The guide that helps: <b>#36 · Game techniques: saving a village in crisis</b>, chapter “Raiders and bandits”.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-36-village-in-crisis-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #36 (new tab)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse pb-grave" id="pb-feu">
+        <img src="images/Guide-Manor-Lords-36-village-in-crisis-EN.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>A fire has broken out</h3>
+          <p>You can't put it out by hand: villagers run to the wells. Don't build next to it, keep empty plots to rehouse people, then repair the houses first.</p>
+          <p class="pb-guide">The guide that helps: <b>#36 · Game techniques: saving a village in crisis</b>, chapter “Fire”.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-36-village-in-crisis-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #36 (new tab)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-materiaux">
+        <img src="images/Guide-Manor-Lords-10-workshops-production-chains-EN.jpg" alt="" width="598" height="845" loading="lazy">
+        <div class="pb-texte">
+          <h3>I'm short of materials</h3>
+          <p>Trace the chain from the missing material back to its source: planks come from logs, tools from iron. Stop at the first dry link: that's the one to fix. Then check the material reaches the building site, by a connected road.</p>
+          <p class="pb-guide">The guide that helps: <b>#10 · Workshops: production chains</b>, chapter “The reading rule, right to left”. To go further: <a href="guide-33.html">#33 · Common problems</a>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-10-workshops-production-chains-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #10 (new tab)</span></a>
+        </div>
+      </article>
+      <article class="pb-reponse" id="pb-debut">
+        <img src="images/Guide-Manor-Lords-01-first-year-EN.jpg" alt="" width="620" height="877" loading="lazy">
+        <div class="pb-texte">
+          <h3>I'm new, where do I start?</h3>
+          <p>Start with guide 1: settings, location, then the first 13 moves, season by season. Then follow the <a href="commencer.html">recommended path</a>.</p>
+          <p class="pb-guide">The guide that helps: <b>#1 · Getting your first year off to a good start</b>.</p>
+          <a class="bouton" href="guides/Guide-Manor-Lords-01-first-year-EN.pdf?v=20261220en" target="_blank" rel="noopener">Read guide<span class="cache"> #1 (new tab)</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="a6-sec a6-apercu" id="commencer" aria-labelledby="t-commencer">
+    <p class="a6-sur">The recommended path</p>
+    <h2 id="t-commencer">Where do I start?</h2>
+    <p class="a6-intro">Follow the guides in this order, from your first launch to a thriving village.</p>
+    <ol class="a6-mini">
+      <li><span aria-hidden="true">1</span> Before you play</li>
+      <li><span aria-hidden="true">2</span> The first minutes</li>
+      <li><span aria-hidden="true">3</span> Spring and summer</li>
+      <li><span aria-hidden="true">4</span> Autumn and winter</li>
+      <li><span aria-hidden="true">5</span> Happy families</li>
+      <li><span aria-hidden="true">6</span>All year</li>
+      <li><span aria-hidden="true">7</span> When the village grows</li>
+      <li><span aria-hidden="true">8</span>Going further</li>
+    </ol>
+    <p class="a6-suite"><a class="a6-bt" href="commencer.html">See the 8-step path</a></p>
+  </section>
+
+  <section class="a6-sec" id="aussi" aria-labelledby="t-aussi">
+    <p class="a6-sur">Find your way</p>
+    <h2 id="t-aussi">Also on the site</h2>
+    <div class="a6-ref"><a class="a6-bt a6-bt2" href="dix-conseils.html">The 10 tips</a><a class="a6-bt a6-bt2" href="faq.html">FAQ</a><a class="a6-bt a6-bt2" href="bugs-connus.html">Known bugs</a><a class="a6-bt a6-bt2" href="outils-joueurs.html">Player tools</a><a class="a6-bt a6-bt2" href="#nouveau">What's new</a></div>
+  </section>
+
+  <section class="a6-sec" id="nouveau" aria-labelledby="t-nouveau">
+    <p class="a6-sur">Site journal</p>
+    <h2 id="t-nouveau">What's new?</h2>
+    <div class="a6-carte a6-journal" tabindex="0" role="region" aria-label="What's new: site news, newest first">
+      <ol class="fil-neuf">
+        <li><time datetime="2026-12-09">DECEMBER 9, 2026</time><p>Five new guides in the “Game techniques” series: #38, “Game techniques: saving walking time”, #39, “Game techniques: the garden that pays”, #40, “Game techniques: spreading your families by season”, #41, “Game techniques: winning with a small militia” and #42, “Game techniques: a well-stocked Marketplace”. All 46 guides in the series are now ready. Guide 37 has a new proofread version.</p></li>
+        <li><time datetime="2026-12-08">DECEMBER 8, 2026</time><p>New guide: #37, “Game techniques: getting rich fast”. Guide 31, “Every building, one profile at a time”, has a new proofread version.</p></li>
+        <li><time datetime="2026-12-07">DECEMBER 7, 2026</time><p>Two new guides: #27, “Conquest: managing several regions”, and #30, “Battles: tactics and terrain”. The “Growing your domain” and “War” families are now complete.</p></li>
+        <li><time datetime="2026-12-07">DECEMBER 7, 2026</time><p>Two new guides: #24, “The manor: taxes and influence”, and #25, “The manor: the castle and defending the domain”.</p></li>
+        <li><time datetime="2026-12-07">DECEMBER 7, 2026</time><p>Guide 4, “The 15 beginner mistakes”, has been redone: 21 pages, in the order of your game. Guides 2 and 22 have new proofread versions.</p></li>
+        <li><time datetime="2026-12-07">DECEMBER 7, 2026</time><p>Six new guides: #11, “Workshops: artisans and backyard trades”; #13, “Laying out your village: plots, roads and market”; #15, “Fires, drought, disease and public order”; #23, “Development and perks”; #28, “The army: militia, weapons and mercenaries”; and #29, “Bandits”. The army and the bandits finally have their guides.</p></li>
+        <li><time datetime="2026-12-07">DECEMBER 7, 2026</time><p>Guides 22 and 31 corrected: the Origins (names and effects) now follow the game.</p></li>
+        <li><time datetime="2026-12-05">DECEMBER 5, 2026</time><p>Three new guides: #18, “Livestock: the basics”, to choose and feed your animals; #19, “Oxen, horses and transport”, to keep your building sites moving; #20, “The forest, sector by sector”, to cut without emptying your forest.</p></li>
+        <li><time datetime="2026-12-05">DECEMBER 5, 2026</time><p>New guide: #21, “Mines, stone, clay, iron and salt”, to know where to dig, what to extract and what it earns you.</p></li>
+        <li><time datetime="2026-12-05">DECEMBER 5, 2026</time><p>Guides 46, 6 and 9 corrected: according to Update 5, each starting region gets iron or salt, not both. Check in your own game.</p></li>
+        <li><time datetime="2026-12-05">DECEMBER 5, 2026</time><p>New guide: #46, “Resources”, your village compass: what is vital, where it comes from and what to deal with first.</p></li>
+        <li><time datetime="2026-12-05">DECEMBER 5, 2026</time><p>Guides 3, 6 and 9 corrected: old region names are now flagged.</p></li>
+        <li><time datetime="2026-12-04">DECEMBER 4, 2026</time><p>Seven new guides: the four references (#31 “Every building, one profile at a time”, #32 “Strategies and sample games”, #33 “Common problems”, #34 “Controls”), then #43 “Five ways to start”, #44 “The updates, explained” and #45 “Technical problems”.</p></li>
+        <li><time datetime="2026-12-03">DECEMBER 3, 2026</time><p>New guide: #17, “Vegetable gardens, orchards and apiaries”, to choose which backyard to build, where to draw it and who works there.</p></li>
+        <li><time datetime="2026-12-03">DECEMBER 3, 2026</time><p>New guide: #22, “Trade and money”, to know where to put the trading post, what to sell, what to buy and where the village's and the lord's money comes from.</p></li>
+        <li><time datetime="2026-12-03">DECEMBER 3, 2026</time><p>New guide: #9, “Food: fishing, hunting and foraging”, to know where to place each building, how many families to assign and how to get through winter.</p></li>
+        <li><time datetime="2026-12-02">DECEMBER 2, 2026</time><p>New guide: #36, “Saving a village in crisis”, to know what to do first against famine, cold, fire, raiders or an empty purse.</p></li>
+        <li><time datetime="2026-12-02">DECEMBER 2, 2026</time><p>New site: light the fire at the foot of the tree, pick your guide from the menu or search for it by a word.</p></li>
+        <li><time datetime="2026-12-02">DECEMBER 2, 2026</time><p>Guide 2: complete new version. “Getting through your first winter: the basics” goes from 18 to 31 pages.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>Two new guides: #8, “Food: meals and drinks”, and #14, “Placing your marketplace, wells and storehouses”.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>New guide: #7, “Residents, houses and approval”, to house your families and keep them happy.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>New covers for all the guides.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>Two new guides: #16, “Farming”, for fields, seeds and fertility, and #26, “Conquest”, for taking a territory.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>Guide 35: complete new version. “Game techniques” goes from 8 to 31 pages, with a new cover.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>Guide 6: complete new version. “Choosing your game” goes from 12 to 33 pages, with a new cover.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>Guide 3: complete new version. “Getting through your first winter: on the Challenging setting” goes from 12 to 34 pages, with a new cover.</p></li>
+        <li><time datetime="2026-12-01">DECEMBER 1<sup style="text-transform:none"></sup>, 2026</time><p>Three new guides: #3, “Getting through your first winter: on the Challenging setting”, for games that start in the snow, #6, “Choosing your game”, to make the right choices before the first house, and #12, “Making a workshop as efficient as possible”, to produce more with the same families.</p></li>
+        <li><time datetime="2026-11-30">NOVEMBER 30, 2026</time><p>The series grows to 42 guides, with new numbers and clearer titles. The guides ready now are #1, 2, 4, 5 and 35.</p></li>
+        <li><time datetime="2026-11-27">NOVEMBER 27, 2026</time><p>New “Where do I start?” path: the guides in the recommended order.</p></li>
+        <li><time datetime="2026-11-27">NOVEMBER 27, 2026</time><p>Each guide now has two buttons: “Read online” to leaf through it right away, “Download” to keep it.</p></li>
+        <li><time datetime="2026-11-27">NOVEMBER 27, 2026</time><p>The site opens its doors, with 5 PDF guides: the 4 guides to get started, and the guide on game techniques. The full series list can be downloaded.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="a6-sec a6-apercu" id="guides" aria-labelledby="t-guides">
+    <p class="a6-sur">46 PDF guides</p>
+    <h2 id="t-guides">All the guides at a glance</h2>
+    <div class="a6-familles">
+      <a href="guides.html#debuter"><span aria-hidden="true">🌱 </span>Getting started <small>7</small></a> <a href="guides.html#village"><span aria-hidden="true"> 🏠 </span>Village life <small>9</small></a> <a href="guides.html#terre"><span aria-hidden="true"> 🌾 </span>Land and resources <small>7</small></a> <a href="guides.html#domaine"><span aria-hidden="true"> 💰 </span>Growing your domain <small>6</small></a> <a href="guides.html#guerre"><span aria-hidden="true"> ⚔️ </span>War <small>3</small></a> <a href="guides.html#references"><span aria-hidden="true"> 📚 </span>References <small>6</small></a> <a href="guides.html#techniques"><span aria-hidden="true"> 🎯 </span>Game techniques <small>8</small></a>
+    </div>
+    <p class="a6-suite"><a class="a6-bt" href="guides.html">See all 46 guides</a></p>
+    <div class="a6-tab" hidden>
+      <div id="debuter"><h3><span aria-hidden="true">🌱</span> Getting started</h3>
+        <a href="guide-01.html" data-texte="1 getting your first year off to a good start from your first five families to surviving your first winter: what to do, in what order, and why. spring summer autumn winter beginner getting started" title="From your first five families to surviving your first winter: what to do, in what order, and why."><b>1</b>Getting your first year off to a good start</a>
+        <a href="guide-02.html" data-texte="2 getting through your first winter: the basics staying warm, eating and losing no one: what to prepare, how much, and when. heating supplies houses emergencies beginner getting started" title="Staying warm, eating and losing no one: what to prepare, how much, and when."><b>2</b>Getting through your first winter: the basics</a>
+        <a href="guide-03.html" data-texte="3 getting through your first winter: on the challenging setting the game starts in the snow: what to do first, and how to reach spring. the map the first moves holding on the raiders intermediate getting started" title="The game starts in the snow: what to do first, and how to reach spring."><b>3</b>Getting through your first winter: on the Challenging setting</a>
+        <a href="guide-04.html" data-texte="4 the 15 beginner mistakes see them coming before you click, in the order of your game, and fix them when they are already made. spring winter second year lord beginner getting started" title="See them coming before you click, in the order of your game, and fix them when they are already made."><b>4</b>The 15 beginner mistakes</a>
+        <a href="guide-05.html" data-texte="5 understanding the game and the screen for anyone opening manor lords for the first time: what to look at, where to click, which keys. the game the screen the keys the settings beginner getting started" title="For anyone opening Manor Lords for the first time: what to look at, where to click, which keys."><b>5</b>Understanding the game and the screen</a>
+        <a href="guide-06.html" data-texte="6 choosing your game: settings, map, location, origin the right choices to make before placing the first house. settings the map the location the origin beginner getting started" title="The right choices to make before placing the first house."><b>6</b>Choosing your game: settings, map, location, origin</a>
+        <a href="guide-43.html" data-texte="43 five ways to start five ways to choose your village's first engine: wood, stocks, wild food, gardens or trade. wood stocks hunting gardens trade beginner getting started" title="Five ways to choose your village's first engine: wood, stocks, wild food, gardens or trade."><b>43</b>Five ways to start</a>
+      </div>
+      <div id="village"><h3><span aria-hidden="true">🏠</span> Village life</h3>
+        <a href="guide-07.html" data-texte="7 residents, houses and approval house them, keep them happy, help them grow: all you need to know about your families. families houses approval taxes beginner village life" title="House them, keep them happy, help them grow: all you need to know about your families."><b>7</b>Residents, houses and approval</a>
+        <a href="guide-08.html" data-texte="8 food: meals and drinks feeding your village all year round: supplies, variety, ale, cider and mead. meals supplies drinks the tavern beginner village life" title="Feeding your village all year round: supplies, variety, ale, cider and mead."><b>8</b>Food: meals and drinks</a>
+        <a href="guide-09.html" data-texte="9 food: fishing, hunting and foraging where to place each building, how many families, what reserve to set, and why foraging stops in winter. foraging hunting fishing reserves beginner village life" title="Where to place each building, how many families, what reserve to set, and why foraging stops in winter."><b>9</b>Food: fishing, hunting and foraging</a>
+        <a href="guide-10.html" data-texte="10 workshops: production chains what goes in, what comes out, what you need first: trace the chain back, find the link that is blocking. iron wool ale fire intermediate village life" title="What goes in, what comes out, what you need first: trace the chain back, find the link that is blocking."><b>10</b>Workshops: production chains</a>
+        <a href="guide-11.html" data-texte="11 workshops: artisans and backyard trades tailor, cobbler, blacksmith, brewer… choose, set up and place your backyard workshops. tailor brewer blacksmith burgage plot intermediate village life" title="Tailor, cobbler, blacksmith, brewer… Choose, set up and place your backyard workshops."><b>11</b>Workshops: artisans and backyard trades</a>
+        <a href="guide-12.html" data-texte="12 workshops: making a workshop as efficient as possible produce more with the same families: measure, calculate, place, set up. measure place supply set up intermediate village life" title="Produce more with the same families: measure, calculate, place, set up."><b>12</b>Workshops: making a workshop as efficient as possible</a>
+        <a href="guide-13.html" data-texte="13 laying out your village: plots, roads and market drawing your plots, your roads and your marketplace, with no regrets. plots roads market plan beginner village life" title="Drawing your plots, your roads and your marketplace, with no regrets."><b>13</b>Laying out your village: plots, roads and market</a>
+        <a href="guide-14.html" data-texte="14 placing your marketplace, wells and storehouses a village center that works: goods arrive, families help themselves. the marketplace the granary the storehouse wells intermediate village life" title="A village center that works: goods arrive, families help themselves."><b>14</b>Placing your marketplace, wells and storehouses</a>
+        <a href="guide-15.html" data-texte="15 fires, drought, disease and public order four dangers that strike a village that is running well: understanding them, preventing them, repairing the damage. fire drought disease order beginner village life" title="Four dangers that strike a village that is running well: understanding them, preventing them, repairing the damage."><b>15</b>Fires, drought, disease and public order</a>
+      </div>
+      <div id="terre"><h3><span aria-hidden="true">🌾</span> Land and resources</h3>
+        <a href="guide-16.html" data-texte="16 farming: fields, seeds, fertility, dung seeds, the farmhouse, fields, dung, vegetable gardens and orchards. sow harvest fertilize orchards intermediate land and resources" title="What to sow, where and when, and how to keep the soil fertile with manure."><b>16</b>Farming: fields, seeds, fertility, dung</a>
+        <a href="guide-17.html" data-texte="17 vegetable gardens, orchards and apiaries vegetables, fruit and honey: which backyard to place, where to draw it and who works it. the vegetable garden the orchard the apiary the zeidler intermediate land and resources" title="Vegetables, fruit and honey: which backyard to place, where to draw it and who works it."><b>17</b>Vegetable gardens, orchards and apiaries</a>
+        <a href="guide-18.html" data-texte="18 livestock: the basics which animals to raise, where to house them, and how to feed them until spring. milk wool feed winter beginner land and resources" title="Which animals to raise, where to house them, and how to feed them until spring."><b>18</b>Livestock: the basics</a>
+        <a href="guide-19.html" data-texte="19 oxen, horses and transport who hauls the wood, who guides the oxen, and how to keep your construction sites moving. oxen horses carts construction sites intermediate land and resources" title="Who hauls the wood, who guides the oxen, and how to keep your construction sites moving."><b>19</b>Oxen, horses and transport</a>
+        <a href="guide-20.html" data-texte="20 the forest, sector by sector where to cut, where to let it grow back, and how to make your forest last. cut replant planks heat intermediate land and resources" title="Where to cut, where to let it grow back, and how to make your forest last."><b>20</b>The forest, sector by sector</a>
+        <a href="guide-21.html" data-texte="21 mines, stone, clay, iron and salt what the ground hides: where to dig, what to extract, and what it brings you. stone clay iron salt intermediate land and resources" title="What the ground hides: where to dig, what to extract, and what it brings you."><b>21</b>Mines, stone, clay, iron and salt</a>
+        <a href="guide-46.html" data-texte="46 resources the village compass: what is vital, where it comes from, and in what order to deal with it. eat keep warm build dig beginner land and resources" title="The village compass: what is vital, where it comes from, and in what order to deal with it."><b>46</b>Resources</a>
+      </div>
+      <div id="domaine"><h3><span aria-hidden="true">💰</span> Growing your domain</h3>
+        <a href="guide-22.html" data-texte="22 trade and money where to put the trading post, what to sell, what to buy, and where the village's money and the lord's money come from. the trading post routes surplus the treasury intermediate growing your domain" title="Where to put the Trading Post, what to sell, what to buy, and where the village's money and the lord's money come from."><b>22</b>Trade and money</a>
+        <a href="guide-23.html" data-texte="23 development and perks origins, rural foundations, upgrades: choose your perks and redo your numbers. origins foundations upgrades calculations intermediate growing your domain" title="Origins, Rural Foundations, upgrades: choose your perks and redo your numbers."><b>23</b>Development and perks</a>
+        <a href="guide-24.html" data-texte="24 the manor: taxes and influence build your manor, set the tax without emptying the village, and earn the influence that opens new regions. manor taxes influence treasury intermediate growing your domain" title="Build your Manor, set the tax without emptying the village, and earn the Influence that opens new regions."><b>24</b>The manor: taxes and influence</a>
+        <a href="guide-25.html" data-texte="25 the manor: the castle and defending the domain design your castle piece by piece, move from wood to stone, and use it against raiders. castle wood and stone walls raiders intermediate growing your domain" title="Design your castle piece by piece, move from wood to stone, and use it against raiders."><b>25</b>The manor: the castle and defending the domain</a>
+        <a href="guide-26.html" data-texte="26 conquest: taking a territory taking a territory: earn influence, claim, fight and hold. influence claim fight hold advanced growing your domain" title="Gain influence, claim, fight and hold."><b>26</b>Conquest: taking a territory</a>
+        <a href="guide-27.html" data-texte="27 conquest: managing several regions the settlers camp, the trading post between your regions, defense: keeping several villages alive. settlers trade roles defense advanced growing your domain" title="The Settlers Camp, the Trading Post between your regions, defense: keeping several villages alive."><b>27</b>Conquest: managing several regions</a>
+      </div>
+      <div id="guerre"><h3><span aria-hidden="true">⚔️</span> War</h3>
+        <a href="guide-28.html" data-texte="28 the army: militia, weapons and mercenaries raise, arm, pay and command: what is confirmed in 0.8.117, and what dates from 2024. militia retinue mercenaries combat intermediate war" title="Raise, arm, pay and command: what is confirmed in 0.8.117, and what dates from 2024."><b>28</b>The army: militia, weapons and mercenaries</a>
+        <a href="guide-29.html" data-texte="29 bandits the camps you go after, the raiders who come to you: get ready, defend yourself, take the loot. camps raiders loot defense beginner war" title="The camps you go after, the raiders who come to you: get ready, defend yourself, take the loot."><b>29</b>Bandits</a>
+        <a href="guide-30.html" data-texte="30 battles: tactics and terrain the challenge, the slope, the spears and the ranged troops: what is confirmed, what comes from players. challenge terrain stances ranged troops advanced war" title="The Challenge, the slope, the spears and the ranged troops: what is confirmed, what comes from players."><b>30</b>Battles: tactics and terrain</a>
+      </div>
+      <div id="references"><h3><span aria-hidden="true">📚</span> References</h3>
+        <a href="guide-31.html" data-texte="31 every building, one profile at a time wood, food, trade, manor: the role, the slots and the traps of each building, with what's new in major update 8 and version 0.8.117. gathering farming industry the manor intermediate references" title="Wood, food, trade, manor: the role, the slots and the traps of each building, with what's new in Major Update 8 and version 0.8.117."><b>31</b>Every building, one profile at a time</a>
+        <a href="guide-32.html" data-texte="32 strategies and sample games eight sample games for eight ways to play: pick a goal and an engine, and know when to change your plan. food trade defense conquest advanced references" title="Eight sample games for eight ways to play: pick a goal and an engine, and know when to change your plan."><b>32</b>Strategies and sample games</a>
+        <a href="guide-33.html" data-texte="33 common problems if you see this, do that: find your breakdown, check the causes in order, apply the right fix. hunger cold construction sites workshops beginner references" title="If you see this, do that: find your breakdown, check the causes in order, apply the right fix."><b>33</b>Common problems</a>
+        <a href="guide-34.html" data-texte="34 controls keyboard, mouse, azerty: the keys that matter, and, optionally, thumb buttons, a keypad or a mouse with a side plate. the keyboard the mouse azerty the options beginner references" title="Keyboard, mouse, AZERTY: the keys that matter, and, optionally, thumb buttons, a keypad or a mouse with a side plate."><b>34</b>Controls</a>
+        <a href="guide-44.html" data-texte="44 the updates, explained the game's history, version by version, in plain english: what changed, when, and which guide to reread. the timeline what's new fixes guides to reread intermediate references" title="The game's history, version by version, in plain English: what changed, when, and which guide to reread."><b>44</b>The updates, explained</a>
+        <a href="guide-45.html" data-texte="45 technical problems installing, launching, no crashes, no overheating: try things in this order, one at a time. installing launching overheating bugs beginner references" title="Installing, launching, no crashes, no overheating: try things in this order, one at a time."><b>45</b>Technical problems</a>
+      </div>
+      <div id="techniques"><h3><span aria-hidden="true">🎯</span> Game techniques</h3>
+        <a href="guide-35.html" data-texte="35 game techniques: tips and tricks the moves that make the difference: lasting two years, building smart, trading, defending. getting started building trading defending intermediate game techniques" title="The moves that make the difference: lasting two years, building smart, trading, defending."><b>35</b>Game techniques: tips and tricks</a>
+        <a href="guide-36.html" data-texte="36 game techniques: saving a village in crisis famine, cold, fire, raiders, money: what to do first, and in what order. pause food wood defense intermediate game techniques" title="Famine, cold, fire, raiders, money: what to do first, and in what order."><b>36</b>Game techniques: saving a village in crisis</a>
+        <a href="guide-37.html" data-texte="37 game techniques: getting rich fast two goods, horses, few purchases: filling the village's wealth and the treasury, without waiting. sell early set things right big plays treasury intermediate game techniques" title="Two goods, horses, few purchases: filling the village's wealth and the Treasury, without waiting."><b>37</b>Game techniques: getting rich fast</a>
+        <a href="guide-38.html" data-texte="38 game techniques: saving walking time straight roads, stocks close by: fewer steps for every family, more work done. roads marketplace oxen fields intermediate game techniques" title="Straight roads, stocks close by: fewer steps for every family, more work done."><b>38</b>Game techniques: saving walking time</a>
+        <a href="guide-39.html" data-texte="39 game techniques: the garden that pays vegetable garden, orchard, chickens, apiaries, herbs: what pays, when to sow it, how not to get it wrong. vegetable garden orchard animals apiaries beginner game techniques" title="Vegetable garden, orchard, chickens, apiaries, herbs: what pays, when to sow it, how not to get it wrong."><b>39</b>Game techniques: the garden that pays</a>
+        <a href="guide-40.html" data-texte="40 game techniques: spreading your families by season one family, one job, one season: who does what in spring, summer, autumn and winter. spring summer autumn winter advanced game techniques" title="One family, one job, one season: who does what in spring, summer, autumn and winter."><b>40</b>Game techniques: spreading your families by season</a>
+        <a href="guide-41.html" data-texte="41 game techniques: winning with a small militia the terrain, the flank, patience: doing a lot with few men. spearmen archers slope camps advanced game techniques" title="The terrain, the flank, patience: doing a lot with few men."><b>41</b>Game techniques: winning with a small militia</a>
+        <a href="guide-42.html" data-texte="42 game techniques: a well-stocked marketplace full stalls, happy houses: what fills the marketplace and what it gets you. stalls food fuel approval intermediate game techniques" title="Full stalls, happy houses: what fills the Marketplace and what it gets you."><b>42</b>Game techniques: a well-stocked Marketplace</a>
+      </div>
+    </div>
+  </section>
+
+  <figure class="a6-sec a6-bandeau"><img src="../images/bandeau-idees.jpg" alt="" width="2000" height="667" loading="lazy" decoding="async"></figure>
+
+  <section class="idees" id="idees" aria-labelledby="t-idees">
+    <div class="idees-texte">
+      <p class="petit-titre">THE IDEA BOX</p>
+      <h2 id="t-idees"><span class="emoji" aria-hidden="true">💡</span> Share your ideas</h2>
+      <p>A missing guide, a mistake you spotted, a tip to share? Write it here: every idea is read.</p>
+      <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> We don't ask for your email address. Your idea is only used to improve the guides.</p>
+    </div>
+    
+    <form class="fiche" id="fiche-idee" action="https://formspree.io/f/A-RELIER" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="New idea for the Manor Lords guides">
+      <div class="piege" aria-hidden="true">
+        <label for="site-web">Do not fill in this field</label>
+        <input type="text" id="site-web" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+      <label for="pseudo">Your nickname <span class="facultatif">(optional)</span></label>
+      <input type="text" id="pseudo" name="pseudo" maxlength="40" autocomplete="nickname" placeholder="For example: Lord of Bohemia">
+      <label for="idee">Your idea</label>
+      <textarea id="idee" name="idee" required minlength="5" maxlength="2000" rows="5" placeholder="Write your idea, your question or the mistake you spotted…"></textarea>
+      <button class="bouton" type="submit">Send</button>
+      <p class="message" id="message-fiche" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div class="a6-bas">
+    <section class="panneau apropos" id="apropos" aria-labelledby="t-apropos">
+      <div class="sceau"><img src="../images/icone-180.png" alt="" width="180" height="180"></div>
+      <p class="petit-titre">ABOUT</p>
+      <h2 id="t-apropos">Hitmano</h2>
+      <blockquote>A passionate Manor Lords player, I write the guides I wish I'd had when I started. Every guide cites its sources and says what the game doesn't publish. Every guide states the game version it was written for.</blockquote>
+      <p class="signe">— HITMANO</p>
+      <p class="apropos-compteur">We count visits, without cookies and without knowing who you are.</p>
+    </section>
+    <section class="panneau" id="ailleurs" aria-labelledby="t-ailleurs">
+      <p class="petit-titre">ELSEWHERE</p>
+      <h2 id="t-ailleurs">Find the guides elsewhere</h2>
+      <ul class="ailleurs">
+        <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 26c1-4 4-6 8-6s7 2 8 6M15 26c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <div><b>Join the Facebook group</b><span>Ask your questions, show your village and discover new guides as soon as they're out.</span><br><span class="bientot-lien">Link coming soon</span></div></li>
+        <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8v18" stroke="currentColor" stroke-width="2"/></svg></span>
+          <div><b>Read the guide on Steam</b><span>The guide grows chapter by chapter, right inside the game's Steam community.</span><br><span class="bientot-lien">Link coming soon</span></div></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<dialog class="contact" id="contact" aria-labelledby="t-contact">
+  <form method="dialog" class="contact-fermer-zone"><button class="contact-fermer" aria-label="Close">×</button></form>
+  <p class="petit-titre">CONTACT US</p>
+  <h2 id="t-contact">How would you like to write to us?</h2>
+  <ul class="contact-choix ct-lanternes">
+    <li><svg class="ct-lanterne" viewBox="0 0 60 70" aria-hidden="true"><path d="M2 6h34M36 6v8" fill="none" stroke="#b6852f" stroke-width="2.4" stroke-linecap="round"/><path d="M8 6c0 8 8 12 16 8" fill="none" stroke="#b6852f" stroke-width="1.6"/><circle cx="36" cy="18" r="3" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M27 27h18l-3-6H30z" fill="#8a6428"/><rect x="28" y="27" width="16" height="24" rx="2" fill="rgba(241,198,107,.22)" stroke="#d9ab52" stroke-width="1.6"/><path d="M36 33c2 3 3.4 4.4 3.4 7a3.4 3.4 0 0 1-6.8 0c0-2.4 1.4-4 3.4-7z" fill="#F1C66B"/><path d="M27 51h18v4H27z" fill="#8a6428"/></svg><a href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg class="ct-picto" viewBox="0 0 64 52" aria-hidden="true"><path d="M6 6h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 8v-8H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M46 18h12a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-3v7l-8-7H32a4 4 0 0 1-4-4v-2"/><circle cx="14" cy="18" r="1.6"/><circle cx="22" cy="18" r="1.6"/><circle cx="30" cy="18" r="1.6"/></svg><b>Chat on Discord</b><span>Ask players and Hitmano your questions, show your village.</span><em class="ct-bouton" aria-hidden="true">Join the Discord</em><span class="cache"> (opens in a new tab)</span></a></li>
+    <li><svg class="ct-lanterne" viewBox="0 0 60 70" aria-hidden="true"><path d="M2 6h34M36 6v8" fill="none" stroke="#b6852f" stroke-width="2.4" stroke-linecap="round"/><path d="M8 6c0 8 8 12 16 8" fill="none" stroke="#b6852f" stroke-width="1.6"/><circle cx="36" cy="18" r="3" fill="none" stroke="#d9ab52" stroke-width="1.6"/><path d="M27 27h18l-3-6H30z" fill="#8a6428"/><rect x="28" y="27" width="16" height="24" rx="2" fill="rgba(241,198,107,.22)" stroke="#d9ab52" stroke-width="1.6"/><path d="M36 33c2 3 3.4 4.4 3.4 7a3.4 3.4 0 0 1-6.8 0c0-2.4 1.4-4 3.4-7z" fill="#F1C66B"/><path d="M27 51h18v4H27z" fill="#8a6428"/></svg><a href="#idees" data-contact-fermer><svg class="ct-picto" viewBox="0 0 64 52" aria-hidden="true"><path d="M32 14c-7-5-16-6-26-4v32c10-2 19-1 26 4 7-5 16-6 26-4V10c-10-2-19-1-26 4z"/><path d="M32 14v32"/><path d="M12 20h12M12 27h12M40 20h12M40 27h12"/></svg><b>Report a mistake or suggest an idea</b><span>The idea box, at the bottom of this page. No email address needed.</span><em class="ct-bouton" aria-hidden="true">Open the idea box</em></a></li>
+  </ul>
+  <div class="ct-avant">
+    <h3>Before you write</h3>
+    <details><summary>Are the guides free?</summary><p>Yes. All the guides are free, with no account and no ads.</p></details>
+    <details><summary>Can I report a mistake in a guide?</summary><p>Yes, and thank you! Write the guide number and page in the idea box, or on Discord.</p></details>
+    <details><summary>How do I download a guide as a PDF?</summary><p>Under each guide, the “Download” button saves the PDF file. “Read online” opens it without saving it.</p></details>
+  </div>
+  <div class="ct-feu" aria-hidden="true"><svg viewBox="0 0 120 150"><defs><radialGradient id="ct-halo" cx="50%" cy="72%" r="50%"><stop offset="0" stop-color="#F1C66B" stop-opacity=".55"/><stop offset=".45" stop-color="#E8873A" stop-opacity=".18"/><stop offset="1" stop-color="#E8873A" stop-opacity="0"/></radialGradient><linearGradient id="ct-flamme" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8873A"/><stop offset=".6" stop-color="#F1C66B"/><stop offset="1" stop-color="#FFF3DC"/></linearGradient></defs>
+        <ellipse class="ct-lueur" cx="60" cy="108" rx="60" ry="42" fill="url(#ct-halo)"/>
+        <path class="ct-flamme" d="M60 22c10 18 26 30 26 54 0 17-12 30-26 30S34 93 34 76c0-12 6-19 11-27 2 8 5 12 9 14-3-14 0-28 6-41z" fill="url(#ct-flamme)"/>
+        <path d="M60 62c6 9 12 15 12 25a12 12 0 0 1-24 0c0-8 6-14 12-25z" fill="#FFF3DC" opacity=".75"/>
+        <path d="M24 122l72-14M96 122l-72-14" stroke="#7a5326" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#3a2a1f"><ellipse cx="22" cy="128" rx="10" ry="6"/><ellipse cx="44" cy="133" rx="11" ry="6"/><ellipse cx="72" cy="133" rx="11" ry="6"/><ellipse cx="97" cy="128" rx="10" ry="6"/></g></svg></div>
+</dialog>
+
+<footer>
+  <div class="pied">
+    <div>
+      <a class="marque" href="#haut"><img src="../images/icone-32.png" alt="" width="32" height="32">MANOR LORDS GUIDES</a>
+      <p>Free player guides, in English, written by Hitmano. Read on screen or print.</p>
+      <a class="bouton-discord dc-bas" href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg>Join the players' Discord<span class="cache"> (opens in a new tab)</span></a>
+    </div>
+    <div>
+      <h2>Get started</h2>
+      <ul>
+        <li><a href="commencer.html">Where do I start?</a></li>
+        <li><a href="guide-01.html">The first year</a></li>
+        <li><a href="guide-02.html">The first winter</a></li>
+        <li><a href="guide-04.html">The 15 mistakes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Families</h2>
+      <ul>
+        <li><a href="guides.html#debuter">Getting started</a></li>
+        <li><a href="guides.html#terre">Land</a></li>
+        <li><a href="guides.html#domaine">The domain</a></li>
+        <li><a href="guides.html#techniques">Techniques</a></li>
+        <li><a href="#idees">Share your ideas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mentions">
+    <p class="sources">The information comes from the sources cited in each guide. Presentation, layout, diagrams and cover ideas: Hitmano; the covers are drawn with ChatGPT.</p>
+    <p class="mention">Unofficial player guides. Manor Lords is a game by Slavic Magic, published by Hooded Horse.</p>
+    <p>These guides are not affiliated with Slavic Magic or Hooded Horse. Game images remain the property of their authors; each image is credited in the guides.</p>
+    <p>© 2026 Hitmano · free guides · up to date for version 0.8.117</p>
+  </div>
+</footer>
+
+<script>
+/* Boîte à idées : envoi par le service relié. Tant que l’adresse contient A-RELIER, rien ne part. */
+(function(){
+  var f=document.getElementById("fiche-idee"), m=document.getElementById("message-fiche");
+  if(!f) return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(f.action.indexOf("A-RELIER")!==-1){ m.textContent="La boîte à idées n’est pas encore ouverte. Reviens bientôt !"; return; }
+    if(f.querySelector("[name=_gotcha]").value){ return; }
+    var b=f.querySelector("button"); b.disabled=true; m.textContent="Sending…";
+    fetch(f.action,{method:"POST",body:new FormData(f),headers:{"Accept":"application/json"}})
+      .then(function(r){ if(!r.ok) throw 0; f.reset(); m.textContent="Merci ! Ton idée est bien arrivée."; })
+      .catch(function(){ m.textContent="Sending failed. Try again a little later."; })
+      .then(function(){ b.disabled=false; });
+  });
+})();
+</script>
+<script src="../compteur.js" defer></script>
+<script src="accueil.js?v=20261220en" defer></script>
+</body>
+</html>

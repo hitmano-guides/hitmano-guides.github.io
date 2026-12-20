@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manor Lords Calculators · by Hitmano</title>
+<meta name="description" content="Three free calculators in English for Manor Lords: surviving winter, the month-by-month calendar, tracing a production chain.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/icone-32.png">
+<link rel="apple-touch-icon" href="../images/icone-180.png">
+<link rel="preload" href="../polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../calculs.css">
+
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="../ajouts-v6.css?v=1">
+
+<link rel="stylesheet" href="../barre.css?v=1">
+<link rel="stylesheet" href="../style-maquettes.css?v=1">
+<link rel="stylesheet" href="../langue.css?v=3">
+<link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/calculs.html">
+<link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/calculs.html">
+</head>
+<body data-style="maquettes" data-jeu="manor-lords">
+
+<a class="aller" href="#calculettes">Go to the calculators</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <nav class="barre" aria-label="Main navigation">
+    <a class="marque" href="index.html"><img src="../images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <ul class="menu">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="index.html#menu">MENU</a></li>
+      <li><a href="commencer.html">GET STARTED</a></li>
+      <li><a href="guides.html">THE GUIDES</a></li>
+      <li><a href="index.html#nouveau">WHAT'S NEW</a></li>
+      <li><a href="cartes.html">MAPS</a></li>
+      <li><a href="calculs.html" aria-current="page">CALCULATORS</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span> SHARE YOUR IDEAS</a></li>
+    </ul>
+    <span class="langue" role="group" aria-label="Language"><a href="../calculs.html" hreflang="fr" lang="fr" aria-label="Français : lire cette page en français">FR</a><b aria-current="true">EN</b></span>
+    <a class="contact-bouton" href="index.html#contact">Contact us</a>
+  </nav>
+
+
+<header class="c-haut">
+
+<figure class="v6-entete vraie"><img src="../images/entete-calculs.jpg" alt="" width="2000" height="667" decoding="async"></figure>
+
+  <div class="c-titre">
+    <p class="surtitre">CALCULATORS</p>
+    <h1>Do your sums</h1>
+    <p class="devise">Three small tools to prepare for winter, follow the seasons and trace a production chain. Everything is calculated here, on your computer: nothing is sent.</p>
+    <p class="c-version" id="c-version">Figures for game version <b>0.8.117</b>.</p>
+    <ul class="c-sommaire" aria-label="Calculators">
+      <li><a href="#hiver">Surviving winter</a></li>
+      <li><a href="#calendrier">The calendar</a></li>
+      <li><a href="#chaine">Trace a chain</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="calculettes">
+
+  
+  <section class="panneau c-outil" id="hiver" aria-labelledby="t-hiver">
+    <p class="petit-titre">CALCULATOR 1</p>
+    <h2 id="t-hiver">Surviving winter</h2>
+    <p>How much firewood and food should you set aside?</p>
+    <form class="c-champs" id="f-hiver" novalidate>
+      <label><span>Number of burgage plots (houses)</span><input type="number" id="h-parcelles" inputmode="numeric" min="0" max="100000" step="1" value="12"></label>
+      <label><span>Number of families</span><input type="number" id="h-familles" inputmode="numeric" min="0" max="100000" step="1" value="12"></label>
+      <label><span>I'm stocking up from the 1<sup>st</sup> of</span><select id="h-depart"></select></label>
+      <label class="c-case-a-cocher"><input type="checkbox" id="h-charbon"><span>I have a charcoal kiln</span></label>
+    </form>
+    <details class="c-plus" id="d-hiver">
+      <summary>More details <small>(optional)</small></summary>
+      <div class="c-champs">
+        <label><span>Workshops that burn fuel <small>(malthouse, smithy, bloomery, clay furnace…)</small></span><input type="number" id="h-ateliers" inputmode="numeric" min="0" max="100000" step="1" placeholder="0"></label>
+        <label><span>Fuel already in stock</span><input type="number" id="h-stock-comb" inputmode="numeric" min="0" max="10000000" step="1" placeholder="0"></label>
+        <label><span>Food already in stock</span><input type="number" id="h-stock-nour" inputmode="numeric" min="0" max="10000000" step="1" placeholder="0"></label>
+        <label><span>Families at level 2 or higher <small>(clothing, ale)</small></span><input type="number" id="h-niv2" inputmode="numeric" min="0" max="100000" step="1" placeholder="0"></label>
+        <label><span>Of which level 3 <small>(shoes)</small></span><input type="number" id="h-niv3" inputmode="numeric" min="0" max="100000" step="1" placeholder="0"></label>
+      </div>
+    </details>
+    <div class="c-resultat" id="r-hiver" aria-live="polite"></div>
+    <ul class="c-notes" id="n-hiver"></ul>
+    <p class="c-source" id="s-hiver"></p>
+    <p class="c-guide" id="g-hiver"></p>
+  </section>
+
+  
+  <section class="panneau c-outil" id="calendrier" aria-labelledby="t-calendrier">
+    <p class="petit-titre">CALCULATOR 2</p>
+    <h2 id="t-calendrier">The calendar</h2>
+    <p>Pick the month you're in: here's what to do, and what happens next month.</p>
+    <form class="c-champs" id="f-calendrier" novalidate>
+      <label><span>We're in</span><select id="c-mois"></select></label>
+    </form>
+    <div class="c-deux-mois" id="l-calendrier" aria-live="polite"></div>
+    <details class="c-plus"><summary>All year</summary><div id="l-annee"></div></details>
+    <p class="c-legende"><span class="c-sur">Game date <span class="m m-ok">✔ confirmed</span></span> <span class="c-pas-sur"> Advice <span class="m m-j">according to players</span></span></p>
+    <p class="c-source" id="s-calendrier"></p>
+    <p class="c-guide" id="g-calendrier"></p>
+  </section>
+
+  
+  <section class="panneau c-outil" id="chaine" aria-labelledby="t-chaine">
+    <p class="petit-titre">CALCULATOR 3</p>
+    <h2 id="t-chaine">Trace a chain</h2>
+    <p>You want a number of products a month: here's what each step of the chain needs.</p>
+    <form class="c-champs" id="f-chaine" novalidate>
+      <label><span>I want</span><input type="number" id="c-nombre" inputmode="numeric" min="0" max="100000" step="1" value="30"></label>
+      <label><span>of this product, per month</span><select id="c-produit"></select></label>
+    </form>
+    <div class="c-resultat" id="r-chaine" aria-live="polite"></div>
+
+    <h3 class="c-sous-titre">The army: how many slabs and planks?</h3>
+    <p>Enter how many pieces of each kind you want.</p>
+    <form class="c-champs c-armee" id="f-armee" novalidate></form>
+    <div class="c-resultat" id="r-armee" aria-live="polite"></div>
+
+    <ul class="c-notes" id="n-chaine"></ul>
+    <p class="c-source" id="s-chaine"></p>
+    <p class="c-guide" id="g-chaine"></p>
+  </section>
+
+  <p class="c-retour"><a class="bouton" href="guides.html">Back to the guides</a></p>
+
+<section class="v6-limites-calc" aria-labelledby="t-limites">
+  <h2 id="t-limites">Known limits of the calculators</h2>
+  <p class="v6-verifie"><span aria-hidden="true">✔</span> Calculation rules for game version <b>0.8.117</b>.</p>
+  <p>The results are <b>estimates</b>: the game doesn't show all its figures. What comes from an official source is marked “✔ confirmed”. What comes from players is marked “according to players”; what isn't published, or where sources contradict each other, is marked “not published”. Keep a margin.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="mentions">
+    <p class="mention">Unofficial player guides and calculators. Manor Lords is a game by Slavic Magic, published by Hooded Horse.</p>
+    <p>These tools are not affiliated with Slavic Magic or Hooded Horse. The figures come from the official wiki, patch notes and game data; those that aren't certain carry the label “according to players” or “not published”.</p>
+    <p id="c-pied">© 2026 Hitmano · free calculators · figures for version 0.8.117</p>
+  </div>
+</footer>
+
+<script src="chiffres-jeu.js?v=20261220en"></script>
+<script src="calculs.js?v=20261220en"></script>
+<script src="calculs-anim.js?v=20261220en"></script>
+<script src="../compteur.js" defer></script>
+
+<button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Light mode" title="Light mode"><span aria-hidden="true">☀</span></button>
+
+
+<script src="ajouts-v6.js?v=20261220en" defer></script>
+
+</body>
+</html>
