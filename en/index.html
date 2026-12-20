@@ -23,7 +23,7 @@
 <link rel="preload" href="../polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../barre.css?v=1">
-<link rel="stylesheet" href="../accueil-v6.css?v=1">
+<link rel="stylesheet" href="../accueil-v6.css?v=2">
 <link rel="stylesheet" href="../langue.css?v=3">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/">
@@ -304,14 +304,13 @@
       <p class="petit-titre">THE IDEA BOX</p>
       <h2 id="t-idees"><span class="emoji" aria-hidden="true">💡</span> Share your ideas</h2>
       <p>A missing guide, a mistake you spotted, a tip to share? Write it here: every idea is read.</p>
-      <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> We don't ask for your email address. Your idea is only used to improve the guides.</p>
+      <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> We don't ask for your email address. Your idea is only used to improve the guides. Your message goes through the Web3Forms service; it isn't kept on this site.</p>
     </div>
     
-    <form class="fiche" id="fiche-idee" action="https://formspree.io/f/A-RELIER" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_subject" value="New idea for the Manor Lords guides">
+    <form class="fiche" id="fiche-idee" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8" novalidate>
       <div class="piege" aria-hidden="true">
         <label for="site-web">Do not fill in this field</label>
-        <input type="text" id="site-web" name="_gotcha" tabindex="-1" autocomplete="off">
+        <input type="text" id="site-web" name="site-web" tabindex="-1" autocomplete="off">
       </div>
       <label for="pseudo">Your nickname <span class="facultatif">(optional)</span></label>
       <input type="text" id="pseudo" name="pseudo" maxlength="40" autocomplete="nickname" placeholder="For example: Lord of Bohemia">
@@ -336,7 +335,7 @@
       <h2 id="t-ailleurs">Find the guides elsewhere</h2>
       <ul class="ailleurs">
         <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 26c1-4 4-6 8-6s7 2 8 6M15 26c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <div><b>Join the Facebook group</b><span>Ask your questions, show your village and discover new guides as soon as they're out.</span><br><span class="bientot-lien">Link coming soon</span></div></li>
+          <div><b>Join the Facebook group</b><span>Ask your questions, show your village and discover new guides as soon as they're out.</span><br><a href="https://www.facebook.com/groups/1539103088195350/" target="_blank" rel="noopener">Join the group<span class="cache"> (opens in a new tab)</span></a></div></li>
         <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8v18" stroke="currentColor" stroke-width="2"/></svg></span>
           <div><b>Read the guide on Steam</b><span>The guide grows chapter by chapter, right inside the game's Steam community.</span><br><span class="bientot-lien">Link coming soon</span></div></li>
       </ul>
@@ -401,19 +400,30 @@
   </div>
 </footer>
 
+<script src="../cle-formulaire.js"></script>
 <script>
-/* Boîte à idées : envoi par le service relié. Tant que l’adresse contient A-RELIER, rien ne part. */
+/* Boîte à idées : les messages passent par le service Web3Forms, qui les transmet par mail.
+   La clé est à part, dans cle-formulaire.js. Sans elle, rien ne part et la page le dit. */
 (function(){
   var f=document.getElementById("fiche-idee"), m=document.getElementById("message-fiche");
   if(!f) return;
+  var CLE=String(window.XP_CLE_FORMULAIRE||"").trim(), ACTIF=CLE!==""&&CLE.indexOf("METTRE-ICI")!==0;
+  var T={"vide":"Write your idea before sending (at least 5 characters).","ferme":"The idea box isn't open right now: your idea was not sent.","envoi":"Sending…","merci":"Thank you! Your idea has been sent.","erreur":"Sending failed. Try again a little later."};
   f.addEventListener("submit",function(e){
     e.preventDefault();
-    if(f.action.indexOf("A-RELIER")!==-1){ m.textContent="La boîte à idées n’est pas encore ouverte. Reviens bientôt !"; return; }
-    if(f.querySelector("[name=_gotcha]").value){ return; }
-    var b=f.querySelector("button"); b.disabled=true; m.textContent="Sending…";
-    fetch(f.action,{method:"POST",body:new FormData(f),headers:{"Accept":"application/json"}})
-      .then(function(r){ if(!r.ok) throw 0; f.reset(); m.textContent="Merci ! Ton idée est bien arrivée."; })
-      .catch(function(){ m.textContent="Sending failed. Try again a little later."; })
+    var c=f.elements, b=f.querySelector("button"), pseudo=c.pseudo.value.trim(), idee=c.idee.value.trim();
+    if(b.disabled||c["site-web"].value) return;   /* piège à robots : rien ne part */
+    if(idee.length<5){ m.textContent=T.vide; c.idee.focus(); return; }
+    if(!ACTIF){ m.textContent=T.ferme; return; }
+    var d=new FormData();
+    d.append("access_key",CLE); d.append("subject","Guides Manor Lords, idée (EN)"); d.append("from_name","Guides Manor Lords");
+    if(pseudo) d.append("pseudo",pseudo);
+    d.append("message",idee);
+    b.disabled=true; m.textContent=T.envoi;
+    fetch(f.action,{method:"POST",body:d,headers:{"Accept":"application/json"}})
+      .then(function(r){ return r.json(); })
+      .then(function(r){ if(!r||r.success!==true) throw 0; f.reset(); m.textContent=T.merci; })
+      .catch(function(){ m.textContent=T.erreur; })
       .then(function(){ b.disabled=false; });
   });
 })();

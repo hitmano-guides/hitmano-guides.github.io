@@ -23,7 +23,7 @@
 <link rel="preload" href="polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="barre.css?v=1">
-<link rel="stylesheet" href="accueil-v6.css?v=1">
+<link rel="stylesheet" href="accueil-v6.css?v=2">
 <link rel="stylesheet" href="langue.css?v=3">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/">
@@ -317,14 +317,12 @@
       <p class="petit-titre">LA BOÎTE À IDÉES</p>
       <h2 id="t-idees"><span class="emoji" aria-hidden="true">💡</span> Propose tes idées</h2>
       <p>Un guide qui manque, une erreur repérée, une astuce à partager&nbsp;? Écris-le ici&nbsp;: chaque idée est lue.</p>
-      <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> On ne te demande pas d’adresse mail. Ton idée sert seulement à améliorer les guides.</p>
+      <p class="vie-privee"><span class="emoji" aria-hidden="true">🔒</span> On ne te demande pas d’adresse mail. Ton idée sert seulement à améliorer les guides. Ton message passe par le service Web3Forms&nbsp;; il n’est pas gardé sur ce site.</p>
     </div>
-    <!-- Formulaire : à relier à un service gratuit. Tant que l’adresse contient A-RELIER, rien n’est envoyé. -->
-    <form class="fiche" id="fiche-idee" action="https://formspree.io/f/A-RELIER" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_subject" value="Nouvelle idée pour les guides Manor Lords">
+    <form class="fiche" id="fiche-idee" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8" novalidate>
       <div class="piege" aria-hidden="true">
         <label for="site-web">Ne pas remplir ce champ</label>
-        <input type="text" id="site-web" name="_gotcha" tabindex="-1" autocomplete="off">
+        <input type="text" id="site-web" name="site-web" tabindex="-1" autocomplete="off">
       </div>
       <label for="pseudo">Ton pseudo <span class="facultatif">(facultatif)</span></label>
       <input type="text" id="pseudo" name="pseudo" maxlength="40" autocomplete="nickname" placeholder="Par exemple : Seigneur de Bohême">
@@ -349,7 +347,7 @@
       <h2 id="t-ailleurs">Retrouve les guides ailleurs</h2>
       <ul class="ailleurs">
         <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 26c1-4 4-6 8-6s7 2 8 6M15 26c1-4 4-6 7-6s6 2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <div><b>Rejoins le groupe Facebook</b><span>Pose tes questions, montre ton village et découvre les nouveaux guides dès leur sortie.</span><br><span class="bientot-lien">Lien bientôt</span></div></li>
+          <div><b>Rejoins le groupe Facebook</b><span>Pose tes questions, montre ton village et découvre les nouveaux guides dès leur sortie.</span><br><a href="https://www.facebook.com/groups/1539103088195350/" target="_blank" rel="noopener">Rejoindre le groupe<span class="cache"> (s’ouvre dans un nouvel onglet)</span></a></div></li>
         <li><span class="rond-or" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8v18" stroke="currentColor" stroke-width="2"/></svg></span>
           <div><b>Lis le guide sur Steam</b><span>Le guide grandit chapitre par chapitre, directement dans la communauté Steam du jeu.</span><br><span class="bientot-lien">Lien bientôt</span></div></li>
       </ul>
@@ -414,19 +412,30 @@
   </div>
 </footer>
 
+<script src="cle-formulaire.js"></script>
 <script>
-/* Boîte à idées : envoi par le service relié. Tant que l’adresse contient A-RELIER, rien ne part. */
+/* Boîte à idées : les messages passent par le service Web3Forms, qui les transmet par mail.
+   La clé est à part, dans cle-formulaire.js. Sans elle, rien ne part et la page le dit. */
 (function(){
   var f=document.getElementById("fiche-idee"), m=document.getElementById("message-fiche");
   if(!f) return;
+  var CLE=String(window.XP_CLE_FORMULAIRE||"").trim(), ACTIF=CLE!==""&&CLE.indexOf("METTRE-ICI")!==0;
+  var T={"vide":"Écris ton idée avant d’envoyer (5 lettres au moins).","ferme":"La boîte à idées n’est pas ouverte pour le moment : ton idée n’a pas été envoyée.","envoi":"Envoi en cours…","merci":"Merci ! Ton idée est bien partie.","erreur":"L’envoi n’a pas marché. Réessaie un peu plus tard."};
   f.addEventListener("submit",function(e){
     e.preventDefault();
-    if(f.action.indexOf("A-RELIER")!==-1){ m.textContent="La boîte à idées n’est pas encore ouverte. Reviens bientôt !"; return; }
-    if(f.querySelector("[name=_gotcha]").value){ return; }
-    var b=f.querySelector("button"); b.disabled=true; m.textContent="Envoi en cours…";
-    fetch(f.action,{method:"POST",body:new FormData(f),headers:{"Accept":"application/json"}})
-      .then(function(r){ if(!r.ok) throw 0; f.reset(); m.textContent="Merci ! Ton idée est bien arrivée."; })
-      .catch(function(){ m.textContent="L’envoi n’a pas marché. Réessaie un peu plus tard."; })
+    var c=f.elements, b=f.querySelector("button"), pseudo=c.pseudo.value.trim(), idee=c.idee.value.trim();
+    if(b.disabled||c["site-web"].value) return;   /* piège à robots : rien ne part */
+    if(idee.length<5){ m.textContent=T.vide; c.idee.focus(); return; }
+    if(!ACTIF){ m.textContent=T.ferme; return; }
+    var d=new FormData();
+    d.append("access_key",CLE); d.append("subject","Guides Manor Lords, idée (FR)"); d.append("from_name","Guides Manor Lords");
+    if(pseudo) d.append("pseudo",pseudo);
+    d.append("message",idee);
+    b.disabled=true; m.textContent=T.envoi;
+    fetch(f.action,{method:"POST",body:d,headers:{"Accept":"application/json"}})
+      .then(function(r){ return r.json(); })
+      .then(function(r){ if(!r||r.success!==true) throw 0; f.reset(); m.textContent=T.merci; })
+      .catch(function(){ m.textContent=T.erreur; })
       .then(function(){ b.disabled=false; });
   });
 })();
