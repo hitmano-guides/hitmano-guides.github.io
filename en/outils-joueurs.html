@@ -18,6 +18,8 @@
 
 <link rel="stylesheet" href="../style-maquettes.css?v=1">
 <link rel="stylesheet" href="../langue.css?v=3">
+<link rel="stylesheet" href="../petit-ecran.css?v=1">
+<link rel="stylesheet" href="../theme-clair.css?v=1">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/outils-joueurs.html">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/outils-joueurs.html">
 </head>
@@ -27,7 +29,8 @@
 
   <nav class="barre" aria-label="Main navigation">
     <a class="marque" href="index.html"><img src="../images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
-    <ul class="menu">
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
+    <ul class="menu" id="menu-site">
       <li><a href="index.html">HOME</a></li>
       <li><a href="index.html#menu">MENU</a></li>
       <li><a href="commencer.html">GET STARTED</a></li>
@@ -97,5 +100,6 @@
 
 <script src="ajouts-v6.js?v=20261220en" defer></script>
 
+<script src="../menu.js?v=1" defer></script>
 </body>
 </html>

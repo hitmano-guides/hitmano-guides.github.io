@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="barre.css?v=1">
 <link rel="stylesheet" href="accueil-v6.css?v=2">
 <link rel="stylesheet" href="langue.css?v=3">
+<link rel="stylesheet" href="petit-ecran.css?v=1">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/">
 </head>
@@ -34,7 +35,8 @@
 <!-- BARRE DU MENU : fabriquée par barre-menu.js : ne pas la retoucher ici -->
   <nav class="barre" aria-label="Navigation principale">
     <a class="marque" href="#haut"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
-    <ul class="menu">
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
+    <ul class="menu" id="menu-site">
       <li><a href="index.html" aria-current="page">ACCUEIL</a></li>
       <li><a href="#menu">LE MENU</a></li>
       <li><a href="commencer.html">COMMENCER</a></li>
@@ -58,7 +60,7 @@
     <!-- La recherche (proposition 2) : elle cherche dans les 46 guides de cette page, sans rien envoyer sur Internet. -->
     <form class="a6-rech" role="search" aria-label="Chercher un guide" id="a6-rech">
       <label for="a6-mot" class="cache">Chercher un mot dans les guides</label>
-      <input type="search" id="a6-mot" placeholder="Chercher un mot dans les guides : hiver, marché, bière…" autocomplete="off">
+      <input type="search" id="a6-mot" enterkeyhint="search" placeholder="Chercher un mot dans les guides : hiver, marché, bière…" autocomplete="off">
       <button type="submit">Chercher</button>
     </form>
     <div class="a6-trouve" id="a6-trouve" role="status" aria-live="polite" hidden></div>
@@ -442,5 +444,6 @@
 </script>
 <script src="compteur.js" defer></script>
 <script src="accueil.js?v=1" defer></script>
+<script src="menu.js?v=1" defer></script>
 </body>
 </html>

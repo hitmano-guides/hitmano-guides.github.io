@@ -1,0 +1,157 @@
+/* PETIT ÉCRAN (21/12/2026). Chargé en DERNIER. Au-dessus de 700 px, il ne change rien (sauf « Aller au contenu », au clavier) ; à l’impression non plus. */
+.menu-bouton{display:none}
+@media screen and (max-width:700px){
+  /* A. barre des pages (barre.css, langue.css, base.css, accueil-v6.css) */
+  html[lang] body > .barre{flex-wrap:wrap;gap:8px;padding:8px 16px;justify-content:flex-start}
+  html[lang] body .barre .marque{margin:0 auto 0 0;min-height:48px;font-size:16px;letter-spacing:.06em}
+  html[lang] body .barre .menu-bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;font:700 16px/1 var(--titre);color:var(--or-pale);background:transparent;border:1px solid var(--or);border-radius:999px;cursor:pointer}
+  html[lang] body .barre .menu,html[lang] body .barre .contact-bouton{display:none}
+  html[lang] body .barre.menu-ouvert .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;order:5;flex:1 0 100%;margin:0;overflow:visible}
+  html[lang] body .barre.menu-ouvert .menu li{display:block}
+  html[lang] body .barre.menu-ouvert .menu li.idee{grid-column:1 / -1}
+  html[lang] body .barre.menu-ouvert .menu a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 8px;font-size:16px;letter-spacing:.04em;white-space:normal;text-align:center;border:1px solid rgba(217,171,82,.35);border-radius:6px}
+  html[lang] body .barre.menu-ouvert .contact-bouton{display:flex;order:6;flex:1 0 100%;justify-content:center}
+  html[lang] body .contact-bouton{min-height:48px;font-size:16px;letter-spacing:.06em}
+  html[lang] body .langue{margin:0;min-height:48px}
+  html[lang] body :is(.langue b,.langue a){min-width:48px;min-height:48px;font-size:16px;padding:0 8px}
+  /* B. barre des 46 guides (ajouts-v6.css, livre.css) */
+  html[lang] body .lv-barre{gap:4px;padding:8px 16px;height:65px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,8,6,.98)}
+  html.clair[lang] body .lv-barre{background:rgba(243,234,216,.98)}
+  html[lang] body .lv-barre .marque{font-size:0;gap:0;min-width:48px;min-height:48px;justify-content:center;margin:0}
+  html[lang] body .lv-barre .lv-accueil{min-height:48px;min-width:48px;padding:0 4px;font-size:16px;letter-spacing:.02em;margin:0 auto 0 0}
+  html[lang] body .lv-barre .lv-retour{order:2;min-height:48px;padding:0 6px;font-size:16px;line-height:1.1;letter-spacing:0;flex:0 1 auto;margin:0 4px 0 0}
+  html[lang] body .lv-barre .langue{order:3}
+  html[lang] body .v6-som{position:static;gap:8px}
+  html[lang] body .v6-som a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;font-size:16px;letter-spacing:.04em}
+  html[lang] body .livre-page [id]{scroll-margin-top:80px}
+  /* bouton clair / sombre : partout le même, flottant en bas à droite */
+  html[lang] body .v6-theme{position:fixed;left:auto;right:8px;bottom:8px;z-index:900;width:48px;height:48px;min-width:48px;min-height:48px;margin:0;background:rgba(11,8,6,.92)}
+  html.clair[lang] body .v6-theme{background:rgba(255,250,240,.96)}
+  body{padding-bottom:64px}
+  html{scroll-padding-top:80px}
+  /* C. accueil (accueil-v6.css) */
+  html[lang] body :is(.a6-wrap,footer .pied,footer .mentions){padding-left:16px;padding-right:16px}
+  html[lang] body .a6-hero{min-height:0;padding:24px 0 40px;background:linear-gradient(90deg,rgba(11,8,6,.88) 0,rgba(11,8,6,.55) 100%),url(images/entete-batiments.jpg) center right/cover no-repeat,var(--noir)}
+  html[lang] body .a6-devise{font-size:21px;line-height:1.35}
+  html[lang] body .a6-place{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+  html[lang] body .a6-porte{padding:14px 16px}
+  html[lang] body :is(.a6-pb,.a6-parcours,.a6-mini,.a6-tab){grid-template-columns:minmax(0,1fr)}
+  html[lang] body .a6-pb a{display:flex;align-items:center;min-height:48px}
+  html[lang] body .a6-boutons .a6-bt,html[lang] body .a6-ref .a6-bt,html[lang] body .a6-suite .a6-bt{flex:1 1 100%;text-align:center}
+  html[lang] body .a6-suite .a6-bt{display:block}
+  html[lang] body .a6-sec{margin-top:48px}
+  html[lang] body .a6-sec h2{font-size:28px;line-height:1.25}
+  html[lang] body .a6-rech input{padding:0 12px}
+  html[lang] body .a6-rech button{padding:0 14px;letter-spacing:.04em}
+  html[lang] body .a6-trouve li a{padding:12px 0}
+  html[lang] body .a6-familles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  html[lang] body .a6-familles a{min-height:48px}
+  html[lang] body .a6-tab a{padding:12px 0}
+  html[lang] body .idees{padding:20px 16px}
+  html[lang] body .fiche :is(input,textarea){min-height:48px;width:100%}
+  html[lang] body .pb-reponse:target{flex-direction:column}
+  html[lang] body footer .pied{grid-template-columns:minmax(0,1fr);gap:20px}
+  html[lang] body footer li a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
+  html[lang] body footer .marque{min-height:48px}
+  html[lang] body dialog.contact{width:calc(100% - 24px);padding:24px 16px}
+  html[lang] body .contact-choix{grid-template-columns:minmax(0,1fr)}
+  html[lang] body .contact-fermer{width:48px;height:48px}
+  html[lang] body .ct-avant summary{padding:10px 0}
+  /* D. pages internes (style-maquettes.css, ajouts-v6.css, calculs.css, cartes.css) */
+  html[lang] body .v6-gliste{grid-template-columns:minmax(0,1fr)}
+  html[lang] body .v6-gcarte a{grid-template-columns:72px minmax(0,1fr);gap:12px}
+  html[lang] body .v6-gcarte img{width:72px}
+  html[lang] body :is(.v6-gnav a,.v6-fam,.k-lien-guide,.v6-cherche input,.v6-mesure input,.c-ouvrir,.lv-voisin,.bouton,.a6-bt,.bouton-discord){min-height:48px}
+  html[lang] body .bouton{display:inline-flex;align-items:center;justify-content:center}
+  html[lang] body .c-deux-mois{grid-template-columns:minmax(0,1fr)}
+  html[lang] body .c-lien{white-space:normal}
+  html[lang] body .c-pas{gap:8px}
+  html[lang] body code{overflow-wrap:anywhere}
+  html[lang] body .v6-guide{padding:12px 0;min-width:48px}
+  html[lang] body .v6-bat-guides .v6-guide{display:flex;margin:0;border-top:1px solid var(--bord)}
+  html[lang] body .k-haut-de-page a{display:inline-flex;align-items:center;min-height:48px}
+  html[lang] body :is(.v6-noeuds){flex-direction:column}
+  html[lang] body .v6-noeud{max-width:none}
+  html[lang] body .v6-fleche{transform:rotate(90deg);line-height:1}
+  html[lang] body :is(.k-tableau,.v6-table-village table){min-width:0;display:block}
+  html[lang] body :is(.k-tableau,.v6-table-village table) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html[lang] body :is(.k-tableau,.v6-table-village table) :is(tbody,tr,th,td){display:block;border:0}
+  html[lang] body :is(.k-tableau,.v6-table-village table) tr{padding:12px 0;border-bottom:1px solid var(--bord)}
+  html[lang] body :is(.k-tableau,.v6-table-village table) tbody :is(th,td){padding:4px 14px;text-align:left}
+  /* E. aucun texte sous 16 px */
+  html[lang] body :is(small,sup,.m,kbd,time,dt,.lv-titre small,.lv-v-chap,.lv-v-page,.lv-fil,.lv-fil a,.lv-infos,.lv-voisin,.lv-voisin small,.lv-voisin span,.v6-niveau span,.v6-clavier,.v6-clavier kbd,.v6-verifie,.v6-verifie *,.v6-guide,.v6-guide b,.v6-gnum,.v6-gniv span,.v6-fam,.v6-fam small,.v6-compte,.v6-legende,.v6-pastille,.v6-pastille b,.v6-noeud span,.v6-graphe-legende,.v6-formule,.v6-formule b,.v6-mesure label,.v6-mesure output,.v6-tuile-res small,.v6-bat h3 small,.surtitre,.petit-titre,.a6-sur,.a6-bt,.a6-rech button,.a6-mini li span,.a6-bas .signe,.a6-bas .apropos-compteur,.a6-bas .bientot-lien,.a6-tab a,.a6-tab a b,.a6-tab h3,.fiche label,.facultatif,.fil-neuf time,.bouton,.bouton small,.mentions,.mentions p,footer h2,footer .marque,.ct-bouton,.k-haut-de-page,.k-sens,.k-sources li,.k-numero,.k-fiche dt,.c-source,.c-etiquette,.c-quand,.c-legende span,.c-plus summary,th,.menu a,.haut-centre a,.c-haut a,.k-haut a){font-size:16px}
+  html[lang] body :is(.v6-bat-src,.v6-bat-src .v6-guide){font-size:16px!important}
+  html[lang] body :is(.surtitre,.petit-titre,.a6-sur,.v6-gnum,.lv-v-chap,.fil-neuf time,footer h2){letter-spacing:.1em}
+  html[lang] body .lv-droite .lv-infos,html[lang] body .c-case .c-etiquette,html[lang] body .a6-bas .ailleurs b{font-size:16px}
+  html[lang] body .v6-departs .v6-fam{min-height:48px}
+  html[lang] body main nav a,html[lang] body header nav ul a,html[lang] body .menu a{min-height:48px}
+  html[lang] body .v6-bat-guides .v6-guide{border:0;margin-top:8px}
+  html[lang] body :is(.v6-note,.v6-lien,.v6-formule,.v6-bat-src) .v6-guide{margin:4px 0}
+  html[lang] body .lv-barre{gap:8px}
+  html[lang] body .lv-barre .lv-accueil{padding:0}
+  html[lang] body .lv-barre .lv-retour{padding:0;border:0;margin:0}
+  html[lang] body .a6-tab a,html[lang] body footer li+li{margin-top:8px}
+  html[lang] body .lv-droite .lv-infos,html[lang] body .c-etiquette{font-size:16px!important;letter-spacing:.1em}
+  html[lang] body .lv-droite .lv-infos{letter-spacing:0}
+  html[lang] body .lv-voisins{flex-direction:column;gap:8px}
+  html[lang] body :is(.c-titre,.k-titre) ul a,html[lang] body .v6-outil h3 a{display:inline-flex;align-items:center;min-height:48px}
+  html[lang] body .c-case-a-cocher{display:flex;align-items:center;min-height:48px}
+  html[lang] body .lv-barre{padding:8px 12px}
+  html[lang] body .lv-barre :is(.marque,.lv-accueil){flex:none}
+  html[lang] body .lv-barre .lv-retour{flex:1 1 0;min-width:0;white-space:normal;justify-content:center;text-align:center}
+  html[lang] body .lv-barre .lv-accueil{margin:0}
+  html[lang] body .lv-voisin{height:auto;max-width:none;padding:10px 16px}
+  html[lang] body .lv-droite .v6-verifie{display:block;border-radius:12px;padding:8px 12px;margin:10px 0;line-height:1.4}
+  html[lang] body .v6-bat-ico{width:56px;height:56px}
+  html[lang] body .k-tableau tbody th a{display:inline-flex;align-items:center;min-height:48px}
+  html[lang] body :is(.a6-rech,.v6-cherche) input::placeholder{text-overflow:ellipsis}
+  html[lang] body .lv-voisins .v6-voisin{flex:0 0 auto}
+  html[lang] body .barre.menu-ouvert{max-height:100vh;max-height:100dvh;overflow-y:auto}
+  html[lang] body .v6-filtres{position:static}
+}
+
+/* COMPLÉMENTS AU STYLE D'ESSAI */
+@media screen and (max-width:700px){
+  html[lang] body .barre .menu-bouton:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
+  html.clair[lang] body > .barre .menu-bouton{color:#4a3216;border-color:#8a6a34}
+  html[lang] body :is(.a6-rech,.v6-cherche) input:placeholder-shown{text-overflow:ellipsis}
+  html[lang] body dialog.contact .ct-bouton{text-align:center;justify-content:center}
+  html.clair[lang] body > .barre.menu-ouvert .menu a:not([aria-current]){background:transparent}
+  html[lang] body .v6-table-village td a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
+  html[lang] body .c-resultat{padding:12px}
+  html[lang] body .c-lien a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
+  /* image d'en-tête : elle grandit avec le titre et ses liens, qui ne passent plus derrière la barre */
+  html[lang] body :is(.v6-haut,.k-haut,.c-haut):has(> .v6-entete.vraie){display:grid;grid-template-columns:minmax(0,1fr)}
+  html[lang] body :is(.v6-haut,.k-haut,.c-haut) > .v6-entete.vraie{grid-area:1/1;height:auto;min-height:560px}
+  html[lang] body :is(.v6-haut,.k-haut,.c-haut) > .v6-entete.vraie img{position:absolute;inset:0}
+  html[lang] body :is(.v6-haut,.k-haut,.c-haut) > .v6-entete.vraie + :is(.v6-titre,.k-titre,.c-titre){grid-area:1/1;position:relative;bottom:auto;align-self:end;width:100%;padding-top:32px;padding-bottom:40px}
+  html[lang] body :is(.v6-haut,.k-haut,.c-haut) > .v6-entete.vraie::after{background-color:rgba(11,8,6,.45)}
+  /* tableaux en blocs : chaque valeur garde le nom de sa colonne */
+  html[lang] body :is(.k-tableau,.v6-table-village table) td::before{font:700 1em/1.4 "EB Garamond",Georgia,serif;letter-spacing:0;color:var(--gris)}
+  html[lang] body .k-tableau tbody td.k-num{text-align:left!important}
+  html[lang="fr"] .k-tableau td:nth-child(2)::before{content:"Dans le jeu depuis : "}
+  html[lang="fr"] .k-tableau td:nth-child(3)::before{content:"Régions : "}
+  html[lang="fr"] .k-tableau td:nth-child(4)::before{content:"En un mot : "}
+  html[lang="fr"] .k-tableau td:nth-child(5)::before{content:"Difficulté (notre avis) : "}
+  html[lang="fr"] .v6-table-village td:nth-child(2)::before{content:"Par mois : "}
+  html[lang="fr"] .v6-table-village td:nth-child(3)::before{content:"Formule : "}
+  html[lang="fr"] .v6-table-village td:nth-child(4)::before{content:"Sûr ? "}
+  html[lang="fr"] .v6-table-village td:nth-child(5)::before{content:"Remonter la chaîne : "}
+  html[lang="en"] .k-tableau td:nth-child(2)::before{content:"In the game since: "}
+  html[lang="en"] .k-tableau td:nth-child(3)::before{content:"Regions: "}
+  html[lang="en"] .k-tableau td:nth-child(4)::before{content:"In a word: "}
+  html[lang="en"] .k-tableau td:nth-child(5)::before{content:"Difficulty (our opinion): "}
+  html[lang="en"] .v6-table-village td:nth-child(2)::before{content:"Per month: "}
+  html[lang="en"] .v6-table-village td:nth-child(3)::before{content:"Formula: "}
+  html[lang="en"] .v6-table-village td:nth-child(4)::before{content:"Confirmed? "}
+  html[lang="en"] .v6-table-village td:nth-child(5)::before{content:"Trace the chain: "}
+}
+/* sans script, le bouton ne servirait à rien : le menu reste ouvert */
+@media screen and (max-width:700px) and (scripting:none){
+  html[lang] body .barre .menu-bouton{display:none}
+  html[lang] body .barre .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;order:5;flex:1 0 100%;margin:0}
+  html[lang] body .barre .menu li{display:block}
+  html[lang] body > .barre{position:static}
+}
+/* toutes les tailles : au clavier (touche Tab), « Aller au contenu » passe devant la barre. Invisible sans le clavier. */
+.aller:focus{z-index:1000}

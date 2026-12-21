@@ -18,6 +18,8 @@
 <!-- /V6 tete -->
 <link rel="stylesheet" href="style-maquettes.css?v=1">
 <link rel="stylesheet" href="langue.css?v=3">
+<link rel="stylesheet" href="petit-ecran.css?v=1">
+<link rel="stylesheet" href="theme-clair.css?v=1">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/tous-les-batiments.html">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/tous-les-batiments.html">
 </head>
@@ -27,7 +29,8 @@
 <!-- BARRE DU MENU : fabriquée par barre-menu.js : ne pas la retoucher ici -->
   <nav class="barre" aria-label="Navigation principale">
     <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
-    <ul class="menu">
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
+    <ul class="menu" id="menu-site">
       <li><a href="index.html">ACCUEIL</a></li>
       <li><a href="index.html#menu">LE MENU</a></li>
       <li><a href="commencer.html">COMMENCER</a></li>
@@ -54,7 +57,7 @@
   <p class="k-note v6-note-version">Fiches pour la version <b>0.8.117</b>. Les noms français sont ceux de nos guides&nbsp;; le nom affiché dans le jeu en français peut être différent. Les coûts ne sont donnés que quand une source les publie.</p>
   <p class="v6-legende"><span class="m m-ok">✔ sûr</span> = notes officielles ou wiki officiel · <span class="m m-j">selon des joueurs</span> = un site ou des joueurs · <span class="m m-v">non publié</span> = chiffre non publié, ou sources anciennes ou en désaccord</p>
   <form class="v6-filtres" role="search" aria-label="Chercher un bâtiment" onsubmit="return false">
-    <label class="v6-cherche"><span class="cache">Chercher un bâtiment</span><input type="search" id="v6-bat-mot" placeholder="Un mot : pain, fer, laine, puits…" autocomplete="off"></label>
+    <label class="v6-cherche"><span class="cache">Chercher un bâtiment</span><input type="search" id="v6-bat-mot" enterkeyhint="search" placeholder="Un mot : pain, fer, laine, puits…" autocomplete="off"></label>
     <div class="v6-familles" role="group" aria-label="Catégories">
       <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">Tous <small>60</small></button>
       <button type="button" class="v6-fam" data-fam="bois" aria-pressed="false">Bois <small>6</small></button>
@@ -630,5 +633,6 @@
 <!-- V6 script -->
 <script src="ajouts-v6.js?v=1" defer></script>
 <!-- /V6 script -->
+<script src="menu.js?v=1" defer></script>
 </body>
 </html>

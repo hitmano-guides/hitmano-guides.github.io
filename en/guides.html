@@ -18,6 +18,8 @@
 
 <link rel="stylesheet" href="../style-maquettes.css?v=1">
 <link rel="stylesheet" href="../langue.css?v=3">
+<link rel="stylesheet" href="../petit-ecran.css?v=1">
+<link rel="stylesheet" href="../theme-clair.css?v=1">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/guides.html">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/guides.html">
 </head>
@@ -27,7 +29,8 @@
 
   <nav class="barre" aria-label="Main navigation">
     <a class="marque" href="index.html"><img src="../images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
-    <ul class="menu">
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
+    <ul class="menu" id="menu-site">
       <li><a href="index.html">HOME</a></li>
       <li><a href="index.html#menu">MENU</a></li>
       <li><a href="commencer.html">GET STARTED</a></li>
@@ -53,7 +56,7 @@
 <main id="v6-main" class="v6-main">
 
   <form class="v6-filtres v6-gfiltres" role="search" aria-label="Search for a guide" onsubmit="return false">
-    <label class="v6-cherche"><span class="cache">Search the guides for a word</span><input type="search" id="v6-g-mot" placeholder="Search the guides: winter, market, beer…" autocomplete="off"></label>
+    <label class="v6-cherche"><span class="cache">Search the guides for a word</span><input type="search" id="v6-g-mot" enterkeyhint="search" placeholder="Search the guides: winter, market, beer…" autocomplete="off"></label>
     <nav class="v6-gnav" aria-label="Guide families">
       <a href="#debuter"><span aria-hidden="true">🌱 </span>Getting started <small>7</small></a> <a href="#village"><span aria-hidden="true"> 🏠 </span>Village life <small>9</small></a> <a href="#terre"><span aria-hidden="true"> 🌾 </span>Land and resources <small>7</small></a> <a href="#domaine"><span aria-hidden="true"> 💰 </span>Growing your domain <small>6</small></a> <a href="#guerre"><span aria-hidden="true"> ⚔️ </span>War <small>3</small></a> <a href="#references"><span aria-hidden="true"> 📚 </span>References <small>6</small></a> <a href="#techniques"><span aria-hidden="true"> 🎯 </span>Game techniques <small>8</small></a>
     </nav>
@@ -157,5 +160,6 @@
 
 <script src="ajouts-v6.js?v=20261220en" defer></script>
 
+<script src="../menu.js?v=1" defer></script>
 </body>
 </html>

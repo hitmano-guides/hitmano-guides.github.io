@@ -18,6 +18,8 @@
 
 <link rel="stylesheet" href="../style-maquettes.css?v=1">
 <link rel="stylesheet" href="../langue.css?v=3">
+<link rel="stylesheet" href="../petit-ecran.css?v=1">
+<link rel="stylesheet" href="../theme-clair.css?v=1">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/tous-les-batiments.html">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/tous-les-batiments.html">
 </head>
@@ -27,7 +29,8 @@
 
   <nav class="barre" aria-label="Main navigation">
     <a class="marque" href="index.html"><img src="../images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
-    <ul class="menu">
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
+    <ul class="menu" id="menu-site">
       <li><a href="index.html">HOME</a></li>
       <li><a href="index.html#menu">MENU</a></li>
       <li><a href="commencer.html">GET STARTED</a></li>
@@ -54,7 +57,7 @@
   <p class="k-note v6-note-version">Entries for version <b>0.8.117</b>. Building names are the in-game English names. Costs are given only when a source publishes them.</p>
   <p class="v6-legende"><span class="m m-ok">✔ confirmed</span> = official notes or official wiki · <span class="m m-j">according to players</span> = a website or players · <span class="m m-v">not published</span> = figure not published, or old or conflicting sources</p>
   <form class="v6-filtres" role="search" aria-label="Search for a building" onsubmit="return false">
-    <label class="v6-cherche"><span class="cache">Search for a building</span><input type="search" id="v6-bat-mot" placeholder="A word: bread, iron, wool, well…" autocomplete="off"></label>
+    <label class="v6-cherche"><span class="cache">Search for a building</span><input type="search" id="v6-bat-mot" enterkeyhint="search" placeholder="A word: bread, iron, wool, well…" autocomplete="off"></label>
     <div class="v6-familles" role="group" aria-label="Categories">
       <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">All 60</button>
       <button type="button" class="v6-fam" data-fam="bois" aria-pressed="false">Wood 6</button>
@@ -630,5 +633,6 @@
 
 <script src="ajouts-v6.js?v=20261220en" defer></script>
 
+<script src="../menu.js?v=1" defer></script>
 </body>
 </html>

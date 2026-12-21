@@ -1,0 +1,24 @@
+/* THÈME CLAIR : corrections de couleurs (21/12/2026). Chargé en dernier, sur les pages qui ont le bouton clair / sombre.
+   Seulement des couleurs, seulement en thème clair : ni place, ni taille, ni texte. Contraste d'au moins 4,5 partout. */
+/* fond doré foncé : texte clair */
+html.clair[lang] .aller,
+html.clair[lang] body .v6-fam.on,html.clair[lang] body .v6-fam.on small{color:#fffaf0}
+/* page des cartes */
+html.clair[lang] .k-reperes dd{color:#2b1d12}
+html.clair[lang] .k-reperes dt,html.clair[lang] .k-tableau thead th,html.clair[lang] .c-etiquette{color:#8f3a1e}
+html.clair[lang] .k-tableau thead th{background:#f0e2c6}
+html.clair[lang] .k-tableau thead th small,html.clair[lang] .k-verifier h3 small{color:#5f4d38}
+html.clair[lang] .k-verifier{background:#f6ebd5}
+html.clair[lang] .k-numero{color:#f1c66b}
+/* calculettes */
+html.clair[lang] .c-erreur{color:#5a1a0c;background:#fbe6de}
+/* au survol : texte clair sur brique pleine */
+html.clair[lang] :is(.k-lien-guide,.c-pas-bouton:not(:disabled)):hover,html.clair[lang] .k-lien-guide:focus-visible{background:#9b3622;color:#fff3dc}
+html.clair[lang] .k-lien-guide:is(:hover,:focus-visible) b{color:#fff3dc}
+/* bouton « Nous contacter » : le même doré que dans le thème sombre */
+html.clair[lang] body .contact-bouton{background:linear-gradient(180deg,#f6d88f 0%,#d9ab52 55%,#b6852f 100%)}
+/* remonter une chaîne : étapes mises en retrait par des couleurs douces mais lisibles, et panneau de détail clair */
+html.clair[lang] .v6-noeud.estompe{opacity:1;background:#efe5d0;border-color:#d3c4a4}
+html.clair[lang] .v6-noeud.estompe :is(b,span,em){color:#695843}
+html.clair[lang] .v6-noeud.estompe .m-v{color:#584731}
+html.clair[lang] .v6-detail{background:#f6ebd5}
