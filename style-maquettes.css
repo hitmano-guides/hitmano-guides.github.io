@@ -59,7 +59,8 @@ html.clair [data-style~="maquettes"] .v6-bloc > h2{color:#2b1d12}
 [data-style~="maquettes"] .v6-bat h3,[data-style~="maquettes"] .v6-bug h3{font-family:var(--titre);letter-spacing:.04em;color:var(--or-vif)}
 [data-style~="maquettes"] .v6-bats{gap:18px}
 /* le filtre par catégorie : rectangles bordés, comme « J'ai un problème » sur l'accueil */
-[data-style~="maquettes"] .v6-filtres{background:transparent;border:0;padding:0}
+[data-style~="maquettes"] .v6-filtres{top:77px;background:var(--noir);border:0;padding:10px 0}
+@media (max-width:899px),(max-height:699px){[data-style~="maquettes"] .v6-filtres{position:static}}
 [data-style~="maquettes"] .v6-fam{border-radius:0;border:1px solid var(--trait2);background:rgba(217,171,82,.05);font-size:16px}
 [data-style~="maquettes"] .v6-fam:hover{border-color:var(--or)}
 [data-style~="maquettes"] .v6-fam.on{background:var(--or);border-color:var(--or);color:#1a0f08}
@@ -177,3 +178,5 @@ html.clair [data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre h1{text
 [data-style~="maquettes"] .v6-prive-conseil{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--or);background:var(--carte);font-size:17px}
 [data-style~="maquettes"] .v6-prive-bref{margin-top:0}
 @media print{[data-style~="maquettes"] .v6-prive details>*{display:block}}
+/* un lien vers une famille ou une carte s'arrête sous la barre des filtres */
+@media (min-width:900px) and (min-height:700px){[data-style~="maquettes"] :is(.v6-gfam,.v6-gcarte,.v6-bat){scroll-margin-top:172px}}

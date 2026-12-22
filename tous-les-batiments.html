@@ -16,7 +16,7 @@
 <script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
 <link rel="stylesheet" href="ajouts-v6.css?v=1">
 <!-- /V6 tete -->
-<link rel="stylesheet" href="style-maquettes.css?v=1">
+<link rel="stylesheet" href="style-maquettes.css?v=2">
 <link rel="stylesheet" href="langue.css?v=3">
 <link rel="stylesheet" href="petit-ecran.css?v=1">
 <link rel="stylesheet" href="theme-clair.css?v=1">
@@ -59,12 +59,12 @@
   <form class="v6-filtres" role="search" aria-label="Chercher un bâtiment" onsubmit="return false">
     <label class="v6-cherche"><span class="cache">Chercher un bâtiment</span><input type="search" id="v6-bat-mot" enterkeyhint="search" placeholder="Un mot : pain, fer, laine, puits…" autocomplete="off"></label>
     <div class="v6-familles" role="group" aria-label="Catégories">
-      <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">Tous <small>60</small></button>
+      <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">Tous <small>59</small></button>
       <button type="button" class="v6-fam" data-fam="bois" aria-pressed="false">Bois <small>6</small></button>
-      <button type="button" class="v6-fam" data-fam="pierre-et-mines" aria-pressed="false">Pierre et mines <small>4</small></button>
-      <button type="button" class="v6-fam" data-fam="industrie" aria-pressed="false">Industrie <small>9</small></button>
+      <button type="button" class="v6-fam" data-fam="pierre-et-mines" aria-pressed="false">Pierre et mines <small>6</small></button>
+      <button type="button" class="v6-fam" data-fam="industrie" aria-pressed="false">Industrie <small>8</small></button>
       <button type="button" class="v6-fam" data-fam="agriculture-et-elevage" aria-pressed="false">Agriculture et élevage <small>9</small></button>
-      <button type="button" class="v6-fam" data-fam="nourriture" aria-pressed="false">Nourriture <small>4</small></button>
+      <button type="button" class="v6-fam" data-fam="nourriture" aria-pressed="false">Nourriture <small>2</small></button>
       <button type="button" class="v6-fam" data-fam="stockage-et-transport" aria-pressed="false">Stockage et transport <small>6</small></button>
       <button type="button" class="v6-fam" data-fam="habitation-et-vie" aria-pressed="false">Habitation et vie <small>6</small></button>
       <button type="button" class="v6-fam" data-fam="commerce" aria-pressed="false">Commerce <small>2</small></button>
@@ -72,7 +72,7 @@
       <button type="button" class="v6-fam" data-fam="artisans" aria-pressed="false">Artisans <small>11</small></button>
     </div>
   </form>
-  <p class="v6-compte" id="v6-bat-compte" aria-live="polite">60 bâtiments</p>
+  <p class="v6-compte" id="v6-bat-compte" aria-live="polite">59 bâtiments</p>
   <div class="v6-bats" id="v6-bats">
       <article class="v6-bat" data-famille="bois" data-texte="camp de bûcherons logging camp il coupe les arbres et en fait des troncs pour construire. produit des troncs, pas du bois de chauffage. jusqu’à 3 bœufs depuis la mise à jour 8. il s’arrête de travailler si le stock de bois de la région est plein.">
         <span class="ico v6-bat-ico" style="background-position:0% 33.333%" aria-hidden="true"></span>
@@ -128,14 +128,23 @@
         <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-03.html"><b>3</b>Passer son premier hiver&nbsp;: en mode difficile</a> <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
-      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="carrière stonecutter camp elle extrait la pierre d'un gisement de pierre. produit de la pierre brute. 4 familles ; stock d’environ 50.">
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="camp de ramasseurs de pierre stone gatherer camp il extrait la pierre d'un gisement de pierre. produit de la pierre. 4 familles ; stock d’environ 50.">
         <span class="ico v6-bat-ico" style="background-position:40% 33.333%" aria-hidden="true"></span>
-        <div><h3>Carrière <small>Stonecutter camp</small></h3>
-        <p class="v6-bat-phrase">Elle extrait la pierre d’un gisement de pierre.</p>
-        <p class="v6-bat-detail">Produit de la pierre brute. 4 familles ; stock d’environ 50.</p>
+        <div><h3>Camp de ramasseurs de pierre <small>Stone gatherer camp</small></h3>
+        <p class="v6-bat-phrase">Il extrait la pierre d’un gisement de pierre.</p>
+        <p class="v6-bat-detail">Produit de la pierre. 4 familles ; stock d’environ 50.</p>
         <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
         <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · wiki officiel (2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="carrière quarry elle sort de la pierre brute d'un gisement de pierre. ajoutée par la mise à jour 5. coût : 2 troncs + 6 planches (non confirmé en 0.8.117). familles : non publiées.">
+        
+        <div><h3>Carrière <small>Quarry</small></h3>
+        <p class="v6-bat-phrase">Elle sort de la pierre brute d’un gisement de pierre.</p>
+        <p class="v6-bat-detail">Ajoutée par la mise à jour 5. Coût&nbsp;: 2 troncs + 6 planches (Non confirmé en 0.8.117). Familles&nbsp;: non publiées.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> elle existe / <span class="m m-v">non publié</span> familles</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) et bêta 0.8.046 (01/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="fosse de mine mining pit elle sort le minerai de fer, l'argile ou le sel d'un gisement. produit : minerai, argile ou sel selon le gisement. entretien en outils. 4 familles.">
         <span class="ico v6-bat-ico" style="background-position:60% 33.333%" aria-hidden="true"></span>
@@ -163,6 +172,15 @@
         <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
         <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a></p>
         <p class="v6-bat-src">Sources&nbsp;: citybuilder.tools</p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="four à chaux lime kiln il fabrique du mortier. ajouté par la mise à jour 5. ce qu'il consomme, son coût et ses familles : non confirmé.">
+        
+        <div><h3>Four à chaux <small>Lime kiln</small></h3>
+        <p class="v6-bat-phrase">Il fabrique du mortier.</p>
+        <p class="v6-bat-detail">Ajouté par la mise à jour 5. Ce qu’il consomme, son coût et ses familles&nbsp;: Non confirmé.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> il existe / <span class="m m-v">non publié</span> chiffres</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, pierre, argile, fer et sel</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="bas fourneau bloomery il fond le minerai pour faire des lingots de fer. 1 minerai → 1 lingot. besoin : combustible + outils d'entretien. 2 familles.">
         <span class="ico v6-bat-ico" style="background-position:80% 33.333%" aria-hidden="true"></span>
@@ -217,15 +235,6 @@
         <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span></p>
         <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a> <a class="v6-guide" href="guide-12.html"><b>12</b>Les ateliers&nbsp;: rendre un atelier le plus efficace possible</a></p>
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/12/2025)</p></div>
-      </article>
-      <article class="v6-bat" data-famille="industrie" data-texte="teinturier dyer’s workshop il fait des teintures avec des baies. baies → teintures. 4 familles.">
-        
-        <div><h3>Teinturier <small>Dyer’s workshop</small></h3>
-        <p class="v6-bat-phrase">Il fait des teintures avec des baies.</p>
-        <p class="v6-bat-detail">Baies → teintures. 4 familles.</p>
-        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
-        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
-        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="chantier de construction construction yard il stocke les matériaux et les livre aux chantiers ; il bâtit plus vite quand il est entretenu. construction +50 % si bien entretenu ; charrette à bœufs pour le bois ; « constructions avancées » exigent des bâtisseurs affectés ici. coût non publié.">
         
@@ -317,14 +326,14 @@
         <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-09.html"><b>9</b>La nourriture&nbsp;: la pêche, la chasse et la cueillette</a> <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · nos recherches</p></div>
       </article>
-      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="rucher apiary il produit du miel ; saisonnier depuis màj 8. miel. limite de ruchers par région.">
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="rucher apiary il produit du miel ; saisonnier depuis màj 8. miel. limite de ruchers par région. extension d'arrière-cour depuis la mise à jour 5.">
         <span class="ico v6-bat-ico" style="background-position:20% 100.000%" aria-hidden="true"></span>
         <div><h3>Rucher <small>Apiary</small></h3>
         <p class="v6-bat-phrase">Il produit du miel ; saisonnier depuis la mise à jour 8.</p>
-        <p class="v6-bat-detail">Miel. Limite de ruchers par région.</p>
-        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> saisonnier / <span class="m m-v">non publié</span> limite</p>
+        <p class="v6-bat-detail">Miel. Limite de ruchers par région. Extension d’arrière-cour depuis la mise à jour 5.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> extension, saisonnier / <span class="m m-v">non publié</span> limite</p>
         <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
-        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · nos recherches</p></div>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mises à jour 5 (19/12/2025) et 8 (27/08/2026) · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="nourriture" data-texte="moulin à vent windmill il moud le grain en farine ; meilleur loin des arbres et des bâtiments. 1 grain → 1 farine. 3 familles.">
         <span class="ico v6-bat-ico" style="background-position:20% 66.667%" aria-hidden="true"></span>
@@ -343,24 +352,6 @@
         <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
         <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> · <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a></p></div>
-      </article>
-      <article class="v6-bat" data-famille="nourriture" data-texte="chariot de nourriture food cart il vend du pain contre de la richesse régionale, dans le marché. 4 de richesse → 1 pain (perk « fournisseurs étrangers »).">
-        
-        <div><h3>Chariot de nourriture <small>Food cart</small></h3>
-        <p class="v6-bat-phrase">Il vend du pain contre de la richesse régionale, dans le marché.</p>
-        <p class="v6-bat-detail">4 de richesse → 1 pain (bonus « Fournisseurs étrangers »).</p>
-        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
-        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
-        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
-      </article>
-      <article class="v6-bat" data-famille="nourriture" data-texte="chariot de bois de chauffage firewood cart il vend du bois de chauffage contre de la richesse, dans le marché. 1 richesse → 1 bois de chauffage.">
-        
-        <div><h3>Chariot de bois de chauffage <small>Firewood cart</small></h3>
-        <p class="v6-bat-phrase">Il vend du bois de chauffage contre de la richesse, dans le marché.</p>
-        <p class="v6-bat-detail">1 richesse → 1 bois de chauffage.</p>
-        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span></p>
-        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
-        <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="grenier granary il garde la nourriture et monte des étals au marché. stock d’environ 500 (grand grenier : environ 2 500). chaque grenier ne sert que ses propres étals (mise à jour 5). 3 familles.">
         <span class="ico v6-bat-ico" style="background-position:60% 0.000%" aria-hidden="true"></span>
@@ -631,7 +622,7 @@
 <button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button>
 <!-- /V6 theme -->
 <!-- V6 script -->
-<script src="ajouts-v6.js?v=1" defer></script>
+<script src="ajouts-v6.js?v=20261222a" defer></script>
 <!-- /V6 script -->
 <script src="menu.js?v=1" defer></script>
 </body>

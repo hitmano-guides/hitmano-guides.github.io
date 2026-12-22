@@ -1,4 +1,4 @@
-/* PAGE « TOUS LES GUIDES » (10/12/2026) : chercher un mot dans les 46 guides.
+/* PAGE « TOUS LES GUIDES » (10/12/2026) : chercher un mot dans les 49 guides.
    Rien n'est envoyé sur Internet : la recherche lit seulement les fiches de cette page.
    guides.html?mot=hiver ouvre la page avec le mot déjà cherché. */
 (function () {
@@ -9,6 +9,8 @@
   var familles = Array.prototype.slice.call(document.querySelectorAll(".v6-gfam"));
   var compte = document.getElementById("v6-g-compte"), rien = document.getElementById("v6-g-rien");
   function plat(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+  function remonter() { var f = champ.closest(".v6-filtres"), d = compte.getBoundingClientRect().top - f.getBoundingClientRect().bottom;
+    if (getComputedStyle(f).position === "sticky" && d < 0) window.scrollTo({ top: window.pageYOffset + d - 6, behavior: "instant" }); }
   function chercher() {
     var mots = plat(champ.value).split(/\s+/).filter(Boolean), n = 0;
     cartes.forEach(function (c) {
@@ -18,7 +20,7 @@
     });
     familles.forEach(function (s) { s.hidden = !s.querySelector(".v6-gcarte:not([hidden])"); });
     compte.textContent = n === 1 ? "1 guide" : n + " guides";
-    rien.hidden = n > 0;
+    rien.hidden = n > 0; remonter();
   }
   champ.addEventListener("input", chercher);
   var q = window.URLSearchParams ? new URLSearchParams(location.search).get("mot") : null;

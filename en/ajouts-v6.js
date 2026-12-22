@@ -64,10 +64,12 @@
   var cartes = [].slice.call(document.querySelectorAll(".v6-bat")), boutons = [].slice.call(document.querySelectorAll(".v6-fam"));
   var compte = document.getElementById("v6-bat-compte"), rien = document.getElementById("v6-bat-rien"), fam = "";
   var sansAccent = function (t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  function remonter() { var f = champ.closest(".v6-filtres"), d = compte.getBoundingClientRect().top - f.getBoundingClientRect().bottom;
+    if (getComputedStyle(f).position === "sticky" && d < 0) window.scrollTo({ top: window.pageYOffset + d - 6, behavior: "instant" }); }
   function filtrer() {
     var mot = sansAccent(champ.value.trim()), n = 0;
     cartes.forEach(function (c) { var ok = (!fam || c.getAttribute("data-famille") === fam) && (!mot || sansAccent(c.getAttribute("data-texte")).indexOf(mot) >= 0); c.hidden = !ok; if (ok) n++; });
-    compte.textContent = n + (n > 1 ? " buildings" : " building"); rien.hidden = n > 0;
+    compte.textContent = n + (n > 1 ? " buildings" : " building"); rien.hidden = n > 0; remonter();
   }
   boutons.forEach(function (b) { b.addEventListener("click", function () {
     fam = b.getAttribute("data-fam"); boutons.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); }); filtrer(); }); });

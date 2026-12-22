@@ -16,7 +16,7 @@
 <script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
 <link rel="stylesheet" href="../ajouts-v6.css?v=1">
 
-<link rel="stylesheet" href="../style-maquettes.css?v=1">
+<link rel="stylesheet" href="../style-maquettes.css?v=2">
 <link rel="stylesheet" href="../langue.css?v=3">
 <link rel="stylesheet" href="../petit-ecran.css?v=1">
 <link rel="stylesheet" href="../theme-clair.css?v=1">
@@ -59,12 +59,12 @@
   <form class="v6-filtres" role="search" aria-label="Search for a building" onsubmit="return false">
     <label class="v6-cherche"><span class="cache">Search for a building</span><input type="search" id="v6-bat-mot" enterkeyhint="search" placeholder="A word: bread, iron, wool, well…" autocomplete="off"></label>
     <div class="v6-familles" role="group" aria-label="Categories">
-      <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">All 60</button>
+      <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">All 59</button>
       <button type="button" class="v6-fam" data-fam="bois" aria-pressed="false">Wood 6</button>
-      <button type="button" class="v6-fam" data-fam="pierre-et-mines" aria-pressed="false">Stone and mines 4</button>
-      <button type="button" class="v6-fam" data-fam="industrie" aria-pressed="false">Industry 9</button>
+      <button type="button" class="v6-fam" data-fam="pierre-et-mines" aria-pressed="false">Stone and mines 6</button>
+      <button type="button" class="v6-fam" data-fam="industrie" aria-pressed="false">Industry 8</button>
       <button type="button" class="v6-fam" data-fam="agriculture-et-elevage" aria-pressed="false">Farming and livestock 9</button>
-      <button type="button" class="v6-fam" data-fam="nourriture" aria-pressed="false">Food <small>4</small></button>
+      <button type="button" class="v6-fam" data-fam="nourriture" aria-pressed="false">Food <small>2</small></button>
       <button type="button" class="v6-fam" data-fam="stockage-et-transport" aria-pressed="false">Storage and transport 6</button>
       <button type="button" class="v6-fam" data-fam="habitation-et-vie" aria-pressed="false">Housing and life 6</button>
       <button type="button" class="v6-fam" data-fam="commerce" aria-pressed="false">Trade 2</button>
@@ -72,7 +72,7 @@
       <button type="button" class="v6-fam" data-fam="artisans" aria-pressed="false">Artisans 11</button>
     </div>
   </form>
-  <p class="v6-compte" id="v6-bat-compte" aria-live="polite">60 buildings</p>
+  <p class="v6-compte" id="v6-bat-compte" aria-live="polite">59 buildings</p>
   <div class="v6-bats" id="v6-bats">
       <article class="v6-bat" data-famille="bois" data-texte="logging camp it cuts trees and turns them into logs for building. produces timber, not firewood. up to 3 oxen since update 8. it stops working when the region's timber stock is full. ✔ confirmed guides: 2 getting through your first winter: the basics 20 the forest, sector by sector 31 every building, one profile at a time 33 common problems sources: official notes, update 8 (aug 27, 2026) · 31 every building, one profile at a time">
         <span class="ico v6-bat-ico" style="background-position:0% 33.333%" aria-hidden="true"></span>
@@ -128,14 +128,23 @@
         <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-03.html"><b>3</b>Getting through your first winter: on the Challenging setting</a> <a class="v6-guide" href="guide-10.html"><b>10</b>Workshops: production chains</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
         <p class="v6-bat-src">Sources: official wiki · official announcement 0.8.117 (Oct 31, 2026)</p></div>
       </article>
-      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="quarry it extracts stone from a stone deposit. produces rough stone. 4 families; stock of about 50. according to players guides: 21 mines, stone, clay, iron and salt 31 every building, one profile at a time sources: 31 every building, one profile at a time · official wiki (2025)">
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="stone gatherer camp it extracts stone from a stone deposit. produces stone. 4 families; stock of about 50. according to players guides: 21 mines, stone, clay, iron and salt 31 every building, one profile at a time sources: 31 every building, one profile at a time · official wiki (2025)">
         <span class="ico v6-bat-ico" style="background-position:40% 33.333%" aria-hidden="true"></span>
-        <div><h3>Quarry</h3>
+        <div><h3>Stone gatherer camp</h3>
         <p class="v6-bat-phrase">It extracts stone from a stone deposit.</p>
-        <p class="v6-bat-detail">Produces rough stone. 4 families; stock of about 50.</p>
+        <p class="v6-bat-detail">Produces stone. 4 families; stock of about 50.</p>
         <p class="v6-bat-marque"><span class="m m-j">according to players</span></p>
         <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, stone, clay, iron and salt</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
         <p class="v6-bat-src">Sources: <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a> · official wiki (2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="quarry it digs rough stone from a stone deposit. added by update 5. cost: 2 timber + 6 planks (not confirmed for 0.8.117). families: not published. ✔ confirmed : it exists / not published : families guides: 21 mines, stone, clay, iron and salt 31 every building, one profile at a time sources: official notes, update 5 (dec 19, 2025) and beta 0.8.046 (dec 1, 2025)">
+        
+        <div><h3>Quarry</h3>
+        <p class="v6-bat-phrase">It digs rough stone from a stone deposit.</p>
+        <p class="v6-bat-detail">Added by Update 5. Cost: 2 timber + 6 planks (not confirmed for 0.8.117). Families: not published.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ confirmed</span>: it exists / <span class="m m-v">not published</span>: families</p>
+        <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, stone, clay, iron and salt</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
+        <p class="v6-bat-src">Sources: official notes, Update 5 (Dec 19, 2025) and beta 0.8.046 (Dec 1, 2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="mining pit it brings iron ore, clay or salt out of a deposit. produces ore, clay or salt depending on the deposit. upkeep in tools. 4 families. according to players guides: 21 mines, stone, clay, iron and salt 31 every building, one profile at a time sources: 31 every building, one profile at a time · 10 workshops: production chains">
         <span class="ico v6-bat-ico" style="background-position:60% 33.333%" aria-hidden="true"></span>
@@ -163,6 +172,15 @@
         <p class="v6-bat-marque"><span class="m m-j">according to players</span></p>
         <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-10.html"><b>10</b>Workshops: production chains</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, stone, clay, iron and salt</a></p>
         <p class="v6-bat-src">Sources: citybuilder.tools</p></div>
+      </article>
+      <article class="v6-bat" data-famille="pierre-et-mines" data-texte="lime kiln it makes mortar. added by update 5. input, cost and families: not confirmed. ✔ confirmed : it exists / not published : figures guides: 10 workshops: production chains 21 mines, stone, clay, iron and salt 31 every building, one profile at a time sources: official notes, update 5 (dec 19, 2025)">
+        
+        <div><h3>Lime kiln</h3>
+        <p class="v6-bat-phrase">It makes mortar.</p>
+        <p class="v6-bat-detail">Added by Update 5. Input, cost and families: not confirmed.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ confirmed</span>: it exists / <span class="m m-v">not published</span>: figures</p>
+        <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-10.html"><b>10</b>Workshops: production chains</a> <a class="v6-guide" href="guide-21.html"><b>21</b>Mines, stone, clay, iron and salt</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
+        <p class="v6-bat-src">Sources: official notes, Update 5 (Dec 19, 2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="bloomery it smelts ore into iron slabs. 1 ore → 1 slab. needs: fuel + maintenance tools. 2 families. ✔ confirmed guides: 10 workshops: production chains 12 workshops: making a workshop as efficient as possible 21 mines, stone, clay, iron and salt sources: official wiki (dec 15, 2025)">
         <span class="ico v6-bat-ico" style="background-position:80% 33.333%" aria-hidden="true"></span>
@@ -217,15 +235,6 @@
         <p class="v6-bat-marque"><span class="m m-ok">✔ confirmed</span></p>
         <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-10.html"><b>10</b>Workshops: production chains</a> <a class="v6-guide" href="guide-12.html"><b>12</b>Workshops: making a workshop as efficient as possible</a></p>
         <p class="v6-bat-src">Sources: official wiki (Dec 15, 2025)</p></div>
-      </article>
-      <article class="v6-bat" data-famille="industrie" data-texte="dyer's workshop it makes dyes from berries. berries → dyes. 4 families. according to players guides: 31 every building, one profile at a time sources: 31 every building, one profile at a time">
-        
-        <div><h3>Dyer's workshop</h3>
-        <p class="v6-bat-phrase">It makes dyes from berries.</p>
-        <p class="v6-bat-detail">Berries → dyes. 4 families.</p>
-        <p class="v6-bat-marque"><span class="m m-j">according to players</span></p>
-        <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
-        <p class="v6-bat-src">Sources: <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="construction yard it stores materials and delivers them to building sites; it builds faster when maintained. construction +50% if well maintained; ox cart for timber; “advanced constructions” require assigned builders. cost not published. ✔ confirmed guides: 13 laying out your village: plots, roads and market 31 every building, one profile at a time sources: official notes, update 8 (aug 27, 2026)">
         
@@ -317,14 +326,14 @@
         <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-09.html"><b>9</b>Food: fishing, hunting and foraging</a> <a class="v6-guide" href="guide-17.html"><b>17</b>Vegetable gardens, orchards and apiaries</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
         <p class="v6-bat-src">Sources: <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a> · our research</p></div>
       </article>
-      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="apiary it produces honey; seasonal since update 8. honey. limit on apiaries per region. ✔ confirmed : seasonal / not published : limit guides: 17 vegetable gardens, orchards and apiaries 31 every building, one profile at a time sources: official notes, update 8 (aug 27, 2026) · our research">
+      <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="apiary it produces honey; seasonal since update 8. honey. limit on apiaries per region. backyard extension since update 5. ✔ confirmed : seasonal / not published : limit guides: 17 vegetable gardens, orchards and apiaries 31 every building, one profile at a time sources: official notes, update 8 (aug 27, 2026) · our research">
         <span class="ico v6-bat-ico" style="background-position:20% 100.000%" aria-hidden="true"></span>
         <div><h3>Apiary</h3>
         <p class="v6-bat-phrase">It produces honey; seasonal since Update 8.</p>
-        <p class="v6-bat-detail">Honey. Limit on apiaries per region.</p>
-        <p class="v6-bat-marque"><span class="m m-ok">✔ confirmed</span>: seasonal / <span class="m m-v">not published</span>: limit</p>
+        <p class="v6-bat-detail">Honey. Limit on apiaries per region. Backyard extension since Update 5.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ confirmed</span>: extension, seasonal / <span class="m m-v">not published</span>: limit</p>
         <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-17.html"><b>17</b>Vegetable gardens, orchards and apiaries</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
-        <p class="v6-bat-src">Sources: official notes, Update 8 (Aug 27, 2026) · our research</p></div>
+        <p class="v6-bat-src">Sources: official notes, Updates 5 (Dec 19, 2025) and 8 (Aug 27, 2026) · our research</p></div>
       </article>
       <article class="v6-bat" data-famille="nourriture" data-texte="windmill it grinds grain into flour; better away from trees and buildings. 1 grain → 1 flour. 3 families. according to players guides: 8 food: meals and drinks 31 every building, one profile at a time sources: 31 every building, one profile at a time · citybuilder.tools">
         <span class="ico v6-bat-ico" style="background-position:20% 66.667%" aria-hidden="true"></span>
@@ -343,24 +352,6 @@
         <p class="v6-bat-marque"><span class="m m-j">according to players</span></p>
         <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-08.html"><b>8</b>Food: meals and drinks</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
         <p class="v6-bat-src">Sources: <a class="v6-guide" href="guide-08.html"><b>8</b>Food: meals and drinks</a> · <a class="v6-guide" href="guide-10.html"><b>10</b>Workshops: production chains</a></p></div>
-      </article>
-      <article class="v6-bat" data-famille="nourriture" data-texte="food cart it sells bread for regional wealth, at the market. 4 wealth → 1 bread (“foreign suppliers” perk). according to players guides: 22 trade and money 31 every building, one profile at a time sources: 31 every building, one profile at a time">
-        
-        <div><h3>Food cart</h3>
-        <p class="v6-bat-phrase">It sells bread for regional wealth, at the market.</p>
-        <p class="v6-bat-detail">4 wealth → 1 bread (“Foreign Suppliers” perk).</p>
-        <p class="v6-bat-marque"><span class="m m-j">according to players</span></p>
-        <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-22.html"><b>22</b>Trade and money</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
-        <p class="v6-bat-src">Sources: <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p></div>
-      </article>
-      <article class="v6-bat" data-famille="nourriture" data-texte="firewood cart it sells firewood for wealth, at the market. 1 wealth → 1 firewood. according to players guides: 22 trade and money 31 every building, one profile at a time sources: 31 every building, one profile at a time">
-        
-        <div><h3>Firewood cart</h3>
-        <p class="v6-bat-phrase">It sells firewood for wealth, at the market.</p>
-        <p class="v6-bat-detail">1 wealth → 1 firewood.</p>
-        <p class="v6-bat-marque"><span class="m m-j">according to players</span></p>
-        <p class="v6-bat-guides">Guides: <a class="v6-guide" href="guide-22.html"><b>22</b>Trade and money</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p>
-        <p class="v6-bat-src">Sources: <a class="v6-guide" href="guide-31.html"><b>31</b>Every building, one profile at a time</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="granary it stores food and sets up market stalls. stock of about 500 (large granary: about 2,500). each granary only supplies its own stalls (update 5). 3 families. ✔ confirmed : stall rule / according to players : figures guides: 8 food: meals and drinks 14 placing your marketplace, wells and storehouses 33 common problems sources: official notes, update 5 (dec 19, 2025) · 31 every building, one profile at a time">
         <span class="ico v6-bat-ico" style="background-position:60% 0.000%" aria-hidden="true"></span>
@@ -631,7 +622,7 @@
 <button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Light mode" title="Light mode"><span aria-hidden="true">☀</span></button>
 
 
-<script src="ajouts-v6.js?v=20261220en" defer></script>
+<script src="ajouts-v6.js?v=20261222en" defer></script>
 
 <script src="../menu.js?v=1" defer></script>
 </body>

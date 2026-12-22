@@ -1,4 +1,4 @@
-/* NOUVEL ACCUEIL v6 (10/12/2026) : la recherche dans les 46 guides, et la fenêtre « Nous contacter ».
+/* NOUVEL ACCUEIL v6 (10/12/2026) : la recherche dans les 49 guides, et la fenêtre « Nous contacter ».
    Rien n'est envoyé sur Internet : la recherche lit seulement le tableau des guides de cette page. */
 (function () {
   "use strict";
