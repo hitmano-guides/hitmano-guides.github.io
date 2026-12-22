@@ -22,3 +22,6 @@ html.clair[lang] .v6-noeud.estompe{opacity:1;background:#efe5d0;border-color:#d3
 html.clair[lang] .v6-noeud.estompe :is(b,span,em){color:#695843}
 html.clair[lang] .v6-noeud.estompe .m-v{color:#584731}
 html.clair[lang] .v6-detail{background:#f6ebd5}
+
+/* Liens de la page Vie privée et du pied de page en thème clair (couleur déjà utilisée pour les liens des listes) */
+html.clair :is(.v6-prive p a:not(.bouton),.v6-prive li a,footer .lien-prive){color:#7a3f0c}

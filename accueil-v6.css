@@ -214,3 +214,6 @@ body > .barre{padding-left:24px;padding-right:24px}
 /* 10/12/2026 : le bandeau « Propose tes idées » (image du propriétaire, 3:1, posée telle quelle) */
 .a6-bandeau{margin:24px 0 0;padding:0;border-top:3px solid var(--brique)}
 .a6-bandeau img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+
+/* Lien « Vie privée » de la phrase 🔒 de la boîte à idées */
+.vie-privee a{color:var(--or);text-decoration:underline}

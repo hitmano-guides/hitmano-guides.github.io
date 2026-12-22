@@ -167,3 +167,13 @@ html.clair [data-style~="maquettes"] .c-haut .v6-entete.vraie + .c-titre h1{text
 /* le parcours : les cartes des 10 conseils, numérotées */
 [data-style~="maquettes"] .v6-parcours .v6-lien .v6-guide{margin-right:10px}
 [data-style~="maquettes"] .v6-gcarte{scroll-margin-top:20px}
+
+/* Page Vie privée : colonne de lecture (même largeur que le titre), fiche et volet */
+[data-style~="maquettes"] .v6-prive :is(.v6-bloc,.v6-note,.v6-retour,.v6-som){max-width:620px}
+[data-style~="maquettes"] .v6-prive .v6-bloc p{line-height:1.6;margin:0 0 10px}
+[data-style~="maquettes"] .v6-prive a{overflow-wrap:anywhere}
+[data-style~="maquettes"] .v6-prive-fiche li{margin:0 0 12px}
+[data-style~="maquettes"] .v6-prive-volet{margin:10px 0 0}
+[data-style~="maquettes"] .v6-prive-conseil{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--or);background:var(--carte);font-size:17px}
+[data-style~="maquettes"] .v6-prive-bref{margin-top:0}
+@media print{[data-style~="maquettes"] .v6-prive details>*{display:block}}
