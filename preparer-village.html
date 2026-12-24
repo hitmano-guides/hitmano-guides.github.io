@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr" data-site="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prépare ton village · Phase bêta test</title>
+<meta name="description" content="Dessine ton village Manor Lords avant de le construire : routes, parcelles, puits, champs et bâtiments, vus du dessus. Outil de joueur gratuit, en phase bêta test.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les guides Manor Lords">
+<meta property="og:title" content="Prépare ton village · Phase bêta test">
+<meta property="og:description" content="Dessine ton village Manor Lords avant de le construire : routes, parcelles, puits, champs et bâtiments, vus du dessus. Outil de joueur gratuit, en phase bêta test.">
+<meta property="og:url" content="https://guide.manorlords.xperium.be/preparer-village.html">
+<meta property="og:image" content="https://guide.manorlords.xperium.be/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un arbre lumineux doré sur fond noir, avec le titre Manor Lords, par Hitmano">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="village/polices.css?v=20261224a">
+<link rel="stylesheet" href="village/style.css?v=20261224a">
+<link rel="stylesheet" href="village/site.css?v=20261224a">
+<link rel="stylesheet" href="barre.css?v=1">
+<link rel="stylesheet" href="langue.css?v=3">
+<link rel="stylesheet" href="petit-ecran.css?v=1">
+<link rel="stylesheet" href="village/apres.css?v=20261224a">
+<link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/preparer-village.html">
+<link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/preparer-village.html">
+</head>
+<body>
+<a class="aller" href="#dessus">Aller à la carte</a>
+  <nav class="barre" aria-label="Navigation principale">
+    <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
+    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
+    <ul class="menu" id="menu-site">
+      <li><a href="index.html">ACCUEIL</a></li>
+      <li><a href="index.html#menu">LE MENU</a></li>
+      <li><a href="commencer.html">COMMENCER</a></li>
+      <li><a href="guides.html">LES GUIDES</a></li>
+      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
+      <li><a href="cartes.html">LES CARTES</a></li>
+      <li><a href="calculs.html">CALCULS</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
+    </ul>
+    <span class="langue" role="group" aria-label="Langue"><b aria-current="true">FR</b><a href="en/preparer-village.html" hreflang="en" lang="en" aria-label="English: read this page in English">EN</a></span>
+    <a class="contact-bouton" href="index.html#contact">Nous contacter</a>
+  </nav>
+<div class="haut">
+  <div class="titre"><h1 data-t="titre"></h1><p><b class="beta" data-t="beta"></b> <span data-t="pour"></span></p></div>
+  <div class="groupe" id="plans"><button type="button" class="bt" data-a="plan:plan1" data-t="plan1"></button><button type="button" class="bt" data-a="plan:plan2" data-t="plan2"></button><button type="button" class="bt" data-a="plan:plan3" data-t="plan3"></button><button type="button" class="bt" data-a="plan:vide" data-t="vide"></button></div>
+  <div class="groupe droite"><button type="button" class="bt" data-a="annuler" id="b-annuler">↶ <span data-t="annuler"></span></button><button type="button" class="bt" data-a="retablir" id="b-retablir">↷ <span data-t="retablir"></span></button><button type="button" class="bt" data-a="toutEffacer" data-t="toutEffacer"></button><button type="button" class="bt or" data-a="image" id="b-image" data-t="image"></button></div>
+</div>
+<main>
+  <aside id="gauche"><h2 data-t="aPoser"></h2><button type="button" class="fermer" data-a="fermer:gauche" aria-label="×">✕</button>
+    <label class="cherche"><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="none" stroke="#d9ab52" stroke-width="2"/><path d="M9.5 9.5 14 14" stroke="#d9ab52" stroke-width="2"/></svg><input id="cherche" type="search" autocomplete="off"></label>
+    <div id="liste"></div></aside>
+  <section id="centre">
+    <div id="zone"><canvas id="carte"></canvas><canvas id="dessus" tabindex="0"></canvas><div id="attente"></div><div id="loupe"><button type="button" class="bt" id="b-plus" data-a="zoom:1">+</button><button type="button" class="bt" id="b-moins" data-a="zoom:-1">−</button><button type="button" class="bt petit" id="b-voir" data-a="toutVoir" data-t="toutVoir"></button></div>
+      <div id="menu" hidden></div><div id="info" role="status" aria-live="polite"></div></div>
+    <div class="bas"><button type="button" class="bt mince" data-a="ouvrir:gauche" id="b-gauche" data-t="aPoser"></button>
+      <span class="outils"><button type="button" class="bt" data-a="outil:parcelle" data-t="parcelle"></button><button type="button" class="bt" data-a="outil:route" data-t="route"></button><button type="button" class="bt" data-a="outil:champ" data-t="champ"></button><button type="button" class="bt" data-a="outil:pature" data-t="pature"></button><button type="button" class="bt" data-a="outil:effacer" data-t="gomme"></button></span>
+      <button type="button" class="bt" data-a="menu" id="b-menu" aria-expanded="false" aria-controls="menu"></button>
+      <button type="button" class="bt mince" data-a="ouvrir:droite" id="b-droite" data-t="conseils"></button>
+      <span id="t-lieu"><button type="button" class="bt" id="b-tuto" aria-expanded="false" aria-controls="tuto"></button></span></div>
+    <p id="aide"></p>
+  </section>
+  <aside id="droite"><button type="button" class="fermer" data-a="fermer:droite" aria-label="×">✕</button><section id="tuto" hidden></section><div id="panneau"></div></aside>
+</main>
+<footer><span data-t="credit"></span> · <a class="lien-prive" href="vie-privee.html">Vie privée</a></footer>
+<dialog id="question"><p></p><div><button type="button" class="bt or" value="oui" data-t="oui"></button><button type="button" class="bt" value="non" data-t="non"></button></div></dialog>
+<script src="village/images.js?v=20261224a"></script><script src="village/plans.js?v=20261224a"></script><script src="village/noms.js?v=20261224a"></script><script src="village/textes.js?v=20261224a"></script><script src="village/tutoriel.js?v=20261224a"></script><script src="village/dessin.js?v=20261224a"></script><script src="village/app.js?v=20261224a"></script>
+<script src="compteur.js" defer></script>
+<script src="menu.js?v=1" defer></script>
+</body>
+</html>

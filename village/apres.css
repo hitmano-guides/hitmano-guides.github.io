@@ -1,0 +1,8 @@
+/* chargé en dernier : l'outil tient dans la fenêtre, sous la vraie barre */
+body > .barre{flex:none;font-size:19px;line-height:1.6}
+@media(max-width:760px){body > .barre{font-size:18px}}
+.marque img{max-width:100%;height:auto;display:block}
+html,body{overflow-x:clip}
+html[lang] body{padding-bottom:0}
+.barre .emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-style:normal;letter-spacing:0}
+footer a,#panneau a{color:var(--or-vif)}

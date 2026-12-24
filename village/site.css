@@ -1,0 +1,18 @@
+/* « Prépare ton village » sur le site : la barre reprend les règles de base.css (fabriqué par mettre-en-site.js). */
+:root{--or-pale:#f3dfb0;--bord-fort:rgba(217,171,82,.55);--titre:"Cinzel","Trajan Pro",Georgia,serif;--sous-barre:85px}
+.aller{position:absolute;left:12px;top:-60px;background:var(--or);color:#1a0f08;padding:10px 16px;border-radius:6px;z-index:20;font-weight:600}
+.aller:focus{top:12px}
+.barre{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:1240px;width:100%;margin:0 auto;padding:22px 24px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--or-pale);font-family:var(--titre);font-weight:700;letter-spacing:.14em;font-size:15px}
+.marque img{width:30px;height:30px;border-radius:50%;border:1px solid var(--bord-fort)}
+.menu{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--or-pale);text-decoration:none;
+  font-family:var(--titre);font-size:13px;letter-spacing:.14em;border-radius:999px;transition:background .2s;white-space:nowrap}
+.menu a:hover,.menu a:focus-visible{background:rgba(217,171,82,.14)}
+@media (max-width:760px){
+  .menu li{display:none}
+  .menu li.idee{display:block}
+  .menu a{font-size:12px;padding:0 12px;border:1px solid var(--bord-fort);background:rgba(11,8,6,.5)}
+  .barre{padding:16px}
+}

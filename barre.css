@@ -40,3 +40,25 @@ html.clair body > .barre .menu a{color:#4a3216}
 html.clair body > .barre .marque{color:#3a240f}
 /* les ancres (#…) s'arrêtent sous la barre, pas derrière */
 html{scroll-padding-top:96px}
+
+/* 24/12/2026 : de 701 à 1023 px, des liens étaient cachés et « Nous contacter » parfois coupé. Le bouton « Menu » ouvre les 8 liens. */
+@media screen and (min-width:701px) and (max-width:1023px){
+  html[lang] body .barre .menu{display:none}
+  html[lang] body .barre .menu-bouton{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-height:44px;padding:0 18px;font:700 13px/1 var(--titre);letter-spacing:.1em;color:var(--or-pale);background:transparent;border:1px solid var(--or);border-radius:999px;cursor:pointer}
+  html[lang] body .barre .menu-bouton:hover{background:rgba(217,171,82,.14)}
+  html[lang] body .barre .menu-bouton:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
+  html[lang] body .barre.menu-ouvert .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 16px;background:#0b0806;border-bottom:1px solid rgba(217,171,82,.35)}
+  html[lang] body .barre.menu-ouvert .menu li{display:block}
+  html[lang] body .barre.menu-ouvert .menu a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;font-size:13px;letter-spacing:.04em;white-space:nowrap;text-align:center;border:1px solid rgba(217,171,82,.35);border-radius:6px}
+  html.clair[lang] body > .barre .menu-bouton{color:#4a3216;border-color:#8a6a34}
+  html.clair[lang] body > .barre.menu-ouvert .menu{background:#f3ead8;border-bottom-color:rgba(120,80,30,.3)}
+  html.clair[lang] body > .barre.menu-ouvert .menu a:not([aria-current]){background:transparent}
+}
+/* sans script, le bouton ne servirait à rien : les 8 liens restent affichés, sur leur propre ligne */
+@media screen and (min-width:701px) and (max-width:1023px) and (scripting:none){
+  html[lang] body .barre{flex-wrap:wrap}
+  html[lang] body .barre .menu-bouton{display:none}
+  html[lang] body .barre .menu{display:grid;grid-template-columns:repeat(4,1fr);order:5;flex:1 0 100%;margin:0}
+  html[lang] body .barre .menu li{display:block}
+}
+@media (min-width:1180px) and (max-width:1215px){ html body > .barre .menu a{letter-spacing:.06em;padding:0 7px} }
