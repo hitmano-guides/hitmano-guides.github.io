@@ -17,3 +17,14 @@
     if (ouvert() && !b.contains(e.target) && (!barre.contains(e.target) || e.target.closest(".menu a,.contact-bouton"))) mettre(false);
   });
 })();
+
+/* L'entrée « Plus » (24/12/2026) : un lien choisi, un clic ailleurs, Échap ou une fenêtre élargie la referme. Elle s'ouvre aussi sans script. */
+(function () {
+  "use strict";
+  var d = document.querySelector(".barre .plus");
+  if (!d) return;
+  document.addEventListener("click", function (e) { if (d.open && (!d.contains(e.target) || e.target.closest(".plus a"))) d.open = false; });
+  document.addEventListener("focusin", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || !d.open) return; var dedans = d.contains(document.activeElement); d.open = false; if (dedans) d.querySelector("summary").focus(); });
+  addEventListener("resize", function () { if (d.open && !d.offsetParent) d.open = false; });
+})();

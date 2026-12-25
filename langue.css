@@ -12,7 +12,7 @@ html.clair .langue a,html.clair .langue a:visited{color:#4a3216}
 /* la barre fait de la place au bouton : elle va d'un bord à l'autre, et « Propose tes idées » se cache plus tôt (« Nous contacter » y mène aussi) */
 @media (min-width:761px){ body > .barre{padding-left:24px;padding-right:24px} body > .barre .menu{margin:0 auto 0 12px} }
 @media (min-width:761px) and (max-width:1400px){ .barre .menu li.idee{display:none} }
-@media (min-width:761px) and (max-width:1179px){ .barre .menu li:nth-child(2),.barre .menu li:nth-child(3),.barre .menu li:nth-child(5){display:none} }
+@media (min-width:761px) and (max-width:1179px){ .barre .menu li:has(a[href$="#menu"]),.barre .menu li:has(a[href$="commencer.html"]),.barre .menu li:has(a[href$="#nouveau"]){display:none} }
 /* textes écrits par le style : version anglaise */
 html[lang="en"] .v6-question::before{content:"“"}html[lang="en"] .v6-question::after{content:"”"}
 html[lang="en"] main #guides .famille .carte .numero-rond::before{content:"No. "}
@@ -21,3 +21,6 @@ html[lang="en"] main #guides .famille .carte .numero-rond::before{content:"No. "
 html.clair .v6-haut .v6-verifie{color:#9fd8a8;border-color:#4c9a5a;background:rgba(20,28,18,.72)}
 /* fiches anglaises : la phrase de l'étiquette verte est plus longue, elle passe à la ligne normalement */
 html[lang="en"] [class^="lv-"] .v6-verifie,html[lang="en"] .livre .v6-verifie{display:inline-block;font-size:14px;line-height:1.5;border-radius:18px}
+/* 24/12/2026, grand terrain : sur les pages de lecture, le lien direct vers l'outil ; caché quand la place manque */
+@media (max-width:1023px){ html[lang] body .lv-barre .lv-plan{display:none} }
+@media (min-width:1024px){ html[lang] body .lv-barre .lv-accueil:has(+ .lv-plan){margin-right:0} html[lang] body .lv-barre .lv-plan{margin-left:0;margin-right:auto} }

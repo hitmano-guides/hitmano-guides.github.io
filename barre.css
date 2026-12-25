@@ -25,7 +25,7 @@
    « Propose tes idées » d'abord (le bouton « Nous contacter » mène aussi à la boîte à idées),
    puis, sous 1024 px, « Le menu », « Commencer » et « Quoi de neuf » (« Accueil », 1er lien depuis le 10/12/2026, reste toujours). */
 @media (min-width:761px) and (max-width:1179px){ .barre .menu li.idee{display:none} }
-@media (min-width:761px) and (max-width:1023px){ .barre .menu li:nth-child(2),.barre .menu li:nth-child(3),.barre .menu li:nth-child(5){display:none} }
+@media (min-width:761px) and (max-width:1023px){ .barre .menu li:has(a[href$="#menu"]),.barre .menu li:has(a[href$="commencer.html"]),.barre .menu li:has(a[href$="#nouveau"]){display:none} }
 /* en dessous de 761 px : le menu est replié (base.css) ; sous 561 px il ne reste que la marque et « Nous contacter » */
 @media (max-width:560px){ .barre .menu{display:none} }
 
@@ -41,24 +41,58 @@ html.clair body > .barre .marque{color:#3a240f}
 /* les ancres (#…) s'arrêtent sous la barre, pas derrière */
 html{scroll-padding-top:96px}
 
-/* 24/12/2026 : de 701 à 1023 px, des liens étaient cachés et « Nous contacter » parfois coupé. Le bouton « Menu » ouvre les 8 liens. */
+/* 24/12/2026 : de 701 à 1023 px, des liens étaient cachés et « Nous contacter » parfois coupé. Le bouton « Menu » ouvre les 9 liens. */
 @media screen and (min-width:701px) and (max-width:1023px){
   html[lang] body .barre .menu{display:none}
   html[lang] body .barre .menu-bouton{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-height:44px;padding:0 18px;font:700 13px/1 var(--titre);letter-spacing:.1em;color:var(--or-pale);background:transparent;border:1px solid var(--or);border-radius:999px;cursor:pointer}
   html[lang] body .barre .menu-bouton:hover{background:rgba(217,171,82,.14)}
   html[lang] body .barre .menu-bouton:focus-visible{outline:3px solid var(--or-pale);outline-offset:3px}
-  html[lang] body .barre.menu-ouvert .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 16px;background:#0b0806;border-bottom:1px solid rgba(217,171,82,.35)}
+  html[lang] body .barre.menu-ouvert .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 16px;background:#0b0806;border-bottom:1px solid rgba(217,171,82,.35)}
   html[lang] body .barre.menu-ouvert .menu li{display:block}
   html[lang] body .barre.menu-ouvert .menu a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;font-size:13px;letter-spacing:.04em;white-space:nowrap;text-align:center;border:1px solid rgba(217,171,82,.35);border-radius:6px}
   html.clair[lang] body > .barre .menu-bouton{color:#4a3216;border-color:#8a6a34}
   html.clair[lang] body > .barre.menu-ouvert .menu{background:#f3ead8;border-bottom-color:rgba(120,80,30,.3)}
   html.clair[lang] body > .barre.menu-ouvert .menu a:not([aria-current]){background:transparent}
 }
-/* sans script, le bouton ne servirait à rien : les 8 liens restent affichés, sur leur propre ligne */
+/* sans script, le bouton ne servirait à rien : les 9 liens restent affichés, sur leur propre ligne */
 @media screen and (min-width:701px) and (max-width:1023px) and (scripting:none){
   html[lang] body .barre{flex-wrap:wrap}
   html[lang] body .barre .menu-bouton{display:none}
-  html[lang] body .barre .menu{display:grid;grid-template-columns:repeat(4,1fr);order:5;flex:1 0 100%;margin:0}
+  html[lang] body .barre .menu{display:grid;grid-template-columns:repeat(3,1fr);order:5;flex:1 0 100%;margin:0}
   html[lang] body .barre .menu li{display:block}
 }
 @media (min-width:1180px) and (max-width:1215px){ html body > .barre .menu a{letter-spacing:.06em;padding:0 7px} }
+
+/* 24/12/2026, grand terrain : « Mon plan de village » reste toujours en vue ; de 1024 à 1679 px, les liens qui n'ont pas la place vont dans « Plus » : rien ne disparaît. */
+.barre .menu li.plan a{color:#ffd66b;border:1px solid #d9ae55;border-radius:6px}
+html.clair body > .barre .menu li.plan a{color:#5a3c0a;border-color:#8a6a34}
+@media (min-width:1024px) and (max-width:1679px){ html body > .barre .menu li:has(a[href$="#menu"]),html body > .barre .menu li:has(a[href$="#nouveau"]),html body > .barre .menu li.idee{display:none} }
+@media (min-width:1024px) and (max-width:1365px){ html body > .barre .menu a{letter-spacing:.04em;padding:0 7px} }
+@media (min-width:1024px) and (max-width:1199px){ html body > .barre .menu li:first-child{display:none} html body > .barre .menu a{letter-spacing:0;padding:0 5px;font-size:12px} }
+.barre .plus{display:none;position:relative;flex:none}
+@media (min-width:1024px) and (max-width:1679px){ .barre .plus{display:block;margin-right:auto} html[lang] body > .barre .menu{flex:none;margin-right:0;overflow:visible} html body > .barre .menu+.plus{margin-left:-6px} }
+@media (min-width:1024px) and (max-width:1199px){ html body > .barre{gap:10px} html body > .barre .menu{gap:2px} html[lang] body .barre .contact-bouton{padding:0 13px;font-size:12px;letter-spacing:.06em} html body > .barre .marque{letter-spacing:.08em;gap:7px} }
+@media (min-width:1200px) and (max-width:1279px){ html body > .barre{gap:12px} html body > .barre .menu a{letter-spacing:.02em;padding:0 6px} }
+@media (min-width:1200px){ .barre .plus .p-accueil{display:none} }
+html body .barre .marque img{border-radius:50%} /* l'accueil avait un logo carré */
+@media (min-width:1024px){ html body > .barre .marque{flex:none} } /* le logo reste rond et le nom entier : ce sont les liens qui se serrent */
+@media (min-width:1024px) and (max-width:1059px){ html body > .barre{gap:7px} html body > .barre .menu a{padding:0 4px} }
+@media (min-width:1200px) and (max-width:1263px){ html body > .barre{gap:8px} html body > .barre .menu a{letter-spacing:.01em;padding:0 5px} html[lang] body .barre .contact-bouton{padding:0 14px;letter-spacing:.06em} }
+@media (min-width:1680px) and (max-width:1735px){ html body > .barre .menu a{letter-spacing:.08em;padding:0 7px} }
+.barre .plus summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;box-sizing:border-box;cursor:pointer;list-style:none;font:600 13px/1 var(--titre);letter-spacing:.06em;color:var(--or-pale);border-radius:999px;white-space:nowrap}
+.barre .plus summary::-webkit-details-marker{display:none}
+.barre .plus summary::after{content:"";border:5px solid transparent;border-top-color:currentColor;border-bottom:0}
+.barre .plus[open] summary::after{transform:rotate(180deg)}
+.barre .plus summary:hover,.barre .plus[open] summary{background:rgba(217,171,82,.18)}
+.barre .plus :is(summary,a):focus-visible{outline:3px solid var(--or-pale);outline-offset:2px}
+.barre .plus ul{position:absolute;top:calc(100% + 8px);right:0;z-index:70;min-width:230px;margin:0;padding:8px;list-style:none;background:#0b0806;border:1px solid rgba(217,171,82,.55);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.barre .plus li{margin:0;padding:0}
+.barre .plus a{display:flex;align-items:center;min-height:44px;padding:0 14px;font:600 13px/1 var(--titre);letter-spacing:.08em;color:var(--or-pale);text-decoration:none;white-space:nowrap;border-radius:6px}
+.barre .plus a:hover{background:rgba(217,171,82,.18)}
+.barre .plus a[aria-current]{background:rgba(217,171,82,.18);color:#fff3dc}
+@media (max-width:1199px){ .barre .plus summary{font-size:12px;padding:0 7px;letter-spacing:0} .barre .plus:has(a[aria-current]) summary{background:rgba(217,171,82,.18);color:#fff3dc} }
+html.clair body > .barre .plus :is(summary,a){color:#4a3216}
+html.clair body > .barre .plus ul{background:#f3ead8;border-color:rgba(120,80,30,.5)}
+@media (min-width:1024px){ html[lang] body .barre .menu li.plan,html[lang] body .barre .menu li:has(a[href$="commencer.html"]){display:list-item} }
+@media (min-width:1024px){ html body > .barre:has(button.contact-bouton) .menu a{padding-top:8px;padding-bottom:8px} }
+@media (min-width:1024px) and (max-width:1199px){ html body > .barre:has(button.contact-bouton) .menu a{padding-top:9px;padding-bottom:9px} } /* accueil : la zone de clic garde sa hauteur */

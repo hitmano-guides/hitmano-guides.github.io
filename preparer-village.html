@@ -19,13 +19,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un arbre lumineux doré sur fond noir, avec le titre Manor Lords, par Hitmano">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="village/polices.css?v=20261224a">
-<link rel="stylesheet" href="village/style.css?v=20261224a">
-<link rel="stylesheet" href="village/site.css?v=20261224a">
-<link rel="stylesheet" href="barre.css?v=1">
-<link rel="stylesheet" href="langue.css?v=3">
+<link rel="stylesheet" href="village/polices.css?v=20261226g">
+<link rel="stylesheet" href="village/style.css?v=20261226g">
+<link rel="stylesheet" href="village/site.css?v=20261226g">
+<link rel="stylesheet" href="barre.css?v=2">
+<link rel="stylesheet" href="langue.css?v=4">
 <link rel="stylesheet" href="petit-ecran.css?v=1">
-<link rel="stylesheet" href="village/apres.css?v=20261224a">
+<link rel="stylesheet" href="village/apres.css?v=20261226g">
+<link rel="stylesheet" href="village/telephone.css?v=20261226g">
+<script>if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700)document.documentElement.classList.add('tel')</script>
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/preparer-village.html">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/preparer-village.html">
 </head>
@@ -36,14 +38,21 @@
     <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
     <ul class="menu" id="menu-site">
       <li><a href="index.html">ACCUEIL</a></li>
-      <li><a href="index.html#menu">LE MENU</a></li>
+      <li><a href="index.html#menu">LES RUBRIQUES</a></li>
       <li><a href="commencer.html">COMMENCER</a></li>
       <li><a href="guides.html">LES GUIDES</a></li>
+      <li class="plan"><a href="preparer-village.html" aria-current="page">MON PLAN DE VILLAGE</a></li>
       <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
       <li><a href="cartes.html">LES CARTES</a></li>
       <li><a href="calculs.html">CALCULS</a></li>
       <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
     </ul>
+    <details class="plus"><summary>PLUS</summary><ul>
+      <li class="p-accueil"><a href="index.html">ACCUEIL</a></li>
+      <li><a href="index.html#menu">LES RUBRIQUES</a></li>
+      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
+    </ul></details>
     <span class="langue" role="group" aria-label="Langue"><b aria-current="true">FR</b><a href="en/preparer-village.html" hreflang="en" lang="en" aria-label="English: read this page in English">EN</a></span>
     <a class="contact-bouton" href="index.html#contact">Nous contacter</a>
   </nav>
@@ -57,7 +66,7 @@
     <label class="cherche"><svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="none" stroke="#d9ab52" stroke-width="2"/><path d="M9.5 9.5 14 14" stroke="#d9ab52" stroke-width="2"/></svg><input id="cherche" type="search" autocomplete="off"></label>
     <div id="liste"></div></aside>
   <section id="centre">
-    <div id="zone"><canvas id="carte"></canvas><canvas id="dessus" tabindex="0"></canvas><div id="attente"></div><div id="loupe"><button type="button" class="bt" id="b-plus" data-a="zoom:1">+</button><button type="button" class="bt" id="b-moins" data-a="zoom:-1">−</button><button type="button" class="bt petit" id="b-voir" data-a="toutVoir" data-t="toutVoir"></button></div>
+    <div id="zone"><canvas id="carte"></canvas><canvas id="dessus" tabindex="0"></canvas><div id="attente"></div><div id="loupe"><button type="button" class="bt" id="b-plus" data-a="zoom:1">+</button><button type="button" class="bt" id="b-moins" data-a="zoom:-1">−</button><button type="button" class="bt petit" id="b-voir" data-a="toutVoir"></button></div><div id="mini" hidden><div><span data-t="petiteCarte"></span><button type="button" id="mini-x" data-a="mini">×</button></div><div id="mini-vue"><canvas id="mini-carte"></canvas><i id="mini-cadre"></i></div></div><button type="button" class="bt petit" id="b-mini" data-a="mini" data-t="petiteCarte" hidden></button><div id="bande" data-t="bande" hidden></div>
       <div id="menu" hidden></div><div id="info" role="status" aria-live="polite"></div></div>
     <div class="bas"><button type="button" class="bt mince" data-a="ouvrir:gauche" id="b-gauche" data-t="aPoser"></button>
       <span class="outils"><button type="button" class="bt" data-a="outil:parcelle" data-t="parcelle"></button><button type="button" class="bt" data-a="outil:route" data-t="route"></button><button type="button" class="bt" data-a="outil:champ" data-t="champ"></button><button type="button" class="bt" data-a="outil:pature" data-t="pature"></button><button type="button" class="bt" data-a="outil:effacer" data-t="gomme"></button></span>
@@ -70,8 +79,8 @@
 </main>
 <footer><span data-t="credit"></span> · <a class="lien-prive" href="vie-privee.html">Vie privée</a></footer>
 <dialog id="question"><p></p><div><button type="button" class="bt or" value="oui" data-t="oui"></button><button type="button" class="bt" value="non" data-t="non"></button></div></dialog>
-<script src="village/images.js?v=20261224a"></script><script src="village/plans.js?v=20261224a"></script><script src="village/noms.js?v=20261224a"></script><script src="village/textes.js?v=20261224a"></script><script src="village/tutoriel.js?v=20261224a"></script><script src="village/dessin.js?v=20261224a"></script><script src="village/app.js?v=20261224a"></script>
+<script src="village/images.js?v=20261226g"></script><script src="village/plans.js?v=20261226g"></script><script src="village/noms.js?v=20261226g"></script><script src="village/textes.js?v=20261226g"></script><script src="village/tutoriel.js?v=20261226g"></script><script src="village/dessin.js?v=20261226g"></script><script src="village/textes-doigt.js?v=20261226g"></script><script src="village/telephone.js?v=20261226g"></script><script src="village/app.js?v=20261226g"></script>
 <script src="compteur.js" defer></script>
-<script src="menu.js?v=1" defer></script>
+<script src="menu.js?v=2" defer></script>
 </body>
 </html>

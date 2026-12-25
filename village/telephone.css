@@ -1,0 +1,65 @@
+/* Version téléphone : tout est sous « .tel », le PC n'en voit rien. */
+.tel{color-scheme:dark;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;--clavier:0px;--vu:100vh;--pied:62px}
+.tel body{overflow:hidden!important;font-size:16px;-webkit-tap-highlight-color:transparent}
+.tel body>:is(.barre,.haut,footer,.aller,.site),.tel :is(.bas,#aide,#gauche,#droite,#bande,#b-mini,#menu,#mini-x,#mini>div:first-child),.tel .v6-theme{display:none!important}
+.tel main,.tel #centre{display:contents}
+.tel #zone{position:fixed;inset:0;min-height:0;border-radius:0;z-index:1;background:#3f5220;touch-action:none}
+.tel #dessus{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.tel #dessus:focus-visible{outline:0}
+.tel #attente{background:var(--noir);font-size:20px;z-index:2;color:var(--or-vif)}.tel #attente:empty::before{content:'La carte se prépare…'}.tel:lang(en) #attente:empty::before{content:'Preparing the map…'}
+.tel .tb,.tel :is(#b-annuler,#b-retablir,#b-plus,#b-moins,#b-voir){display:flex;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:48px;padding:2px 6px;border:1px solid #8a6a45;border-radius:10px;background:#17100c;color:#f1e6cf;font:600 15px/1.15 'EB Garamond',Georgia,serif;text-align:center;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tel .tb.or{background:var(--or);color:#1a120e;border-color:#e8bd66}.tel .tb:disabled,.tel :is(#b-annuler,#b-retablir,#b-plus,#b-moins):disabled{opacity:.42}
+.tel .tb.g,.tel :is(#b-annuler,#b-retablir,#b-plus,#b-moins){font-size:24px;padding:0;width:48px;flex:none}
+.tel .tb:active:not(:disabled){border-color:var(--or-vif)}
+#tl-haut,#tl-pied,#tl-fiche,#tl-premiere{position:fixed;z-index:20;color:#f1e6cf}
+#tl-haut{left:0;right:0;top:0;display:flex;gap:6px;padding:6px;background:#0d0907e8;border-bottom:1px solid #4a382a;touch-action:none}
+#tl-haut .p{flex:1;min-width:0;font-size:16px}#tl-haut .p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tel #b-annuler span,.tel #b-retablir span{display:none}
+.tel #loupe{right:6px;top:68px;gap:6px;flex-direction:column;align-items:flex-end}.tel #b-voir{font-size:0;width:48px;padding:0}.tel #b-voir::before{content:'';width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M2 7V2h5M15 2h5v5M20 15v5h-5M7 20H2v-5' fill='none' stroke='%23f1e6cf' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+.tel #loupe .bt{background:#17100cf2}
+#tl-pied{left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#0d0907ee;border-top:1px solid #4a382a;touch-action:none}
+#tl-pied .l{display:flex;gap:6px}#tl-pied .l>.tb{flex:1 1 0;min-width:48px;position:relative}#tl-pied .fl{font-size:22px}
+#tl-pied .aide{margin:0;padding:0 4px;text-align:center;font:italic 14.5px/1.25 'EB Garamond',Georgia,serif;color:#d8c7a8}
+.pastille{position:absolute;right:3px;top:3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d8372a;color:#fff;font:700 12px/18px 'EB Garamond',serif}
+#tl-fiche{left:0;right:0;bottom:var(--clavier);max-height:min(72%,calc(var(--vu) - 8px));display:flex;flex-direction:column;background:#150f0b;border-top:2px solid var(--or);border-radius:16px 16px 0 0;outline:0;z-index:30}
+#tl-fiche header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px 6px;touch-action:none;flex:none;cursor:grab}#tl-fiche header i{position:absolute;left:50%;top:5px;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:#8a6a45}
+#tl-fiche h2{margin:0;font-size:17px;line-height:1.2;color:var(--or-vif)}
+#tl-corps{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 10px 12px;min-height:0;scrollbar-width:thin;scrollbar-color:var(--trait2) transparent}
+#tl-corps>*{display:none}#tl-fiche[data-k=poser] #tl-poser,#tl-fiche:is([data-k=reglages],[data-k=conseils]) #panneau,#tl-fiche[data-k=carte] #mini,#tl-fiche:is([data-k=outils],[data-k=plus],[data-k=plans],[data-k=site],[data-k=tuto]) #tl-html{display:block}
+#tl-fiche[data-k=poser]{height:min(62%,calc(var(--vu) - 8px))}
+#tl-html .gr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}#tl-html .tb[aria-pressed=true]{border-color:var(--or-vif);color:var(--or-vif)}#tl-html .tb[aria-current]{border-color:var(--or-vif);color:var(--or-vif)}
+#tl-html .note{margin:8px 2px 0;color:var(--gris);font-size:15px;line-height:1.35}
+#tl-html ul{margin:4px 0 10px;padding-left:20px;font-size:16px;line-height:1.35}#tl-html li{margin-bottom:5px}
+/* À poser */
+.tel .cherche{min-height:48px;margin:0 0 4px;position:sticky;top:0;z-index:1;background:#150f0b}.tel #cherche{font-size:16px;min-height:46px;padding:0}
+.tel .fam{align-items:center;min-height:48px;font-size:16px;color:inherit}.tel .fam:hover{color:inherit}.tel .fam[aria-expanded=true]{color:var(--or-vif)}
+.tel .tuiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px}.tel .tuile{touch-action:pan-y;font-size:12.5px;min-height:80px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tel .tuile:hover{border-color:transparent}.tel .tuile[aria-pressed=true]{border-color:var(--or-vif)}.tel .vig{width:64px;height:56px;max-width:100%}
+/* Réglages et Conseils : le même panneau que le PC, en deux parties */
+.tel #panneau h3,.tel #tl-fiche[data-k=reglages] #panneau>:not(.vif),.tel #tl-fiche[data-k=conseils] #panneau>.vif,.tel #tl-fiche[data-k=reglages] #panneau .vif>h4{display:none}
+.tel .boite{font-size:15.5px;padding:8px 10px}.tel .boite p{margin:0 0 5px}
+.tel .boite button{min-height:48px;min-width:48px;padding:2px 10px;border:1px solid #8a6a45;border-radius:10px;font-size:15px;line-height:1.15}.tel .ch,.tel .ac{gap:6px}.tel .ac{margin-top:6px}.tel .ac button{flex:1 1 72px}.tel .ch{margin:4px 0 8px}
+.tel .boite label{display:flex;align-items:center;gap:8px;margin:4px 0;white-space:nowrap}.tel .boite input{flex:1;min-width:0;min-height:48px;margin:0;font-size:16px}
+.tel #panneau a{display:inline-flex;align-items:center;min-height:44px}
+/* Petite carte */
+.tel #mini{position:static;padding:0;border:0;background:none}.tel #mini-vue,.tel #zone #mini-carte,.tel #mini #mini-carte{width:288px;height:185px}.tel #mini-vue{margin:0 auto}
+/* Messages */
+.tel #info{top:68px;left:8px;right:66px;transform:none;max-width:none;width:max-content;margin:0 auto;max-width:calc(100% - 74px);font-size:15.5px;display:flex;align-items:center;gap:8px;z-index:4}.tel #info:empty{display:none}.tel #info .tb{pointer-events:auto}.tel #info.defait{padding:4px 4px 4px 12px}
+/* Tutoriel */
+.tel #tuto{position:fixed;z-index:19;left:6px;right:6px;bottom:calc(var(--pied) + 8px);margin:0;padding:8px 10px;gap:5px;max-height:calc(100% - var(--pied) - 74px);overflow:auto;overscroll-behavior:contain;background:#130e0bfa;border:2px solid var(--or);border-radius:14px}
+.tel #tuto h3{font-size:15px;line-height:1.2;text-transform:none}.tel #tuto header{gap:6px}.tel #tuto header .tb.g{font-weight:600;font-style:normal;color:#f1e6cf;width:46px;height:46px;min-width:46px;min-height:46px;font-size:22px}.tel #tuto p{margin:0;font-size:15.5px;line-height:1.3}.tel #tuto .l{display:flex;gap:6px}.tel #tuto .l .tb{flex:1}
+.tel #tuto .tb{border:1px solid #8a6a45;border-radius:10px;font-size:15px;padding:2px 6px}.tel #tuto .tb.or{background:var(--or);color:#1a120e}.tel #tuto .tb:disabled{opacity:.42}
+#tl-premiere{left:50%;transform:translateX(-50%);bottom:calc(var(--pied) + 12px);background:#f3e3bd!important;color:#1a120e!important;padding:2px 16px!important;white-space:nowrap;box-shadow:0 4px 14px #000a;font-size:16px!important}
+.tl-monte #tuto,.tl-monte #tl-pied{visibility:hidden}
+/* Questions et image */
+.tel dialog{width:min(400px,calc(100% - 28px));max-width:none;max-height:calc(100% - 16px);padding:14px;border:2px solid var(--or);border-radius:14px;font-size:17px;overflow:auto}.tel dialog::backdrop{background:#000b}
+.tel dialog>div{gap:8px}.tel dialog>div>*{flex:1}.tel #question>div{flex-direction:row-reverse}.tel #question .bt{min-height:48px;border-radius:10px;font-size:17px}
+#tl-image:not([open]){display:none}#tl-image h2{margin:0 0 10px;font-size:17px;color:var(--or-vif)}#tl-image img{display:block;max-width:100%;max-height:46vh;margin:0 auto 10px;border-radius:8px}#tl-image .note{margin:0 0 10px;font-size:15px}#tl-image[data-appli]:not(.att) .note{display:block!important}#tl-image.att :is(img,.note,[data-f=telecharger],[data-f=partager]),#tl-image:not(.att) p.att{display:none}
+@media(orientation:landscape){
+.tel #tl-haut{right:auto;border-right:1px solid #4a382a;border-radius:0 0 12px 0}.tel #tl-haut .p{flex:none;min-width:140px;max-width:210px;padding:2px 12px}
+.tel #loupe{top:6px}
+#tl-pied{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 12px);border:1px solid #4a382a;border-bottom:0;border-radius:14px 14px 0 0}#tl-pied .l{justify-content:center}#tl-pied .l>.tb{flex:0 1 auto;min-width:80px;padding:2px 10px}#tl-pied .l>.fl,#tl-pied .l>.g{min-width:56px}#tl-pied .aide{max-width:560px;margin:0 auto}
+#tl-fiche,#tl-fiche[data-k=poser]{left:auto;width:min(480px,75%);top:60px;height:auto;max-height:none;border-left:2px solid var(--or);border-radius:16px 0 0 0}#tl-html .gr{grid-template-columns:repeat(4,minmax(0,1fr))}#tl-html .gr.deux{grid-template-columns:1fr 1fr}
+.tel #info{top:62px}
+.tel #tuto{left:auto;right:62px;top:64px;bottom:auto;gap:3px;width:min(440px,calc(100% - 130px));max-height:calc(100% - 72px - var(--pied))}.tel #tuto p{font-size:15px;line-height:1.25}#tl-fiche[data-k=site] a.tb{font-size:13.5px;padding:2px 3px}
+#tl-image img{max-height:34vh}#tl-image .note{display:none}}
+@media(orientation:landscape) and (max-height:350px){.tel #tuto{top:60px;gap:1px;padding:4px 10px;max-height:calc(100% - 66px - var(--pied))}.tel #tuto header .tb.g{height:44px;min-height:44px}}
+@media(orientation:landscape) and (max-width:620px){#tl-pied .l>.tb{min-width:56px;padding:2px 5px}#tl-fiche[data-k=site] a.tb{font-size:12.5px;padding:2px}.tel #tuto{top:60px;gap:1px;padding:4px 8px;max-height:calc(100% - 64px - var(--pied))}.tel #tuto p{font-size:14px;line-height:1.15}.tel #tuto header .tb.g{height:44px;min-height:44px}}

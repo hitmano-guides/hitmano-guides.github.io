@@ -1,16 +1,25 @@
 'use strict';
-const CARTE = { x0: -90, y0: 0, x1: 1574, y1: 1071, w: 1664, h: 1071 };
+const CARTE = { x0: -922, y0: -535, x1: 2406, y1: 1607, w: 3328, h: 2142 }, ANCIEN = { x0: -90, y0: 0, x1: 1574, y1: 1071, w: 1664, h: 1071 };
 const MU = 6.2; // unités par mètre (approximatif)
 const D = (() => {
   const SPR = {}, OMB = {}, MAT = {}, cache = new Map();
+  // Safari (iPhone, iPad, Mac) n'a pas le flou des toiles : on le fait nous-mêmes. Ailleurs, rien ne change.
+  const SANS_FLOU = !('filter' in CanvasRenderingContext2D.prototype); const SERRE = SANS_FLOU || document.documentElement.classList.contains('tel'); let poids = 0; const POIDS_MAX = navigator.deviceMemory <= 2 ? 16e6 : 32e6; // points gardés en mémoire : téléphones et Safari seulement
+  if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  function flouter(c, s) { // masque noir : seule la transparence compte. Trois moyennes de suite valent un flou « gaussien » d'écart s
+    const w = c.width, h = c.height, z = c.getContext('2d'), I = z.getImageData(0, 0, w, h), d = I.data, r = Math.max(1, Math.round((Math.sqrt(4*s*s + 1) - 1)/2)), n = 2*r + 1; let a = new Float32Array(w*h), b = new Float32Array(w*h);
+    for (let i = 0; i < a.length; i++) a[i] = d[i*4+3];
+    const passe = (A, B, N, M, pn, pm) => { for (let j = 0; j < M; j++) { let t = 0; const o = j*pm; for (let i = 0; i < Math.min(r, N); i++) t += A[o + i*pn]; for (let i = 0; i < N; i++) { if (i + r < N) t += A[o + (i+r)*pn]; if (i - r - 1 >= 0) t -= A[o + (i-r-1)*pn]; B[o + i*pn] = t/n; } } };
+    for (let k = 0; k < 3; k++) { passe(a, b, w, h, 1, w); passe(b, a, h, w, w, 1); }
+    for (let i = 0; i < a.length; i++) { d[i*4] = d[i*4+1] = d[i*4+2] = 0; d[i*4+3] = Math.round(a[i]); } z.putImageData(I, 0, 0); return c; }
   const cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
   const hasard = s => { let g = (Math.abs(s | 0) * 7919 + 13) % 2147483646 + 1; return () => (g = (g * 16807) % 2147483647) / 2147483647; };
   const charge = u => new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = u; });
   const NC = { 37: [30,30], 45: [120,70], 100: [240,230], 23: [120,86], 25: [130,90], 43: [110,90], 112: [30,30], 113: [40,40], NC4: [110,80], NC5: [22,22], NC8: [130,60], NC6: [110,80], NC7: [110,80], 118: [36,30], 119: [44,34], 26: [40,24] };
 
   async function preparer() {
-    const { S, T } = window.PTV_IMG;
-    await Promise.all(Object.keys(S).map(async k => { const c = await charge(S[k][0]); SPR[k] = { c, w: S[k][1] || c.width / 2, h: S[k][2] || c.height / 2, e: S[k][3] }; }));
+    const { S, T, X = {} } = window.PTV_IMG;
+    await Promise.all(Object.entries({ ...S, ...X }).map(async ([k, v]) => { const c = await charge(v[0]); SPR[k] = { c, w: v[1] || c.width / 2, h: v[2] || c.height / 2, e: v[3] }; }));
     { // manoir : son herbe était un disque au bord net ; elle se fond, et le chemin va jusqu'à l'ouverture de la palissade
       const m = SPR['99'], W = m.c.width, u = W/592, n = document.createElement('canvas'); n.width = W; n.height = m.c.height; const z = n.getContext('2d', { willReadFrequently: true }); z.drawImage(m.c, 0, 0); const I = z.getImageData(0, 0, W, n.height), TOIT = [[93,135,208,253],[195,147,462,283],[102,253,210,445],[208,253,238,319],[350,230,462,445]];
       for (let y = 0; y < n.height; y++) for (let x = 0; x < W; x++) { const X = x/u, Y = y/u, d = Math.hypot(X-296, Y-296); if (d > 230 || TOIT.some(t => X >= t[0] && X <= t[2] && Y >= t[1] && Y <= t[3])) continue; const f = Math.max(0, Math.min(1, (212-d)/62)), chemin = Y > 330 && Math.abs(X-296) < 34 ? 1 : 0; I.data[(y*W+x)*4+3] *= chemin && d < 216 ? Math.max(f*f*(3-2*f), Math.min(1, (34-Math.abs(X-296))/14)) : f*f*(3-2*f); }
@@ -24,7 +33,7 @@ const D = (() => {
     for (const k in SPR) { // ombre douce, préparée une fois
       if (/^(cloture|pieux|38|99|baies|poule\d)$/.test(k)) continue;
       const s = SPR[k], m = 10, w = Math.round(s.w*2), h = Math.round(s.h*2), n = cv(w, h), z = n.getContext('2d'); z.drawImage(s.c, 0, 0, w, h); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#000'; z.fillRect(0, 0, w, h);
-      const o = cv((w + 4*m) / 2, (h + 4*m) / 2), y = o.getContext('2d'); y.filter = 'blur(2.6px)'; y.drawImage(n, m, m, w/2, h/2);
+      const o = cv((w + 4*m) / 2, (h + 4*m) / 2), y = o.getContext('2d'); if (!SANS_FLOU) y.filter = 'blur(2.6px)'; y.drawImage(n, m, m, w/2, h/2); if (SANS_FLOU) { flouter(o, 2.6); n.width = n.height = 1; }
       OMB[k] = { c: o, fx: (w + 4*m) / w, fy: (h + 4*m) / h };
     }
     for (const k in T) { const im = await charge(T[k][0]), u = T[k][1];
@@ -53,6 +62,8 @@ const D = (() => {
   // point le plus proche sur une ligne : distance, abscisse, segment, point
   const proche = (l, p) => { let m = { d: 1e9 }, t = 0; for (let i = 1; i < l.length; i++) { const a = l[i-1], b = l[i], dx = b[0]-a[0], dy = b[1]-a[1], L = Math.hypot(dx, dy); if (!L) continue; const u = Math.max(0, Math.min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/(L*L))), q = [a[0]+dx*u, a[1]+dy*u], d = Math.hypot(p[0]-q[0], p[1]-q[1]); if (d < m.d) m = { d, s: t + L*u, i: i-1, p: q }; t += L; } return m; };
   const PAS = 25;
+  // même réponse que « en », pour des distances qui avancent : ne repart pas du début à chaque pas (longues routes)
+  const marche = l => { let i = 1, t = 0; const n = l.length-1; return s => { for (; i <= n; i++) { const d = Math.hypot(l[i][0]-l[i-1][0], l[i][1]-l[i-1][1]); if (d && (t + d >= s || i === n)) { const u = Math.max(0, Math.min(1, (s-t)/d)); return [l[i-1][0]+(l[i][0]-l[i-1][0])*u, l[i-1][1]+(l[i][1]-l[i-1][1])*u]; } t += d; } return en(l, s).p; }; };
   const lignes = new WeakMap();
   function ligne(o) { // tracé fin d'une route ; en courbe, elle passe par tous les points
     const P = o.pts, k = o.c + '|' + (o.f||'') + '|' + P.join(';') + '|' + (o.a0||'') + '|' + (o.z0||''), m = lignes.get(o); if (m && m.k === k) return m.l;
@@ -62,7 +73,7 @@ const D = (() => {
   }
   const bi = (q, u, v) => { const a = [q[0][0]+(q[1][0]-q[0][0])*u, q[0][1]+(q[1][1]-q[0][1])*u], b = [q[3][0]+(q[2][0]-q[3][0])*u, q[3][1]+(q[2][1]-q[3][1])*u]; return [a[0]+(b[0]-a[0])*v, a[1]+(b[1]-a[1])*v]; };
   const centre = l => [0,1].map(k => l.reduce((s, p) => s + p[k], 0) / l.length);
-  function taille(o) { const n = o.n, k = o.k || 1; if (n === '38') return [2*(o.rx||74)*k, 2*(o.ry||48)*k]; if (n[0] === 'x') { const t = NC[n.slice(1)] || [64, 48]; return [t[0]*k, t[1]*k]; } const s = SPR[n]; return [s.w*k, s.h*k]; }
+  function taille(o) { const n = o.n, k = o.k || 1; if (n === '38') return [2*(o.rx||74)*k, 2*(o.ry||48)*k]; if (n[0] === 'x' && !SPR[n]) { const t = NC[n.slice(1)] || [64, 48]; return [t[0]*k, t[1]*k]; } const s = SPR[n]; return [s.w*k, s.h*k]; }
   const cadre = (o, f = 1, fy = f) => { const [w, h] = taille(o), a = (o.a||0)*Math.PI/180, c = Math.cos(a), s = Math.sin(a); return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([i, j]) => { const X = i*w/2*f, Y = j*h/2*fy; return [o.x + X*c - Y*s, o.y + X*s + Y*c]; }); };
   // emprise réelle du dessin, sans l'herbe autour ; ronde pour l'enclos, l'église en bois et le manoir
   const ROND = { 58: [.47,.47], 99: [.455,.46], 44: [.46,.44] };
@@ -74,12 +85,13 @@ const D = (() => {
   // ---- images gardées (forêts, champs, eau) : redessinées seulement si leur forme change
   function garder(x, cle, l, marge, res, fn) {
     const b = boite(l), k = cle + '|' + l.map(p => (p[0]-b[0]).toFixed(1) + ',' + (p[1]-b[1]).toFixed(1)).join(';'); let g = cache.get(k);
-    if (g) cache.delete(k); else { const w = b[2]-b[0]+2*marge, h = b[3]-b[1]+2*marge; res = Math.min(res, 4000/w, 4000/h); const c = cv(w*res, h*res), y = c.getContext('2d'); y.scale(res, res); y.translate(marge-b[0], marge-b[1]); fn(y, res, c); g = { c, w, h, m: marge }; }
-    cache.set(k, g); if (cache.size > 90) cache.delete(cache.keys().next().value);
+    if (g) cache.delete(k); else { const w = b[2]-b[0]+2*marge, h = b[3]-b[1]+2*marge; res = Math.min(res, 4000/w, 4000/h); const c = cv(w*res, h*res), y = c.getContext('2d'); y.scale(res, res); y.translate(marge-b[0], marge-b[1]); fn(y, res, c); g = { c, w, h, m: marge }; poids += c.width*c.height; }
+    cache.set(k, g); if (cache.size > 90 && !SERRE) cache.delete(cache.keys().next().value);
+    if (SERRE) while (cache.size > 1 && (cache.size > 90 || poids > POIDS_MAX)) { const [v, u] = cache.entries().next().value; cache.delete(v); poids -= u.c.width*u.c.height; u.c.width = u.c.height = 1; } // la mémoire d'un téléphone est petite : on rend la plus ancienne image tout de suite
     x.drawImage(g.c, b[0]-g.m, b[1]-g.m, g.w, g.h);
   }
   // tache aux bords flous, remplie d'une matière
-  const tache = (x, cle, l, marge, forme, mat, flou) => garder(x, cle, l, marge, 1.4, (y, res, c) => { const m = cv(c.width, c.height), z = m.getContext('2d'); z.filter = 'blur(' + flou*res + 'px)'; z.setTransform(y.getTransform()); forme(z); y.save(); y.setTransform(1,0,0,1,0,0); y.drawImage(m, 0, 0); y.restore(); y.globalCompositeOperation = 'source-in'; y.fillStyle = pat(y, mat); const b = boite(l); y.fillRect(b[0]-marge, b[1]-marge, b[2]-b[0]+2*marge, b[3]-b[1]+2*marge); y.globalCompositeOperation = 'source-over'; });
+  const tache = (x, cle, l, marge, forme, mat, flou) => garder(x, cle, l, marge, 1.4, (y, res, c) => { const e = SANS_FLOU ? Math.min(1, 2.4/(flou*res)) : 1, m = cv(c.width*e, c.height*e), z = m.getContext('2d'), v = y.getTransform(); if (!SANS_FLOU) z.filter = 'blur(' + flou*res + 'px)'; if (e < 1) z.setTransform(v.a*m.width/c.width, 0, 0, v.d*m.height/c.height, v.e*m.width/c.width, v.f*m.height/c.height); else z.setTransform(v); forme(z); if (SANS_FLOU) flouter(m, flou*res*e); y.save(); y.setTransform(1,0,0,1,0,0); if (e < 1) y.drawImage(m, 0, 0, c.width, c.height); else y.drawImage(m, 0, 0); y.restore(); if (SANS_FLOU) m.width = m.height = 1; y.globalCompositeOperation = 'source-in'; y.fillStyle = pat(y, mat); const b = boite(l); y.fillRect(b[0]-marge, b[1]-marge, b[2]-b[0]+2*marge, b[3]-b[1]+2*marge); y.globalCompositeOperation = 'source-over'; });
   const coup = (z, o, r = o.r) => { z.lineCap = z.lineJoin = 'round'; z.lineWidth = r*2; z.strokeStyle = z.fillStyle = '#000'; if (o.pts.length < 2) { z.beginPath(); z.arc(o.pts[0][0], o.pts[0][1], r, 0, 7); z.fill(); } else { trace(z, o.pts); z.stroke(); } };
 
   function image(x, n, X, Y, a, k, dx = 5, dy = 6, al = 0.32) {
@@ -115,11 +127,11 @@ const D = (() => {
     if (!l.length) return; x.save(); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#938660';
     for (const [e, al] of [[9, .2], [6, .3], [3, .35]]) { x.globalAlpha = al; for (const o of l) { x.lineWidth = LARG[o.l] + e; trace(x, ligne(o)); x.stroke(); } }
     x.globalAlpha = 1; x.strokeStyle = x.fillStyle = pat(x, 'route'); for (const o of l) { x.lineWidth = LARG[o.l]; trace(x, ligne(o)); x.stroke(); }
-    x.globalAlpha = .7; for (const o of l) { const L = ligne(o), T = long(L), h = hasard(o.id*97 + 3), f = LARG[o.l]/12; for (let s = 0; s < T; s += 7) { if (h() < .4) continue; const e = en(L, s); x.beginPath(); x.arc(e.p[0] + (h()*7-3.5)*f, e.p[1] + (h()*7-3.5)*f, (4 + h()*3.5)*f, 0, 7); x.fill(); } }
+    x.globalAlpha = .7; for (const o of l) { const L = ligne(o), T = long(L), h = hasard(o.id*97 + 3), f = LARG[o.l]/12, va = marche(L); for (let s = 0; s < T; s += 7) { if (h() < .4) continue; const e = va(s); x.beginPath(); x.arc(e[0] + (h()*7-3.5)*f, e[1] + (h()*7-3.5)*f, (4 + h()*3.5)*f, 0, 7); x.fill(); } }
     x.restore();
   }
   function ponts(rs, eaux) { const o = []; for (const r of rs) { const l = ligne(r), T = long(l); for (const e of eaux) { const be = boite(eauLigne(e)), m = e.r - 4; let deb = null; const br = boite(l); if (br[0] > be[2]+m || br[2] < be[0]-m || br[1] > be[3]+m || br[3] < be[1]-m) continue;
-    for (let s = 0; s <= T + 4; s += 4) { const q = en(l, Math.min(s, T)).p, d = s <= T && distCoup(e, q) < m; if (d && deb === null) deb = s; if (!d && deb !== null) { const A = en(l, Math.max(0, deb-22)).p, B = en(l, Math.min(T, s+18)).p, L = Math.hypot(B[0]-A[0], B[1]-A[1]); if (deb > 0 && s < T && L > 30) o.push({ A, B, L, l: r.l, r: r.id }); deb = null; } } } } return o; }
+    const va = marche(l); for (let s = 0; s <= T + 4; s += 4) { const q = va(Math.min(s, T)), d = s <= T && q[0] > be[0]-m && q[0] < be[2]+m && q[1] > be[1]-m && q[1] < be[3]+m && distCoup(e, q) < m; if (d && deb === null) deb = s; if (!d && deb !== null) { const A = en(l, Math.max(0, deb-22)).p, B = en(l, Math.min(T, s+18)).p, L = Math.hypot(B[0]-A[0], B[1]-A[1]); if (deb > 0 && s < T && L > 30) o.push({ A, B, L, l: r.l, r: r.id }); deb = null; } } } } return o; }
   function pont(x, p) { const s = SPR['3'], h = s.h*.92*(LARG[p.l]/12)**.6, n = Math.max(1, Math.round(p.L/150)), w = p.L/n; x.save(); x.translate(p.A[0], p.A[1]); x.rotate(Math.atan2(p.B[1]-p.A[1], p.B[0]-p.A[0])); x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(4, -h/2+6, p.L-2, h); for (let i = 0; i < n; i++) x.drawImage(s.c, i*w, -h/2, w+1, h); x.restore(); }
 
   function place(x, o) { const [w, h] = taille(o), a = (o.a||0)*Math.PI/180; x.save(); x.translate(o.x, o.y); x.rotate(a); x.beginPath(); [[-1,-.5],[-.55,-1],[.3,-.85],[1,-.55],[.85,.45],[.35,1],[-.6,.8],[-1.05,.35]].forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](p[0]*w/2, p[1]*h/2)); x.closePath(); x.fillStyle = pat(x, 'route'); x.fill(); x.restore(); }
@@ -144,7 +156,8 @@ const D = (() => {
     if (o.fam === 2) { const dx = L*.27, c = Math.cos(am), s = Math.sin(am); maison(x, p[0]-c*dx, p[1]-s*dx, am, L*.52, v); maison(x, p[0]+c*dx, p[1]+s*dx, am, L*.52, v === 5 ? 5 : TOIT[(i+5) % 12]); } else maison(x, p[0], p[1], am, L, v);
   }
   function inconnu(x, o) { const [w, h] = taille(o); x.save(); x.translate(o.x, o.y); x.rotate((o.a||0)*Math.PI/180); x.fillStyle = 'rgba(116,112,106,.86)'; x.strokeStyle = '#d8d2c6'; x.lineWidth = 1.6; x.setLineDash([6, 4]); x.beginPath(); x.roundRect(-w/2, -h/2, w, h, 5); x.fill(); x.stroke(); x.setLineDash([]); x.fillStyle = '#f3e7cf'; x.font = '700 ' + Math.min(26, h*.6) + "px 'EB Garamond'"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 0, 1); x.restore(); }
-  function batiment(x, o) { if (o.n === '38') return place(x, o); if (o.n[0] === 'x') return inconnu(x, o); if (o.n === '106' && o.mur) { const [w, h] = taille(o); x.save(); x.translate(o.x, o.y); x.rotate((o.a||0)*Math.PI/180); x.beginPath(); x.rect(-w*.25, -h*.29, w*.5, h*.58); x.clip(); x.rotate(-(o.a||0)*Math.PI/180); x.translate(-o.x, -o.y); image(x, o.n, o.x, o.y, o.a||0, o.k||1); x.restore(); return; } image(x, o.n, o.x, o.y, o.a||0, o.k||1, ...(o.n === '65' ? [11, 13, .33] : [])); }
+  const dessin = o => o.n[0] === 'x' && SPR[o.n] ? cadre(o) : null; // les images neuves : leur dessin va jusqu'au bord
+  function batiment(x, o) { if (o.n === '38') return place(x, o); if (o.n[0] === 'x' && !SPR[o.n]) return inconnu(x, o); if (o.n === '106' && o.mur) { const [w, h] = taille(o); x.save(); x.translate(o.x, o.y); x.rotate((o.a||0)*Math.PI/180); x.beginPath(); x.rect(-w*.25, -h*.29, w*.5, h*.58); x.clip(); x.rotate(-(o.a||0)*Math.PI/180); x.translate(-o.x, -o.y); image(x, o.n, o.x, o.y, o.a||0, o.k||1); x.restore(); return; } image(x, o.n, o.x, o.y, o.a||0, o.k||1, ...(o.n === '65' ? [11, 13, .33] : [])); }
 
   // ---- mur tracé : le dessin du morceau de mur, répété le long de chaque côté ; il s'ouvre sous une porte
   const MURS = { 101: { l: 6.2, c: [.0711, .482, .866, .058] }, 102: { l: 25, c: [.046, .388, .911, .248] } }, PORTE = { 104: 25, 105: 54 }; // PORTE : demi-largeur de l'ouverture
@@ -160,7 +173,7 @@ const D = (() => {
   }
   function objet(x, o, B) { ({ m: (x, o) => mur(x, o, B || []), b: batiment, p: parcelle, c: champ, e: pature, r: (x, o) => routes(x, [o]), s: (x, o) => o.k === 'riv' ? riviere(x, o) : o.k === 'eau' ? etang(x, o) : o.k === 'falaise' ? falaise(x, o) : o.k === 'foret' ? (tache(x, 'F' + o.r, o.pts, o.r+16, z => coup(z, o), 'foret', 5), semis(o).forEach(t => arbre(x, t))) : fertile(x, [o]), f: (x, o) => { sousBois(x, o); o.arb.forEach(t => arbre(x, t)); }, z: () => {} })[o.t](x, o); }
   const sousBois = (x, o) => tache(x, 'f', o.pts, 14, z => { trace(z, o.pts, 1); z.fill(); }, 'foret', 5);
-  function fertile(x, l) { if (!l.length) return; const c = cv(CARTE.w/2, CARTE.h/2), z = c.getContext('2d'); z.scale(.5, .5); z.translate(-CARTE.x0, 0); l.forEach(o => { coup(z, o); }); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#e2c02e'; z.fillRect(-90, 0, 1664, 1071); x.save(); x.globalAlpha = .42; x.drawImage(c, CARTE.x0, 0, CARTE.w, CARTE.h); x.restore(); }
+  function fertile(x, l) { if (!l.length) return; const c = cv(CARTE.w/2, CARTE.h/2), z = c.getContext('2d'); z.scale(.5, .5); z.translate(-CARTE.x0, -CARTE.y0); l.forEach(o => { coup(z, o); }); z.globalCompositeOperation = 'source-in'; z.fillStyle = '#e2c02e'; z.fillRect(CARTE.x0, CARTE.y0, CARTE.w, CARTE.h); x.save(); x.globalAlpha = .42; x.drawImage(c, CARTE.x0, CARTE.y0, CARTE.w, CARTE.h); x.restore(); }
 
   // ---- toute la carte ; « sauf » : objets dessinés à part pendant un geste
   function scene(x, plan, opt = {}) {
@@ -177,5 +190,5 @@ const D = (() => {
     (opt.arbres || []).forEach(a => arbre(x, a));
     x.restore();
   }
-  return { CARTE, SPR, preparer, scene, objet, ligne, eauLigne, distCoup, long, en, proche, boite, dans, coupe, touche, centre, cadre, emprise, taille, trace, bi, posMaison, mesuresP, aire, semis, ponts, pont, LARG, cv, hasard, parcelle, mur, PORTE, larg: o => o.t === 'm' ? MURS[o.w].l : LARG[o.l] };
+  return { CARTE, SPR, dessin, preparer, scene, objet, ligne, eauLigne, distCoup, long, en, proche, boite, dans, coupe, touche, centre, cadre, emprise, taille, trace, bi, posMaison, mesuresP, aire, semis, ponts, pont, LARG, cv, hasard, parcelle, mur, PORTE, larg: o => o.t === 'm' ? MURS[o.w].l : LARG[o.l] };
 })();

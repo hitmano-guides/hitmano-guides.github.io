@@ -17,9 +17,9 @@
 <script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
 <link rel="stylesheet" href="../ajouts-v6.css?v=1">
 
-<link rel="stylesheet" href="../barre.css?v=1">
+<link rel="stylesheet" href="../barre.css?v=2">
 <link rel="stylesheet" href="../style-maquettes.css?v=1">
-<link rel="stylesheet" href="../langue.css?v=3">
+<link rel="stylesheet" href="../langue.css?v=4">
 <link rel="stylesheet" href="../petit-ecran.css?v=1">
 <link rel="stylesheet" href="../theme-clair.css?v=1">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/cartes.html">
@@ -46,14 +46,21 @@
     <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
     <ul class="menu" id="menu-site">
       <li><a href="index.html">HOME</a></li>
-      <li><a href="index.html#menu">MENU</a></li>
+      <li><a href="index.html#menu">SECTIONS</a></li>
       <li><a href="commencer.html">GET STARTED</a></li>
       <li><a href="guides.html">THE GUIDES</a></li>
+      <li class="plan"><a href="preparer-village.html">MY VILLAGE PLAN</a></li>
       <li><a href="index.html#nouveau">WHAT'S NEW</a></li>
       <li><a href="cartes.html" aria-current="page">MAPS</a></li>
       <li><a href="calculs.html">CALCULATORS</a></li>
       <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span> SHARE YOUR IDEAS</a></li>
     </ul>
+    <details class="plus"><summary>MORE</summary><ul>
+      <li class="p-accueil"><a href="index.html">HOME</a></li>
+      <li><a href="index.html#menu">SECTIONS</a></li>
+      <li><a href="index.html#nouveau">WHAT'S NEW</a></li>
+      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span> SHARE YOUR IDEAS</a></li>
+    </ul></details>
     <span class="langue" role="group" aria-label="Language"><a href="../cartes.html" hreflang="fr" lang="fr" aria-label="Français : lire cette page en français">FR</a><b aria-current="true">EN</b></span>
     <a class="contact-bouton" href="index.html#contact">Contact us</a>
   </nav>
@@ -599,6 +606,6 @@
 
 <script src="ajouts-v6.js?v=20261220en" defer></script>
 
-<script src="../menu.js?v=1" defer></script>
+<script src="../menu.js?v=2" defer></script>
 </body>
 </html>
