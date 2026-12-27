@@ -430,7 +430,7 @@ function panneau() {
   if (plan.o.some(x => x.t === 'p' && x.niv === 2)) NCo.add('nc1'); NCo.add('nc2');
   h += boite(`<b class="past n">${ech(t('nc'))}</b>` + [...NCo].sort().map(x => P(t(x))).join('')); return h;
 }
-const VUS = new Set(['x80','x83','x84','x85','x88','x93','x94','x95','x5','x26','x112','x118','xNC4','x45','xT14']); // aspect vérifié sur une source publique (Hera, 24/12) ; les autres restent « Non confirmé »
+const VUS = new Set(['x80','x83','x84','x85','x88','x93','x94','x95','x5','x26','x112','x118','xNC4','x45','xT14']); // aspect vérifié sur une source publique (24/12) ; les autres restent « Non confirmé »
 const flou_ = n => n[0] === 'x' && !VUS.has(n);
 const nomNC = n => { const i = IMG[n].it; return /^(24|65|67)$/.test(i[0]) || i[3] === 'nc' || (/^(6|7|8|9|12|17|28|29|33|50)$/.test(i[0]) && i[4].length > 1); }; // noms sans source publique
 const matM = v => `<p>${ech(t('matiere'))}${dp()}</p>` + bts('mw', [['101', t('bois')], ['102', t('pierre')]], v);

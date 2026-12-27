@@ -2,7 +2,7 @@
 const TX = {
 nav1:['ACCUEIL','HOME'],nav2:['LES RUBRIQUES','SECTIONS'],navPlan:['MON PLAN DE VILLAGE','MY VILLAGE PLAN'],nav3:['COMMENCER','GET STARTED'],nav4:['LES GUIDES','THE GUIDES'],nav5:['QUOI DE NEUF','WHAT’S NEW'],nav6:['LES CARTES','MAPS'],nav7:['CALCULS','CALCULATORS'],nav8:['PROPOSE TES IDÉES','SHARE YOUR IDEAS'],
 contact:['NOUS CONTACTER','CONTACT US'],
-titre:['Prépare ton village','Plan your village'],beta:['PHASE BÊTA TEST','BETA TEST'],onglet:['Prépare ton village · Phase bêta test','Plan your village · Beta test'],calculer:['Calculer ce que mange ton village','Work out what your village eats'],pour:['Pour le jeu Manor Lords','For the game Manor Lords'],
+titre:['Prépare ton village','Plan your village'],beta:['PHASE BÊTA TEST','BETA TEST'],onglet:['Manor Lords : dessine ton village avant de le construire','Manor Lords village planner (beta)'],calculer:['Calculer ce que mange ton village','Work out what your village eats'],pour:['Pour le jeu Manor Lords','For the game Manor Lords'],
 plan1:['Plan 1 · Départ','Plan 1 · Start'],plan2:['Plan 2 · Village moyen','Plan 2 · Growing village'],plan3:['Plan 3 · Grand village','Plan 3 · Large village'],vide:['Terrain vide','Empty land'],
 annuler:['Annuler','Undo'],retablir:['Rétablir','Redo'],toutEffacer:['Tout effacer','Clear all'],image:['Enregistrer l’image','Save image'],
 qPlan:['Remplacer ton village par ce plan ? Le bouton « Annuler », en haut, le ramènera.','Replace your village with this plan? The “Undo” button at the top will bring it back.'],qTout:['Tout effacer, même les routes et le terrain ? Le bouton « Annuler », en haut, ramènera tout.','Clear everything, even roads and terrain? The “Undo” button at the top will bring it all back.'],oui:['Oui','Yes'],non:['Non','No'],
