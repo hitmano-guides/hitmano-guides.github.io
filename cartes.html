@@ -9,73 +9,30 @@
 <meta name="theme-color" content="#0b0806">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
 <link rel="apple-touch-icon" href="images/icone-180.png">
-<link rel="preload" href="polices/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="cartes.css?v=3">
-<!-- V6 tete -->
-<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
-<link rel="stylesheet" href="ajouts-v6.css?v=1">
-<!-- /V6 tete -->
-<link rel="stylesheet" href="barre.css?v=2">
-<link rel="stylesheet" href="style-maquettes.css?v=1">
-<link rel="stylesheet" href="langue.css?v=4">
-<link rel="stylesheet" href="petit-ecran.css?v=1">
-<link rel="stylesheet" href="theme-clair.css?v=1">
 <link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/cartes.html">
 <link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/cartes.html">
+<link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="v8-pages.css?v=1">
+<link rel="stylesheet" href="v8-site.css?v=1">
 </head>
-<body data-style="maquettes" data-jeu="manor-lords">
-<!-- LES CARTES : page fabriquée par fabriquer-page-cartes.js depuis fiches-cartes.json. Ne pas la retoucher à la main. -->
-<a class="aller" href="#k-tableau">Aller aux cartes</a>
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- BARRE DU MENU : fabriquée par barre-menu.js : ne pas la retoucher ici -->
-  <nav class="barre" aria-label="Navigation principale">
-    <a class="marque" href="index.html"><img src="images/icone-32.png" alt="" width="32" height="32">HITMANO</a>
-    <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button>
-    <ul class="menu" id="menu-site">
-      <li><a href="index.html">ACCUEIL</a></li>
-      <li><a href="index.html#menu">LES RUBRIQUES</a></li>
-      <li><a href="commencer.html">COMMENCER</a></li>
-      <li><a href="guides.html">LES GUIDES</a></li>
-      <li class="plan"><a href="preparer-village.html">MON PLAN DE VILLAGE</a></li>
-      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
-      <li><a href="cartes.html" aria-current="page">LES CARTES</a></li>
-      <li><a href="calculs.html">CALCULS</a></li>
-      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
-    </ul>
-    <details class="plus"><summary>PLUS</summary><ul>
-      <li class="p-accueil"><a href="index.html">ACCUEIL</a></li>
-      <li><a href="index.html#menu">LES RUBRIQUES</a></li>
-      <li><a href="index.html#nouveau">QUOI DE NEUF</a></li>
-      <li class="idee"><a href="index.html#idees"><span class="emoji" aria-hidden="true">💡</span>&nbsp;PROPOSE TES IDÉES</a></li>
-    </ul></details>
-    <span class="langue" role="group" aria-label="Langue"><b aria-current="true">FR</b><a href="en/cartes.html" hreflang="en" lang="en" aria-label="English: read this page in English">EN</a></span>
-    <a class="contact-bouton" href="index.html#contact">Nous contacter</a>
-  </nav>
-<!-- /BARRE DU MENU -->
-
-<header class="k-haut">
-<!-- V6 entete -->
-<figure class="v6-entete vraie"><img src="images/entete-cartes.jpg" alt="" width="2000" height="667" decoding="async"></figure>
-<!-- /V6 entete -->
-  <div class="k-titre">
-    <p class="surtitre">LES CARTES</p>
-    <h1>Choisir sa carte</h1>
-    <p class="devise">Neuf cartes, neuf façons de bâtir. Avant de lancer ta partie, regarde le relief, l’eau et la place pour les champs&nbsp;: la carte compte autant que la difficulté.</p>
-    <p class="k-version">Fiches pour la version <b>0.8.117</b> du jeu.</p>
-    <ul class="k-sommaire" aria-label="Les cartes">
+<body class="v8 guide interieur large-page p-cartes">
+<!-- Page fabriquée par site-guides-manor-lords-coulisses/v8 : ne pas la retoucher à la main. -->
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="bandeau">
+<div class="scene"><img src="images/v8/seigneur.jpg" alt="Un seigneur vu de dos regarde sa vallée, son village et son château"></div>
+<div class="large"><a class="fanion" href="index.html" aria-label="Accueil"><img class="blason" src="images/v8/blason-petit.webp" alt="" width="288" height="360"></a><div class="nom"><p class="grand">La Bibliothèque du Seigneur</p><p class="sous">Les guides Manor Lords · guides de joueur, non officiels</p><p class="par">par Hitmano</p></div></div>
+</header>
+<nav class="menu barre" aria-label="Navigation principale"><div class="large"><button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button><ul id="menu-site"><li><a href="index.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 11.5h3V21h5.7v-6h3.6v6h5.7v-9.5h3z" fill="currentColor" fill-rule="evenodd"/></svg><span>Accueil</span></span></a></li><li><a href="commencer.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2h2.500v1h13l-3.500 4.500L20 12H7v10H4.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Commencer</span></span></a></li><li><a href="guides.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les guides</span></span></a></li><li><a href="cartes.html" class="ici" aria-current="page"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 6v15l6-3zM9.500 3l5.500 3v15l-5.500-3zM16.500 6 22 3v15l-5.500 3z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les cartes</span></span></a></li><li><a href="calculs.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM7 5v4h10V5zM7 11v2.500h2.500V11zM11 11v2.500h2.500V11zM15 11v2.500h2.500V11zM7 15v2.500h2.500V15zM11 15v2.500h2.500V15zM15 15v5h2.500v-5zM7 19v1.500h6.500V19z" fill="currentColor" fill-rule="evenodd"/></svg><span>Calculs</span></span></a></li><li><a href="mon-village.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21V12l5-4 3 2.500V21H7v-4H5v4zM10.500 21V9L17 3l6 6v12h-4v-6h-4v6z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mon village</span></span></a></li><li><a href="preparer-village.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 21.500l1.500-6.500L15 4.500l4.500 4.500L9 20zM16.500 3l1.500-1.500 4.500 4.500L21 7.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Prépare ton village</span></span></a></li><li><a href="index.html#nouveau"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4V2h2.500v2h5V2H17v2h4v18H3zM5 10v10h14V10zM7 12h4v3.500H7z" fill="currentColor" fill-rule="evenodd"/></svg><span>Quoi de neuf</span></span></a></li><li><a href="index.html#idees"><span class="fond" title="Propose tes idées"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a8 8 0 0 0-5 14.200c1 .8 1.500 1.500 1.500 2.800h7c0-1.300.5-2 1.500-2.800A8 8 0 0 0 12 1zM8.500 19h7v1.800h-7zM10 21.800h4v1.500h-4z" fill="currentColor" fill-rule="evenodd"/></svg><span class="mot">Idées</span></span></a></li></ul><p class="langue" role="group" aria-label="Langue"><b aria-current="true">FR</b><a href="en/cartes.html" hreflang="en" lang="en" aria-label="English: read this page in English">EN</a></p><button type="button" class="v6-theme" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button></div></nav>
+<main class="large corps" id="contenu">
+<div class="gauche"><form class="recherche" role="search" id="recherche" action="guides.html"><label class="cache" for="mot">Chercher un mot dans les guides</label><input id="mot" name="mot" type="search" enterkeyhint="search" placeholder="Chercher un mot…" autocomplete="off"><button class="rouge" aria-label="Chercher"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.500 15.500l6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="trouves" id="trouves" role="status" hidden></div></form><section class="cadre familles" aria-labelledby="c-guides"><h2 id="c-guides"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les guides</span></h2><ul class="liste"><li><a href="guides.html#debuter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2h2.500v1h13l-3.500 4.500L20 12H7v10H4.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Pour débuter</span><b class="nb">8</b></a></li><li><a href="guides.html#village"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 11.5h3V21h5.7v-6h3.6v6h5.7v-9.5h3z" fill="currentColor" fill-rule="evenodd"/></svg><span>La vie du village</span><b class="nb">9</b></a></li><li><a href="guides.html#terre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 22v-7C5.500 15 2 11.500 2 5c6 0 9 3.500 10 8 1-4.500 4-8 10-8 0 6.500-3.500 10-9 10v7z" fill="currentColor" fill-rule="evenodd"/></svg><span>La terre et les ressources</span><b class="nb">7</b></a></li><li><a href="guides.html#domaine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6l1.800 4 4.200.5-3.100 2.900.8 4.200L12 15.500l-3.700 2.100.8-4.200L6 10.500l4.200-.5z" fill="currentColor" fill-rule="evenodd"/></svg><span>Faire grandir son domaine</span><b class="nb">6</b></a></li><li><a href="guides.html#guerre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La guerre</span><b class="nb">3</b></a></li><li><a href="guides.html#references"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les références</span><b class="nb">8</b></a></li><li><a href="guides.html#techniques"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.1 9.0L23.1 15.0L19.7 14.1L18.9 16.0L22.0 17.7L17.7 22.0L16.0 18.9L14.1 19.7L15.0 23.1L9.0 23.1L9.9 19.7L8.0 18.9L6.3 22.0L2.0 17.7L5.1 16.0L4.3 14.1L0.9 15.0L0.9 9.0L4.3 9.9L5.1 8.0L2.0 6.3L6.3 2.0L8.0 5.1L9.9 4.3L9.0 0.9L15.0 0.9L14.1 4.3L16.0 5.1L17.7 2.0L22.0 6.3L18.9 8.0L19.7 9.9zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les techniques de jeu</span><b class="nb">8</b></a></li></ul><p class="action"><a href="guides.html" class="rouge"><span aria-hidden="true">▶</span> Les 49 guides</a></p></section><section class="cadre outils plus" aria-labelledby="c-outils"><h2 id="c-outils"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 7.500 8 2l5.500 4-2.300 2.300L22 19l-3 3L8.300 11.200 6 13.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Outils du seigneur</span></h2><ul class="liste"><li><a href="preparer-village.html" title="Dessine ton village avant de le construire."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 21.500l1.500-6.500L15 4.500l4.500 4.500L9 20zM16.500 3l1.500-1.500 4.500 4.500L21 7.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Prépare ton village (bêta)</span></a></li><li><a href="mon-village.html" title="Ce que tes familles mangent, boivent et brûlent."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21V12l5-4 3 2.500V21H7v-4H5v4zM10.500 21V9L17 3l6 6v12h-4v-6h-4v6z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mon village</span></a></li><li><a href="remonter-une-chaine.html" title="« Je veux 40 pains : il me faut quoi ? »"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v8H2zM14 13h8v8h-8zM11 6h8v6h-2.500V8.500H11z" fill="currentColor" fill-rule="evenodd"/></svg><span>Remonter une chaîne</span></a></li><li><a href="tous-les-batiments.html" title="Une phrase chacun, avec le guide."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h4v3h2.500V2h3v3H16V2h4v8h-2v12h-4v-6h-4v6H6V10H4z" fill="currentColor" fill-rule="evenodd"/></svg><span>Tous les bâtiments</span></a></li><li><a href="calculs.html" title="L’hiver, le calendrier, les chaînes."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM7 5v4h10V5zM7 11v2.500h2.500V11zM11 11v2.500h2.500V11zM15 11v2.500h2.500V11zM7 15v2.500h2.500V15zM11 15v2.500h2.500V15zM15 15v5h2.500v-5zM7 19v1.500h6.500V19z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les calculettes</span></a></li></ul></section><section class="cadre utiles plus" aria-labelledby="c-utiles"><div class="ecu"><img class="blason" src="images/v8/blason-petit.webp" alt="" width="288" height="360"></div><h2 id="c-utiles" class="petit"><span>Liens utiles</span></h2><ul class="liste"><li><a href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le Discord</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="https://www.facebook.com/groups/1539103088195350/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le groupe Facebook</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="faq.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La FAQ</span></a></li><li><a href="bugs-connus.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les bugs connus</span></a></li><li><a href="outils-joueurs.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les outils des joueurs</span></a></li></ul></section><section class="cadre astuces plus" aria-labelledby="c-astuces"><h2 id="c-astuces"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Astuces de survie</span></h2><ul class="liste coches"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte le bois par parcelle, pas par famille</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte la nourriture jusqu’au printemps</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une maison ne monte pas ? Lis la ligne rouge</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Garde l’impôt bas</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un danger arrive ? Mets en pause</span></li></ul><p class="suite"><a href="dix-conseils.html">Voir les 10 conseils</a></p></section></div>
+<div class="centre">
+<nav class="cadre fil" aria-label="Où suis-je"><a href="index.html">Accueil</a> › <span aria-current="page">Choisir sa carte</span></nav>
+<article class="cadre fiche">
+<div class="titre-peint"><img src="images/entete-cartes.jpg" alt="" width="2000" height="667"><div><p class="surtitre">LES CARTES</p><h1>Choisir sa carte</h1></div></div>
+<div class="reperes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 6v15l6-3zM9.500 3l5.500 3v15l-5.500-3zM16.500 6 22 3v15l-5.500 3z" fill="currentColor" fill-rule="evenodd"/></svg><p class="k-version">Fiches pour la version <b>0.8.117</b> du jeu.</p></div>
+<section class="chapeau"><p class="devise">Neuf cartes, neuf façons de bâtir. Avant de lancer ta partie, regarde le relief, l’eau et la place pour les champs&nbsp;: la carte compte autant que la difficulté.</p><ul class="k-sommaire" aria-label="Les cartes">
       <li><a href="#carte-germanic-valley"><b>1</b>Germanic Valley</a></li>
       <li><a href="#carte-high-peaks"><b>2</b>High Peaks</a></li>
       <li><a href="#carte-winding-river"><b>3</b>Winding River</a></li>
@@ -85,14 +42,9 @@
       <li><a href="#carte-lake-lemm"><b>7</b>Lake Lemm</a></li>
       <li><a href="#carte-twin-lakes"><b>8</b>Twin Lakes</a></li>
       <li><a href="#carte-wide-valley"><b>9</b>Wide Valley</a></li>
-    </ul>
-  </div>
-</header>
-
-<main id="k-main">
-
-  <!-- ================= POUR TOUTES LES CARTES ================= -->
-  <section class="panneau k-commun-haut" id="k-toutes" aria-labelledby="t-toutes">
+    </ul></section>
+<div class="lecture " id="k-main">
+<section class="panneau k-commun-haut" id="k-toutes" aria-labelledby="t-toutes">
     <p class="petit-titre">AVANT DE CHOISIR</p>
     <h2 id="t-toutes">Ce qui vaut pour toutes les cartes</h2>
     <p class="k-note">La difficulté donnée pour chaque carte est notre avis&nbsp;: le jeu ne classe pas ses cartes.</p>
@@ -121,7 +73,6 @@
     <div class="k-guides"><ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li></ul></div>
   </section>
 
-<!-- V6 calques -->
   <section class="panneau v6-calques" id="k-calques" aria-labelledby="t-calques">
     <p class="petit-titre">AVANT DE BÂTIR</p>
     <h2 id="t-calques">Lire les calques de la carte</h2>
@@ -149,9 +100,7 @@
     <p>Depuis la version 0.8.117, la rotation des cultures est toujours active, et les cultures d’hiver (blé, seigle) sont séparées de celles de printemps (lin, orge, avoine) <span class="m m-ok">✔ sûr</span>.</p>
     <div class="k-guides"><ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-16.html"><b>16</b>La culture&nbsp;: champs, graines, fertilité, fumier</a></li><li><a class="k-lien-guide" href="guide-13.html"><b>13</b>Tracer son village&nbsp;: parcelles, routes et marché</a></li></ul></div>
   </section>
-<!-- /V6 calques -->
-  <!-- ================= LES CARTES CÔTE À CÔTE ================= -->
-  <section class="panneau k-tableau-cadre" id="k-tableau" aria-labelledby="t-tableau">
+    <section class="panneau k-tableau-cadre" id="k-tableau" aria-labelledby="t-tableau">
     <p class="petit-titre">EN UN COUP D’ŒIL</p>
     <h2 id="t-tableau">Les 9 cartes côte à côte</h2>
     <div class="k-defile" tabindex="0" role="region" aria-labelledby="t-tableau">
@@ -173,8 +122,7 @@
     <p class="k-sous-tableau">Le nombre de régions des 3 premières cartes vient du wiki officiel d’avril 2025.</p>
   </section>
 
-  <!-- ================= 1. GERMANIC VALLEY ================= -->
-  <section class="panneau k-fiche" id="carte-germanic-valley" aria-labelledby="t-carte-germanic-valley">
+    <section class="panneau k-fiche" id="carte-germanic-valley" aria-labelledby="t-carte-germanic-valley">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-01-germanic-valley.jpg" alt="Illustration : une large vallée verte vue d’en haut, une rivière qui serpente entre les prés, trois petits hameaux au toit de chaume avec leurs champs, une falaise rocheuse, des collines boisées et des montagnes au loin." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">1</span></figure>
       <div>
@@ -213,8 +161,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 2. HIGH PEAKS ================= -->
-  <section class="panneau k-fiche" id="carte-high-peaks" aria-labelledby="t-carte-high-peaks">
+    <section class="panneau k-fiche" id="carte-high-peaks" aria-labelledby="t-carte-high-peaks">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-02-high-peaks.jpg" alt="Illustration : de hautes montagnes enneigées, des falaises grises et des forêts de sapins ; un petit village avec son église est perché sur un plateau, au-dessus d’un torrent qui coule au fond de la vallée." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">2</span></figure>
       <div>
@@ -259,8 +206,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 3. WINDING RIVER ================= -->
-  <section class="panneau k-fiche" id="carte-winding-river" aria-labelledby="t-carte-winding-river">
+    <section class="panneau k-fiche" id="carte-winding-river" aria-labelledby="t-carte-winding-river">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-03-winding-river.jpg" alt="Illustration : une grande rivière aux larges méandres, avec des îles boisées, trois ponts dont un pont couvert gardé par une tour, des barques, deux villages avec leur église et leurs champs, et des falaises sur l’autre rive." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">3</span></figure>
       <div>
@@ -304,8 +250,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 4. DEVIL'S HILL ================= -->
-  <section class="panneau k-fiche" id="carte-devil-s-hill" aria-labelledby="t-carte-devil-s-hill">
+    <section class="panneau k-fiche" id="carte-devil-s-hill" aria-labelledby="t-carte-devil-s-hill">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-04-devils-hill.jpg" alt="Illustration : une grande colline rocheuse au sommet plat se dresse au milieu de la campagne d’automne ; à son pied, un village avec son église, des champs labourés, un ruisseau et des forêts rousses." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">4</span></figure>
       <div>
@@ -348,8 +293,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 5. JAGGED CLIFFS ================= -->
-  <section class="panneau k-fiche" id="carte-jagged-cliffs" aria-labelledby="t-carte-jagged-cliffs">
+    <section class="panneau k-fiche" id="carte-jagged-cliffs" aria-labelledby="t-carte-jagged-cliffs">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-05-jagged-cliffs.jpg" alt="Illustration : un paysage de pics rocheux pointus et de falaises couvertes de sapins ; au fond d’une gorge, un petit village avec sa chapelle, ses champs et un ruisseau." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">5</span></figure>
       <div>
@@ -391,8 +335,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 6. DIVIDED ================= -->
-  <section class="panneau k-fiche" id="carte-divided" aria-labelledby="t-carte-divided">
+    <section class="panneau k-fiche" id="carte-divided" aria-labelledby="t-carte-divided">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-06-divided.jpg" alt="Illustration : une longue crête boisée et rocheuse coupe la campagne en deux ; de chaque côté, un village avec son église, et un chemin qui franchit la crête pour les relier, entre champs et ruisseaux." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">6</span></figure>
       <div>
@@ -434,8 +377,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 7. LAKE LEMM ================= -->
-  <section class="panneau k-fiche" id="carte-lake-lemm" aria-labelledby="t-carte-lake-lemm">
+    <section class="panneau k-fiche" id="carte-lake-lemm" aria-labelledby="t-carte-lake-lemm">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-07-lake-lemm.jpg" alt="Illustration : un grand lac bleu entouré de collines douces, avec des voiliers, un ponton, plusieurs villages sur ses rives, des champs, des vaches au pré et une rivière qui en sort au premier plan." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">7</span></figure>
       <div>
@@ -478,8 +420,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 8. TWIN LAKES ================= -->
-  <section class="panneau k-fiche" id="carte-twin-lakes" aria-labelledby="t-carte-twin-lakes">
+    <section class="panneau k-fiche" id="carte-twin-lakes" aria-labelledby="t-carte-twin-lakes">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-08-twin-lakes.jpg" alt="Illustration : deux lacs côte à côte, séparés par une bande de terre boisée, au milieu de collines vertes ; une carrière sur la rive de gauche, un hameau avec son église au fond, des fermes, des champs et des vaches au pré." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">8</span></figure>
       <div>
@@ -525,8 +466,7 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= 9. WIDE VALLEY ================= -->
-  <section class="panneau k-fiche" id="carte-wide-valley" aria-labelledby="t-carte-wide-valley">
+    <section class="panneau k-fiche" id="carte-wide-valley" aria-labelledby="t-carte-wide-valley">
     <div class="k-fiche-haut">
       <figure class="k-image"><img src="images/carte-09-wide-valley.jpg" alt="Illustration : une vallée très ouverte en automne, avec un grand carrefour de chemins marqué par une croix, des chariots et un petit marché ; un village avec son église, ses champs et une rivière sur la gauche, des collines rousses tout autour." width="1586" height="992" loading="lazy"><span class="k-numero" aria-hidden="true">9</span></figure>
       <div>
@@ -570,15 +510,13 @@
     <p class="k-haut-de-page"><a href="#k-tableau">↑ Revenir au tableau des cartes</a></p>
   </section>
 
-  <!-- ================= POUR BIEN CHOISIR ================= -->
-  <section class="panneau k-commun" id="k-guides" aria-labelledby="t-guides">
+    <section class="panneau k-commun" id="k-guides" aria-labelledby="t-guides">
     <p class="petit-titre">POUR ALLER PLUS LOIN</p>
     <h2 id="t-guides">Les guides pour bien choisir et bien démarrer</h2>
     <div class="k-guides"><ul><li><a class="k-lien-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></li><li><a class="k-lien-guide" href="guide-43.html"><b>43</b>Cinq façons de commencer</a></li><li><a class="k-lien-guide" href="guide-01.html"><b>1</b>Bien démarrer sa première année</a></li><li><a class="k-lien-guide" href="guide-26.html"><b>26</b>La conquête&nbsp;: prendre un territoire</a></li><li><a class="k-lien-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a></li></ul></div>
   </section>
 
-  <!-- ================= SOURCES ================= -->
-  <section class="panneau k-sources" id="k-sources" aria-labelledby="t-sources">
+    <section class="panneau k-sources" id="k-sources" aria-labelledby="t-sources">
     <p class="petit-titre">D’OÙ VIENNENT CES FICHES</p>
     <h2 id="t-sources">Sources</h2>
     <p>Nous n’écrivons que ce que nos sources disent. Quand une information n’est pas publiée, nous le disons. Le jeu évolue&nbsp;: certains détails peuvent changer d’une version à l’autre (page à jour pour la version 0.8.117).</p>
@@ -591,22 +529,16 @@
   </section>
 
   <p class="k-retour"><a class="bouton" href="guides.html">Retour aux guides</a></p>
-</main>
+</div>
+<div class="cadre note-page"><p>Les images sont des illustrations créées pour ce site, pas des captures du jeu.</p></div></article>
+</div>
 
-<footer>
-  <div class="mentions">
-    <p class="mention">Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse.</p>
-    <p>Ces fiches ne sont pas liées à Slavic Magic ni à Hooded Horse. Les images sont des illustrations créées pour ce site, pas des captures du jeu.</p>
-    <p>© 2026 Hitmano · fiches gratuites · version 0.8.117 du jeu · <a class="lien-prive" href="vie-privee.html">Vie privée</a></p>
-  </div>
-</footer>
+</main>
+<footer class="pied"><div class="large"><p>Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse. Ces guides ne sont liés ni à l’un ni à l’autre.</p><p>Illustrations créées avec une IA.</p><p>© 2026 Hitmano · gratuit · sans compte · sans publicité · version 0.8.117 du jeu · <a href="vie-privee.html" class="lien-prive">Vie privée</a> · <a href="index.html#contact">Nous contacter</a></p></div></footer>
+<script src="v8-guides.js?v=1" defer></script>
+<script src="v8-site.js?v=1" defer></script>
 <script src="compteur.js" defer></script>
-<!-- V6 theme -->
-<button type="button" class="v6-theme v6-flottant" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button>
-<!-- /V6 theme -->
-<!-- V6 script -->
 <script src="ajouts-v6.js?v=1" defer></script>
-<!-- /V6 script -->
-<script src="menu.js?v=2" defer></script>
+<script src="menu.js?v=1" defer></script>
 </body>
 </html>

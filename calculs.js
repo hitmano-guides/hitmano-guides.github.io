@@ -18,7 +18,7 @@
       return m.length > 2 && m.slice(-1) === "s" ? m.slice(0, -1) : m;
     }).join(" ");
   }
-  function lienGuide(n, titre) { return '<a href="index.html#g' + n + '">guide ' + n + (titre ? " « " + esc(titre) + " »" : "") + "</a>"; }
+  function lienGuide(n, titre) { return '<a href="guide-' + (n < 10 ? "0" : "") + n + '.html">guide ' + n + (titre ? " « " + esc(titre) + " »" : "") + "</a>"; }
   function liensGuides(liste) { return "Pour comprendre&nbsp;: " + liste.map(function (g) { return lienGuide(g.n, g.titre); }).join(", ") + "."; }
   function ligneSource(src) { return "Version du jeu " + esc(J.version) + " · relu le " + esc(J.relu || "—") + " · source&nbsp;: " + esc(src) + "."; }
   /* Arrondi au-dessus, sans être trompé par les petites erreurs de calcul en virgule (129,6000001). */
@@ -68,7 +68,6 @@
 
   /* ---------- En-tête et pied : version et date de relecture ---------- */
   $("c-version").innerHTML = "Chiffres pour la version <b>" + esc(J.version) + "</b> du jeu · " + (J.relu ? "relus le " + esc(J.relu) : "en cours de relecture") + ".";
-  $("c-pied").textContent = "© 2026 Hitmano · calculettes gratuites · chiffres pour la version " + J.version;
 
   /* ---------- 1. PASSER L'HIVER ---------- */
   var H = J.hiver;

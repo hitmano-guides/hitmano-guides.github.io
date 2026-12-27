@@ -5,18 +5,18 @@
   /* 1. Chercher un mot dans les guides */
   var f = document.getElementById("a6-rech"), champ = document.getElementById("a6-mot"), sortie = document.getElementById("a6-trouve");
   var tab = document.querySelector(".a6-tab"), liens = tab ? Array.prototype.slice.call(tab.querySelectorAll("a[data-texte]")) : [];
-  function plat(t) { return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+  function plat(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").trim(); }
   function chercher() {
     var mots = plat(champ.value).split(/\s+/).filter(Boolean);
     liens.forEach(function (a) { a.classList.remove("a6-oui"); });
     if (!mots.length) { sortie.hidden = true; tab.classList.remove("a6-filtre"); return; }
-    var trouves = liens.filter(function (a) { var t = a.getAttribute("data-texte"); return mots.every(function (m) { return t.indexOf(m) !== -1; }); });
+    var trouves = liens.filter(function (a) { var t = a.getAttribute("data-texte"); return mots.every(function (m) { return (" " + plat(t)).indexOf(" " + m) !== -1; }); });
     trouves.forEach(function (a) { a.classList.add("a6-oui"); });
     tab.classList.add("a6-filtre");
     sortie.hidden = false;
     sortie.innerHTML = "";
     var p = document.createElement("p");
-    p.textContent = trouves.length ? (trouves.length === 1 ? "1 guide trouvé :" : trouves.length + " guides trouvés :") : "Aucun guide ne parle de ce mot. Essaie un autre mot, ou regarde la FAQ.";
+    p.textContent = trouves.length ? (trouves.length === 1 ? "1 guide trouvé :" : trouves.length + " guides trouvés :") : "Aucun titre, résumé ni chapitre ne contient ce mot. Essaie un autre mot, ou regarde la FAQ.";
     sortie.appendChild(p);
     if (trouves.length) {
       var ul = document.createElement("ul");
