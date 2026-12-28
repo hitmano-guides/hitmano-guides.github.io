@@ -11,6 +11,7 @@
    ===================================================================== */
 window.CHIFFRES_JEU = {
   version: "0.8.117",
+  reluChaines: "28/12/2026",
   relu: "04/12/2026",   /* date de notre relecture */
 
   /* Les mois du jeu (index 0 = janvier). Saisons [O wiki] : hiver décembre–février, printemps mars–mai, été juin–août, automne septembre–novembre. */
@@ -129,7 +130,7 @@ window.CHIFFRES_JEU = {
     { id: "tuiles", nom: "Tuiles", unite: "tuiles", guide: 10, depart: "Fosse de mine (argile)", etages: [
       { batiment: "Four à tuiles (combustible, 3 familles)", entrees: [{ de: "argiles", qte: 1 }], sortie: 1 } ] },
     { id: "planches", nom: "Planches", unite: "planches", guide: 10, depart: "Camp de bûcherons (troncs)", etages: [
-      { batiment: "Scierie", entrees: [{ de: "troncs", qte: 1 }], sortie: 5 } ] },
+      { batiment: "Scierie", entrees: [{ de: "troncs", qte: 1 }], sortie: 5, etiquette: "joueurs" } ] },
     { id: "pierre", nom: "Pierre taillée", unite: "pierres taillées", guide: 31, depart: "Camp de pierre (pierre brute)", etages: [
       { batiment: "Tailleur de pierre", entrees: [{ de: "pierres brutes", qte: 1 }], sortie: 1 } ] }
   ],
@@ -145,11 +146,11 @@ window.CHIFFRES_JEU = {
       { id: "lance", nom: "Lances", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "hast", nom: "Armes d’hast", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "fer", nom: "Pièces de fer", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1 },
-      { id: "petit-bouclier", nom: "Petits boucliers", atelier: "Menuisier", matiere: "planches", qte: 1, pieces: 1 },   /* 1 planche : wiki officiel, confirmé le 10/12/2026 (avant : 2) */
-      { id: "grand-bouclier", nom: "Grands boucliers", atelier: "Menuisier", matiere: "planches", qte: 2, pieces: 1 }
+      { id: "petit-bouclier", nom: "Petits boucliers", atelier: "Menuisier", matiere: "planches", qte: 1, pieces: 1, etiquette: "non-confirme" },   /* non confirmé : le wiki se contredit */
+      { id: "grand-bouclier", nom: "Grands boucliers", atelier: "Menuisier", matiere: "planches", qte: 2, pieces: 1, etiquette: "non-confirme" }
     ],
     minerai: { batiment: "Bas fourneau", entree: 1, sortie: 1 },
-    troncs: { batiment: "Scierie", entree: 1, sortie: 5 }
+    troncs: { batiment: "Scierie", entree: 1, sortie: 5, etiquette: "joueurs" }
   },
   sourceChaines: "données du jeu 0.8.048 et 0.8.097, wiki officiel (décembre 2025) ; pour la bière, notes officielles de la mise à jour 7 (10/07/2026)",
   guidesChaines: [{ n: 10, titre: "Les ateliers : les chaînes de production" }, { n: 12, titre: "Les ateliers : rendre un atelier le plus efficace possible" }, { n: 31, titre: "Tous les bâtiments, fiche par fiche" }],

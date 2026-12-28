@@ -1,6 +1,7 @@
 /* English figures: made from chiffres-jeu.js (French). Do not edit here. */
 window.CHIFFRES_JEU = {
   version: "0.8.117",
+  reluChaines: "Dec 28, 2026",
   relu: "Dec 4, 2026",   
   mois: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   hiver: {
@@ -107,7 +108,7 @@ window.CHIFFRES_JEU = {
     { id: "tuiles", nom: "Roof Tiles", unite: "roof tiles", guide: 10, depart: "Mining Pit (clay)", etages: [
       { batiment: "Clay Furnace (fuel, 3 families)", entrees: [{ de: "clay", qte: 1 }], sortie: 1 } ] },
     { id: "planches", nom: "Planks", unite: "planks", guide: 10, depart: "Logging Camp (timber)", etages: [
-      { batiment: "Sawpit", entrees: [{ de: "timber", qte: 1 }], sortie: 5 } ] },
+      { batiment: "Sawpit", entrees: [{ de: "timber", qte: 1 }], sortie: 5, etiquette: "joueurs" } ] },
     { id: "pierre", nom: "Dressed Stone", unite: "dressed stone", guide: 31, depart: "Quarry (rough stone)", etages: [
       { batiment: "Stonemason's Station", entrees: [{ de: "rough stone", qte: 1 }], sortie: 1 } ] }
   ],
@@ -120,11 +121,11 @@ window.CHIFFRES_JEU = {
       { id: "lance", nom: "Spears", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "hast", nom: "Polearms", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "fer", nom: "Iron Parts", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1 },
-      { id: "petit-bouclier", nom: "Small shields", atelier: "Joiner's Shop", matiere: "planches", qte: 1, pieces: 1 },   
-      { id: "grand-bouclier", nom: "Large shields", atelier: "Joiner's Shop", matiere: "planches", qte: 2, pieces: 1 }
+      { id: "petit-bouclier", nom: "Small shields", atelier: "Joiner's Shop", matiere: "planches", qte: 1, pieces: 1, etiquette: "non-confirme" },   
+      { id: "grand-bouclier", nom: "Large shields", atelier: "Joiner's Shop", matiere: "planches", qte: 2, pieces: 1, etiquette: "non-confirme" }
     ],
     minerai: { batiment: "Bloomery", entree: 1, sortie: 1 },
-    troncs: { batiment: "Sawpit", entree: 1, sortie: 5 }
+    troncs: { batiment: "Sawpit", entree: 1, sortie: 5, etiquette: "joueurs" }
   },
   sourceChaines: "game data 0.8.048 and 0.8.097, official wiki (December 2025); for ale, official notes of Update 7 (July 10, 2026)",
   guidesChaines: [{ n: 10, titre: "Workshops: production chains" }, { n: 12, titre: "Workshops: making a workshop as efficient as possible" }, { n: 31, titre: "Every building, one profile at a time" }],

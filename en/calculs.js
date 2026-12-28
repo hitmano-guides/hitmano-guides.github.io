@@ -20,7 +20,7 @@
   }
   function lienGuide(n, titre) { return '<a href="guide-' + (n < 10 ? "0" : "") + n + '.html">guide ' + n + (titre ? " “" + esc(titre) + "”" : "") + "</a>"; }
   function liensGuides(liste) { return "To understand: " + liste.map(function (g) { return lienGuide(g.n, g.titre); }).join(", ") + "."; }
-  function ligneSource(src) { return "Game version " + esc(J.version) + " · checked " + esc(J.relu || "—") + " · source: " + esc(src) + "."; }
+  function ligneSource(src, relu) { return "Game version " + esc(J.version) + " · checked " + esc(relu || J.relu || "—") + " · source: " + esc(src) + "."; }
   /* Arrondi au-dessus, sans être trompé par les petites erreurs de calcul en virgule (129,6000001). */
   function haut(x) { return Math.ceil(Math.round(x * 1e6) / 1e6); }
 
@@ -48,7 +48,7 @@
   }
   function erreurs(liste) { return '<p class="c-erreur" role="alert">' + liste.map(esc).join("<br>") + "</p>"; }
   /* étiquettes autorisées (D105) : ✔ sûr, selon des joueurs, non publié — jamais de losange ni de « à vérifier en jeu » */
-  var MARQUES = { sur: '<span class="m m-ok">✔ confirmed</span>', joueurs: '<span class="m m-j">according to players</span>', "non-publie": '<span class="m m-v">not published</span>', "rapport-non-publie": '<span class="m m-v">ratio not published</span>' };
+  var MARQUES = { sur: '<span class="m m-ok">✔ confirmed</span>', joueurs: '<span class="m m-j">according to players</span>', "non-publie": '<span class="m m-v">not published</span>', "rapport-non-publie": '<span class="m m-v">ratio not published</span>', "non-confirme": '<span class="m m-v">not confirmed</span>' };
   function marque(e) { return " " + (MARQUES[e] || MARQUES["non-publie"]); }
   function gris(texte, e) { return '<p class="c-alerte c-gris">' + texte + marque(e) + "</p>"; }
   function notes(ul, liste) {
@@ -120,7 +120,7 @@
     });
     if (lignes.length) h += gris("For the same " + n + (n > 1 ? " months: " : " month: ") + lignes.join(", ") + ".", "joueurs");
     if (v["h-niv3"] > v["h-niv2"] && v["h-niv2"] > 0) h += '<p class="c-alerte">Level 3 families are also level 2 or higher: their number can’t exceed the box above.</p>';
-    if (charbon && comb > H.plafondCharbon) h += '<p class="c-alerte">Note: charcoal stock is capped at ' + nb(H.plafondCharbon) + ". Beyond that, keep part of it as firewood.</p>";
+    if (charbon && comb > H.plafondCharbon) h += '<p class="c-alerte">Note: charcoal stock is capped at ' + nb(H.plafondCharbon) + marque("non-publie") + ". Beyond that, keep part of it as firewood.</p>";
     if (v["h-familles"] > v["h-parcelles"] && v["h-parcelles"] > 0) h += '<p class="c-phrase">You have more families than plots: that’s normal, a plot houses 1 family, or 2 if you add an extra dwelling' + marque("sur") + ". Fuel is counted per plot, not per family (official wiki “Fuel”)" + marque("sur") + ".</p>";
     if (depart !== H.moisDepartConseille) h += gris("Players advise having everything stocked by " + J.mois[H.moisDepartConseille - 1] + " 1.", "joueurs");
     out.innerHTML = h;
@@ -212,7 +212,7 @@
     if (tot.lingots) h += '<div class="c-case"><span class="c-etiquette">Iron slabs</span><strong>' + nb(tot.lingots) + "</strong><span>" + det.lingots.join("<br>") +
       "<br>That is <b>" + nb(haut(tot.lingots * A.minerai.entree / A.minerai.sortie)) + "</b> iron ore (" + esc(A.minerai.batiment) + ": " + A.minerai.entree + " ore → " + A.minerai.sortie + " slab).</span></div>";
     if (tot.planches) h += '<div class="c-case"><span class="c-etiquette">Planks</span><strong>' + nb(tot.planches) + "</strong><span>" + det.planches.join("<br>") +
-      "<br>That is <b>" + nb(haut(tot.planches * A.troncs.entree / A.troncs.sortie)) + "</b> logs (" + esc(A.troncs.batiment) + ": " + A.troncs.entree + " log → " + A.troncs.sortie + " planks).</span></div>";
+      "<br>That is <b>" + nb(haut(tot.planches * A.troncs.entree / A.troncs.sortie)) + "</b> logs (" + esc(A.troncs.batiment) + ": " + A.troncs.entree + " log → " + A.troncs.sortie + " planks)" + (A.troncs.etiquette ? marque(A.troncs.etiquette) : "") + ".</span></div>";
     out.innerHTML = h + "</div>";
   }
   aChamps.forEach(function (c) { $(c[0]).addEventListener("input", calculArmee); });
@@ -220,6 +220,6 @@
   calculArmee();
 
   notes($("n-chaine"), J.notesChaines);
-  $("s-chaine").innerHTML = ligneSource(J.sourceChaines);
+  $("s-chaine").innerHTML = ligneSource(J.sourceChaines, J.reluChaines);
   $("g-chaine").innerHTML = liensGuides(J.guidesChaines);
 })();
