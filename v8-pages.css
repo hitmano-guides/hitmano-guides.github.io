@@ -387,7 +387,7 @@ html.clair .lv-accueil{color:#4a3216}
 }
 .lecture{--gris:var(--doux);--bord:#3f4143;--bord-fort:#6b5a3c;--carte:#0c0e0f;--noir:#141617;--or-vif:var(--or);--or-pale:var(--clair);max-width:none;margin:0;padding:6px 20px 0;color:var(--texte)}
 html.clair .lecture{--bord:#cbb992;--bord-fort:#8a7650;--carte:#f6eedb;--noir:#efe4c9}
-.large-page .corps{grid-template-columns:240px minmax(0,1fr)}.large-page .recherche .trouves{right:auto;left:0}
+@media (min-width:800px){.large-page .corps{grid-template-columns:240px minmax(0,1fr)}}.large-page .recherche .trouves{right:auto;left:0}
 .titre-peint .surtitre{font:700 1rem/1.2 var(--titre);letter-spacing:.06em;text-transform:uppercase;color:#ecd6a4;padding:0 20px;margin:0}
 .titre-peint>div{flex:1}.titre-peint>div h1{padding-top:4px}
 .reperes p{margin:0}.chapeau{padding-bottom:4px!important}.chapeau .devise{font-size:1.1875rem;line-height:1.45;max-width:42em;margin:0}
@@ -456,3 +456,5 @@ html.clair .lecture .k-attention,html.clair .lecture .k-attention b{color:#7a1f1
 .lecture nav.v6-som{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;padding:0}.lecture nav.v6-som a{padding:7px 12px;border:1px solid #8a5230;background:var(--carte);text-decoration:none}.lecture nav.v6-som a:hover{text-decoration:underline}
 .lecture .v6-conseils h2 .numero{color:var(--or)}
 .cadre.note-page{padding:14px 20px}.lecture .v6-limites-calc .v6-verifie{padding:4px 12px}
+.lecture .affiche-vue{display:block;margin:12px 0 4px;border:1px solid #5b4d34;cursor:zoom-in}.lecture .affiche-vue:hover,.lecture .affiche-vue:focus-visible{border-color:var(--or)}.lecture .affiche-vue img{display:block;width:100%;height:auto;margin:0;border:0}.vers-affiche{margin:8px 0 0}.lecture #affiche .gris{color:var(--texte);text-decoration:none}.lecture #affiche .gris:hover{color:#fff}html.clair .lecture #affiche .gris{color:#2b1e12}html.clair .lecture #affiche .gris:hover{color:#4c0f0c}
+@media print{.affiche .action,.vers-affiche{display:none}}

@@ -106,6 +106,7 @@
     var noeuds = document.getElementById("v6-noeuds"), detail = document.getElementById("v6-detail"), entrees = document.getElementById("v6-entrees"),
       formule = document.getElementById("v6-formule"), mesures = document.getElementById("v6-mesures"), R = null, mes = {};
     var h = location.hash.slice(1).split("&").reduce(function (o, kv) { var p = kv.split("="); o[p[0]] = decodeURIComponent(p[1] || ""); return o; }, {});
+    var versAffiche = location.hash === "#affiche";
     if (C[h.p]) choix.value = h.p; if (+h.q > 0) champQ.value = Math.min(9999, Math.round(+h.q));
     function noeud(i, titre, sous, qte, marque, classe) {
       return '<button type="button" class="v6-noeud ' + (classe || "") + '" data-i="' + i + '"><b>' + titre + "</b><span>" + sous + "</span><em>" + qte + "</em>" + (marque || "") + "</button>";
@@ -142,7 +143,7 @@
         var o = mesures.querySelector('output[data-o="' + i + '"]');
         o.innerHTML = v > 0 ? "You need about <b>" + uniques(l.besoin.map(function (b) { return Math.ceil(b / v); })).join(" or ") + "</b> (estimate, rounded up)." : "Enter your measurement: the game doesn’t publish this figure.";
       }); });
-      if (history.replaceState) history.replaceState(null, "", "#p=" + cle + "&q=" + q);
+      if (history.replaceState && !versAffiche) history.replaceState(null, "", "#p=" + cle + "&q=" + q); versAffiche = false;
     }
     noeuds.addEventListener("click", function (ev) {
       var b = ev.target.closest(".v6-noeud"); if (!b || !R) return; var i = b.getAttribute("data-i");

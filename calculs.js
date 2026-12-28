@@ -48,7 +48,7 @@
   }
   function erreurs(liste) { return '<p class="c-erreur" role="alert">' + liste.map(esc).join("<br>") + "</p>"; }
   /* étiquettes autorisées (D105) : ✔ sûr, selon des joueurs, non publié — jamais de losange ni de « à vérifier en jeu » */
-  var MARQUES = { sur: '<span class="m m-ok">✔ sûr</span>', joueurs: '<span class="m m-j">selon des joueurs</span>', "non-publie": '<span class="m m-v">non publié</span>' };
+  var MARQUES = { sur: '<span class="m m-ok">✔ sûr</span>', joueurs: '<span class="m m-j">selon des joueurs</span>', "non-publie": '<span class="m m-v">non publié</span>', "rapport-non-publie": '<span class="m m-v">rapport non publié</span>' };
   function marque(e) { return " " + (MARQUES[e] || MARQUES["non-publie"]); }
   function gris(texte, e) { return '<p class="c-alerte c-gris">' + texte + marque(e) + "</p>"; }
   function notes(ul, liste) {
@@ -178,7 +178,7 @@
         return { q: q, de: en.de };
       });
       var recette = e.entrees.map(function (en) { return en.qte + " " + accord(en.qte, en.de); }).join(" + ");
-      h += '<li><span class="c-bat">' + esc(e.batiment) + " (" + esc(recette) + " → " + e.sortie + ")</span>" +
+      h += '<li><span class="c-bat">' + esc(e.batiment) + " (" + esc(recette) + " → " + e.sortie + ")" + (e.etiquette ? marque(e.etiquette) : "") + "</span>" +
         parts.map(function (p) { return "<strong>" + nb(p.q) + "</strong> " + esc(accord(p.q, p.de)); }).join(" + ") + " par mois</li>";
       besoin = parts[0].q;
     });
@@ -195,7 +195,7 @@
   /* L'armée */
   var A = J.armee;
   $("f-armee").innerHTML = A.pieces.map(function (p) {
-    return "<label><span>" + esc(p.nom) + " <small>(" + esc(p.atelier) + ", " + p.qte + " " + esc(p.qte > 1 ? p.matiere : p.matiere.replace(/s$/, "")) + " → " + p.pieces + ")</small></span>" +
+    return "<label><span>" + esc(p.nom) + " <small>(" + esc(p.atelier) + ", " + p.qte + " " + esc(p.qte > 1 ? p.matiere : p.matiere.replace(/s$/, "")) + " → " + p.pieces + ")</small>" + (p.etiquette ? marque(p.etiquette) : "") + "</span>" +
       '<input type="number" id="a-' + esc(p.id) + '" inputmode="numeric" min="0" max="100000" step="1" placeholder="0"></label>';
   }).join("");
   var aChamps = A.pieces.map(function (p) { return ["a-" + p.id, p.nom, MAX, true]; });

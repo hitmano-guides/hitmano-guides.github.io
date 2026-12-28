@@ -74,7 +74,7 @@ window.CHIFFRES_JEU = {
   },
   chaines: [
     { id: "biere", nom: "Ale", unite: "ale", guide: 10, depart: "Barley field (Farmhouse)", etages: [
-      { batiment: "Brewery", entrees: [{ de: "malt", qte: 1 }], sortie: 2 },
+      { batiment: "Brewery", entrees: [{ de: "malt", qte: 1 }], sortie: 1 },
       { batiment: "Malthouse (needs fuel)", entrees: [{ de: "barley", qte: 1 }], sortie: 1 } ] },
     { id: "laine", nom: "Woolen clothing", unite: "woolen clothing", guide: 10, depart: "Sheep", etages: [
       { batiment: "Tailor's Shop", entrees: [{ de: "yarn", qte: 1 }], sortie: 1 },
@@ -86,7 +86,7 @@ window.CHIFFRES_JEU = {
       { batiment: "Tailor's Shop", entrees: [{ de: "linen", qte: 1 }], sortie: 1 },
       { batiment: "Weaver's Workshop", entrees: [{ de: "flax (the plant)", qte: 1 }], sortie: 1 } ] },
     { id: "gambison", nom: "Gambeson", unite: "gambesons", guide: 10, depart: "Flax field (Farmhouse)", etages: [
-      { batiment: "Tailor's Shop", entrees: [{ de: "linen", qte: 1 }], sortie: 2 },
+      { batiment: "Tailor's Shop", entrees: [{ de: "linen", qte: 1 }], sortie: 2, etiquette: "rapport-non-publie" },
       { batiment: "Weaver's Workshop", entrees: [{ de: "flax (the plant)", qte: 1 }], sortie: 1 } ] },
     { id: "chaussures", nom: "Shoes", unite: "pairs of shoes", guide: 10, depart: "Hides (livestock: goats and cows)", etages: [
       { batiment: "Cobbler's Shop", entrees: [{ de: "leather", qte: 1 }], sortie: 1 },
@@ -116,9 +116,9 @@ window.CHIFFRES_JEU = {
       { id: "casque", nom: "Helmets", atelier: "Armorer's Shop", matiere: "lingots", qte: 2, pieces: 1 },
       { id: "maille", nom: "Mail Armor", atelier: "Armorer's Shop", matiere: "lingots", qte: 3, pieces: 1 },
       { id: "plates", nom: "Plate Armor", atelier: "Armorer's Shop", matiere: "lingots", qte: 6, pieces: 1 },
-      { id: "cote", nom: "Sidearms", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 2 },
-      { id: "lance", nom: "Spears", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1 },
-      { id: "hast", nom: "Polearms", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1 },
+      { id: "cote", nom: "Sidearms", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 2, etiquette: "joueurs" },
+      { id: "lance", nom: "Spears", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
+      { id: "hast", nom: "Polearms", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "fer", nom: "Iron Parts", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1 },
       { id: "petit-bouclier", nom: "Small shields", atelier: "Joiner's Shop", matiere: "planches", qte: 1, pieces: 1 },   
       { id: "grand-bouclier", nom: "Large shields", atelier: "Joiner's Shop", matiere: "planches", qte: 2, pieces: 1 }
@@ -126,12 +126,12 @@ window.CHIFFRES_JEU = {
     minerai: { batiment: "Bloomery", entree: 1, sortie: 1 },
     troncs: { batiment: "Sawpit", entree: 1, sortie: 5 }
   },
-  sourceChaines: "game data 0.8.048 and 0.8.097, official wiki (December 2025)",
+  sourceChaines: "game data 0.8.048 and 0.8.097, official wiki (December 2025); for ale, official notes of Update 7 (July 10, 2026)",
   guidesChaines: [{ n: 10, titre: "Workshops: production chains" }, { n: 12, titre: "Workshops: making a workshop as efficient as possible" }, { n: 31, titre: "Every building, one profile at a time" }],
   notesChaines: [
     { sur: true,  texte: "The game doesn't publish how much a building produces a month: the calculator doesn't guess the number of buildings. Measure it in your game (guide 10)." },
     { sur: true,  texte: "Not published, so not calculated: firewood per log (woodcutter) and slabs per tool (smithy)." },
-    { sur: true,  texte: "Ratios taken from the game files (versions 0.8.048 and 0.8.097) and the official wiki; no known change in 0.8.117." },
+    { sur: true,  texte: "Ratios taken from the game files (versions 0.8.048 and 0.8.097) and the official wiki. Ale follows the official notes: since Update 7 (July 10, 2026), 1 malt makes 1 ale instead of 2." },
     { sur: false, etiquette: "non-publie", texte: "For the bloomery, sources disagree on the fuel (wood or charcoal)." },
     { sur: true,  texte: "The exact gear of each militia type hasn't been checked yet: enter the pieces you want yourself." }
   ]

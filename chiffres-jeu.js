@@ -96,7 +96,7 @@ window.CHIFFRES_JEU = {
      Source : [D] manorlordsguide 0.8.097 et citybuilder.tools 0.8.048 ; [O] wiki officiel (bas fourneau, tisserand, malterie, tannerie, four à tuiles, moulin). */
   chaines: [
     { id: "biere", nom: "Bière", unite: "bières", guide: 10, depart: "Champ d’orge (ferme)", etages: [
-      { batiment: "Brasserie", entrees: [{ de: "malts", qte: 1 }], sortie: 2 },
+      { batiment: "Brasserie", entrees: [{ de: "malts", qte: 1 }], sortie: 1 },
       { batiment: "Malterie (veut du combustible)", entrees: [{ de: "orges", qte: 1 }], sortie: 1 } ] },
     { id: "laine", nom: "Vêtement de laine", unite: "vêtements de laine", guide: 10, depart: "Moutons", etages: [
       { batiment: "Tailleur", entrees: [{ de: "fils", qte: 1 }], sortie: 1 },
@@ -108,7 +108,7 @@ window.CHIFFRES_JEU = {
       { batiment: "Tailleur", entrees: [{ de: "toiles", qte: 1 }], sortie: 1 },
       { batiment: "Tisserand", entrees: [{ de: "lins (la plante)", qte: 1 }], sortie: 1 } ] },
     { id: "gambison", nom: "Gambison", unite: "gambisons", guide: 10, depart: "Champ de lin (ferme)", etages: [
-      { batiment: "Tailleur", entrees: [{ de: "toiles", qte: 1 }], sortie: 2 },
+      { batiment: "Tailleur", entrees: [{ de: "toiles", qte: 1 }], sortie: 2, etiquette: "rapport-non-publie" },
       { batiment: "Tisserand", entrees: [{ de: "lins (la plante)", qte: 1 }], sortie: 1 } ] },
     { id: "chaussures", nom: "Chaussures", unite: "paires de chaussures", guide: 10, depart: "Peaux (élevage : chèvres et vaches)", etages: [
       { batiment: "Cordonnier", entrees: [{ de: "cuirs", qte: 1 }], sortie: 1 },
@@ -141,9 +141,9 @@ window.CHIFFRES_JEU = {
       { id: "casque", nom: "Casques", atelier: "Armurerie", matiere: "lingots", qte: 2, pieces: 1 },
       { id: "maille", nom: "Cottes de mailles", atelier: "Armurerie", matiere: "lingots", qte: 3, pieces: 1 },
       { id: "plates", nom: "Armures de plates", atelier: "Armurerie", matiere: "lingots", qte: 6, pieces: 1 },
-      { id: "cote", nom: "Armes de côté", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 2 },
-      { id: "lance", nom: "Lances", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1 },
-      { id: "hast", nom: "Armes d’hast", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1 },
+      { id: "cote", nom: "Armes de côté", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 2, etiquette: "joueurs" },
+      { id: "lance", nom: "Lances", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
+      { id: "hast", nom: "Armes d’hast", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "fer", nom: "Pièces de fer", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1 },
       { id: "petit-bouclier", nom: "Petits boucliers", atelier: "Menuisier", matiere: "planches", qte: 1, pieces: 1 },   /* 1 planche : wiki officiel, confirmé le 10/12/2026 (avant : 2) */
       { id: "grand-bouclier", nom: "Grands boucliers", atelier: "Menuisier", matiere: "planches", qte: 2, pieces: 1 }
@@ -151,12 +151,12 @@ window.CHIFFRES_JEU = {
     minerai: { batiment: "Bas fourneau", entree: 1, sortie: 1 },
     troncs: { batiment: "Scierie", entree: 1, sortie: 5 }
   },
-  sourceChaines: "données du jeu 0.8.048 et 0.8.097, wiki officiel (décembre 2025)",
+  sourceChaines: "données du jeu 0.8.048 et 0.8.097, wiki officiel (décembre 2025) ; pour la bière, notes officielles de la mise à jour 7 (10/07/2026)",
   guidesChaines: [{ n: 10, titre: "Les ateliers : les chaînes de production" }, { n: 12, titre: "Les ateliers : rendre un atelier le plus efficace possible" }, { n: 31, titre: "Tous les bâtiments, fiche par fiche" }],
   notesChaines: [
     { sur: true,  texte: "Le jeu ne publie pas combien un bâtiment produit par mois : la calculette ne devine pas le nombre de bâtiments. Mesure-le dans ta partie (guide 10)." },
     { sur: true,  texte: "Non publiés, donc pas calculés : le bois de chauffage tiré d’un tronc (fendeur) et les lingots par outil (forge)." },
-    { sur: true,  texte: "Rapports tirés des fichiers du jeu (versions 0.8.048 et 0.8.097) et du wiki officiel ; aucun changement connu en 0.8.117." },
+    { sur: true,  texte: "Rapports tirés des fichiers du jeu (versions 0.8.048 et 0.8.097) et du wiki officiel. La bière suit les notes officielles : 1 malt donne 1 bière depuis la mise à jour 7 (10/07/2026), au lieu de 2 avant." },
     { sur: false, etiquette: "non-publie", texte: "Pour le bas fourneau, les sources ne sont pas d’accord sur le combustible (bois ou charbon)." },
     { sur: true,  texte: "L’équipement exact de chaque type de milicien n’est pas encore relu : écris toi-même les pièces que tu veux." }
   ]
