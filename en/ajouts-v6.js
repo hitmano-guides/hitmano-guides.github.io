@@ -69,7 +69,7 @@
   function filtrer() {
     var mot = sansAccent(champ.value.trim()), n = 0;
     cartes.forEach(function (c) { var ok = (!fam || c.getAttribute("data-famille") === fam) && (!mot || sansAccent(c.getAttribute("data-texte")).indexOf(mot) >= 0); c.hidden = !ok; if (ok) n++; });
-    compte.textContent = n + (n > 1 ? " buildings" : " building"); rien.hidden = n > 0; remonter();
+    compte.textContent = n + " " + (compte.getAttribute("data-mots") || "building|buildings").split("|")[n > 1 ? 1 : 0]; rien.hidden = n > 0; remonter();
   }
   boutons.forEach(function (b) { b.addEventListener("click", function () {
     fam = b.getAttribute("data-fam"); boutons.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); }); filtrer(); }); });
@@ -81,13 +81,14 @@
   "use strict";
   var bloc = document.getElementById("v6-chaines"); if (!bloc) return;
   var D = JSON.parse(bloc.textContent), C = D.chaines, NB = " ";
-  var MARQUE = { sur: '<span class="m m-ok">✔ confirmed</span>', joueurs: '<span class="m m-j">according to players</span>', np: '<span class="m m-v">not published</span>' };
+  var MARQUE = { sur: '<span class="m m-ok">✔ confirmed</span>', joueurs: '<span class="m m-j">according to players</span>', np: '<span class="m m-v">not published</span>', nc: '<span class="m m-v">not confirmed</span>' };
   function nombre(v) { var r = Math.round(v * 10) / 10; var p = String(r).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return p.join("."); }
   function liste(vs) { return vs.map(nombre).join(" or "); }
   function uniques(vs) { var o = []; vs.forEach(function (v) { v = Math.round(v * 1000) / 1000; if (o.indexOf(v) < 0) o.push(v); }); return o.sort(function (a, b) { return a - b; }); }
-  function rapports(e) { return typeof e.r[0] === "number" ? [e.r] : e.r; }
-  function un(n, mot) { return n > 1 ? mot : mot.replace(/^(iron slabs|roof tiles|sidearms|logs|slabs|pairs|planks|hides|pigs|sausages|helmets)\b/, function (m) { return m.slice(0, -1); }); }
-  function texteRapport(e) { return rapports(e).map(function (r) { return r[0] + " " + un(r[0], e.entree) + (e.autres ? " + " + r[0] + " " + un(r[0], e.autres) : "") + " → " + r[1] + " " + un(r[1], e.sortie); }).join(" or "); }
+  function rapports(e) { return !e.r ? [] : typeof e.r[0] === "number" ? [e.r] : e.r; }
+  function un(n, mot) { return n > 1 ? mot : mot.replace(/^(iron slabs|roof tiles|sidearms|logs|slabs|pairs|planks|hides|pigs|sausages|helmets|apples|tools|large shields|wooden parts|iron parts|warbows|crossbows)\b/, function (m) { return m.slice(0, -1); }); }
+  function texteRapport(e) { return !e.r ? e.entree + (e.autres ? " + " + e.autres : "") + " → " + e.sortie : rapports(e).map(function (r) { return r[0] + " " + un(r[0], e.entree) + (e.autres ? " + " + r[0] + " " + un(r[0], e.autres) : "") + " → " + r[1] + " " + un(r[1], e.sortie); }).join(" or "); }
+  function combien(vs, mot) { return vs.length ? liste(vs) + " " + mot + " / month" : "amount not confirmed"; }
   // remonte la chaîne : pour chaque étape, ce qu'elle doit sortir et ce qui doit y entrer (plusieurs valeurs si les sources ne sont pas d'accord)
   function calculer(cle, q) {
     var c = C[cle], vals = [q], etapes = [];
@@ -114,25 +115,27 @@
     function dessiner() {
       var q = Math.max(1, Math.min(9999, Math.round(+champQ.value) || 1)), cle = choix.value; R = calculer(cle, q);
       var c = R.c, n = R.etapes.length, html = [];
-      html.push(noeud("s", c.source.nom, "→ " + c.source.sortie, liste(R.source) + " " + c.source.sortie + " / month", MARQUE.np, "source"));
+      html.push(noeud("s", c.source.nom, "→ " + c.source.sortie, combien(R.source, c.source.sortie), MARQUE.np, "source"));
       for (var i = n - 1; i >= 0; i--) { var t = R.etapes[i]; html.push('<span class="v6-fleche" aria-hidden="true">→</span>');
-        html.push(noeud(i, t.e.atelier, "→ " + t.e.sortie, liste(t.sort) + " " + t.e.sortie + " / month", MARQUE[t.e.m])); }
+        html.push(noeud(i, t.e.atelier, "→ " + t.e.sortie, combien(t.sort, t.e.sortie), MARQUE[t.e.m])); }
       html.push('<span class="v6-fleche" aria-hidden="true">→</span>');
       html.push('<div class="v6-noeud produit" data-i="p"><b>' + nombre(q) + " " + c.unite + "</b><span>per month</span></div>");
       noeuds.innerHTML = html.join(""); detail.hidden = true;
       // ce qu'il faut par mois
       var tu = [];
-      R.etapes.forEach(function (t) { tu.push('<div class="v6-tuile-res"><b>' + liste(t.entre) + "</b><span>" + t.e.entree + " / month</span><small>for " + t.e.atelier.toLowerCase() + "</small></div>");
-        if (t.e.autres) tu.push('<div class="v6-tuile-res"><b>' + liste(t.entre) + "</b><span>" + t.e.autres + " / month</span><small>for " + t.e.atelier.toLowerCase() + "</small></div>"); });
+      R.etapes.forEach(function (t) { var q0 = t.entre.length ? liste(t.entre) : "?", s0 = t.entre.length ? "" : ", not confirmed"; tu.push('<div class="v6-tuile-res"><b>' + q0 + "</b><span>" + t.e.entree + " / month</span><small>for " + t.e.atelier.toLowerCase() + s0 + "</small></div>");
+        if (t.e.autres) tu.push('<div class="v6-tuile-res"><b>' + q0 + "</b><span>" + t.e.autres + " / month</span><small>for " + t.e.atelier.toLowerCase() + s0 + "</small></div>"); });
       entrees.innerHTML = tu.join("");
       // la formule, étape par étape
       formule.innerHTML = "<b>Formula:</b> " + R.etapes.map(function (t) {
+        if (!t.entre.length) return t.e.atelier.toLowerCase() + ": " + texteRapport(t.e) + (t.e.r ? "" : ", amounts not confirmed");
         return liste(t.sort) + " " + t.e.sortie + " × " + rapports(t.e).map(function (r) { return r[0] + "/" + r[1]; }).join(" or ") + " (" + t.e.atelier.toLowerCase() + ": " + texteRapport(t.e) + ") = " + liste(t.entre) + " " + t.e.entree;
       }).join(" · ") + ". Guides: " + guides(c);
       // ta mesure → nombre de bâtiments (estimation)
       mes = {};
       var lignes = R.etapes.map(function (t, i) { return { i: i, nom: t.e.atelier, sortie: t.e.sortie, besoin: t.sort }; });
       lignes.push({ i: "s", nom: c.source.nom, sortie: c.source.sortie, besoin: R.source });
+      lignes = lignes.filter(function (l) { return l.besoin.length; }); // sans quantité confirmée, rien à compter
       mesures.innerHTML = lignes.map(function (l) {
         return '<div class="v6-mesure"><span class="v6-mesure-nom"><b>' + l.nom + "</b>: you need " + liste(l.besoin) + " " + l.sortie + " per month.</span>" +
           '<label>One of mine makes <input type="number" min="0.1" step="0.1" data-m="' + l.i + '" inputmode="decimal"> ' + l.sortie + " per month</label>" +
@@ -151,11 +154,11 @@
       [].forEach.call(noeuds.querySelectorAll(".v6-noeud"), function (x) { x.classList.toggle("on", !deja && x === b); x.classList.toggle("estompe", !deja && x !== b); });
       if (deja || i === "p") { detail.hidden = true; return; }
       var c = R.c, html;
-      if (i === "s") html = "<h3>" + c.source.nom + "</h3><p>" + c.source.note + " " + MARQUE.np + "</p><p>It must supply <b>" + liste(R.source) + " " + c.source.sortie + "</b> per month.</p>";
+      if (i === "s") html = "<h3>" + c.source.nom + "</h3><p>" + c.source.note + " " + MARQUE.np + "</p>" + (R.source.length ? "<p>It must supply <b>" + liste(R.source) + " " + c.source.sortie + "</b> per month.</p>" : "<p>The amount to supply isn’t confirmed.</p>");
       else { var t = R.etapes[+i], e = t.e;
         html = "<h3>" + e.atelier + "</h3><p><b>Ratio:</b> " + texteRapport(e) + " " + MARQUE[e.m] + "</p>" +
           (e.fam ? "<p><b>Families:</b> " + e.fam + "</p>" : "") + (e.plus ? "<p><b>It also requires:</b> " + e.plus + "</p>" : "") + (e.note ? "<p>" + e.note.charAt(0).toUpperCase() + e.note.slice(1) + ".</p>" : "") +
-          "<p>It receives <b>" + liste(t.entre) + " " + e.entree + "</b>" + (e.autres ? " and as much " + e.autres : "") + " per month and outputs <b>" + liste(t.sort) + " " + e.sortie + "</b>.</p>"; }
+          (!t.entre.length ? "<p>The amount it needs isn’t confirmed, so we don’t calculate it.</p>" : "<p>It receives <b>" + liste(t.entre) + " " + e.entree + "</b>" + (e.autres ? " and as much " + e.autres : "") + " per month and outputs <b>" + liste(t.sort) + " " + e.sortie + "</b>.</p>"); }
       detail.innerHTML = html + "<p>Guides: " + guides(c) + "</p>"; detail.hidden = false;
     });
     champQ.addEventListener("input", dessiner); choix.addEventListener("change", dessiner); dessiner();

@@ -122,7 +122,7 @@ window.CHIFFRES_JEU = {
       { id: "hast", nom: "Polearms", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "fer", nom: "Iron Parts", atelier: "Blacksmith's Shop", matiere: "lingots", qte: 1, pieces: 1 },
       { id: "petit-bouclier", nom: "Small shields", atelier: "Joiner's Shop", matiere: "planches", qte: 1, pieces: 1, etiquette: "non-confirme" },   
-      { id: "grand-bouclier", nom: "Large shields", atelier: "Joiner's Shop", matiere: "planches", qte: 2, pieces: 1, etiquette: "non-confirme" }
+      { id: "grand-bouclier", nom: "Large shields", atelier: "Joiner's Shop", matiere: "planches", qte: 2, pieces: 1, etiquette: "joueurs" }
     ],
     minerai: { batiment: "Bloomery", entree: 1, sortie: 1 },
     troncs: { batiment: "Sawpit", entree: 1, sortie: 5, etiquette: "joueurs" }

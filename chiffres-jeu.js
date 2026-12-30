@@ -147,7 +147,7 @@ window.CHIFFRES_JEU = {
       { id: "hast", nom: "Armes d’hast", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1, etiquette: "rapport-non-publie" },
       { id: "fer", nom: "Pièces de fer", atelier: "Atelier de forgeron", matiere: "lingots", qte: 1, pieces: 1 },
       { id: "petit-bouclier", nom: "Petits boucliers", atelier: "Menuisier", matiere: "planches", qte: 1, pieces: 1, etiquette: "non-confirme" },   /* non confirmé : le wiki se contredit */
-      { id: "grand-bouclier", nom: "Grands boucliers", atelier: "Menuisier", matiere: "planches", qte: 2, pieces: 1, etiquette: "non-confirme" }
+      { id: "grand-bouclier", nom: "Grands boucliers", atelier: "Menuisier", matiere: "planches", qte: 2, pieces: 1, etiquette: "joueurs" }
     ],
     minerai: { batiment: "Bas fourneau", entree: 1, sortie: 1 },
     troncs: { batiment: "Scierie", entree: 1, sortie: 5, etiquette: "joueurs" }
