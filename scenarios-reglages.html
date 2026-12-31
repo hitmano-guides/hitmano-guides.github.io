@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manor Lords : scénarios, réglages, touches et mots du jeu</title>
+<meta name="description" content="Les 5 scénarios de Manor Lords, les réglages d’une nouvelle partie, les touches, la manette et les mots du jeu : une phrase pour chacun.">
+<meta name="author" content="Hitmano">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icone-32.png">
+<link rel="canonical" href="https://guide.manorlords.xperium.be/scenarios-reglages.html">
+<link rel="alternate" hreflang="fr" href="https://guide.manorlords.xperium.be/scenarios-reglages.html">
+<link rel="alternate" hreflang="en" href="https://guide.manorlords.xperium.be/en/scenarios-reglages.html">
+<link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
+<link rel="stylesheet" href="v8-pages.css?v=3">
+<link rel="stylesheet" href="v8-site.css?v=2">
+</head>
+<body class="v8 guide interieur large-page p-tous-les-batiments p-partie">
+<!-- Page fabriquée par site-guides-manor-lords-coulisses/v8 : ne pas la retoucher à la main. -->
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="bandeau">
+<div class="scene"><img src="images/v8/seigneur.jpg" alt="Un seigneur vu de dos regarde sa vallée, son village et son château"></div>
+<div class="large"><a class="fanion" href="index.html" aria-label="Accueil"><img class="blason" src="images/v8/blason-petit.webp" alt="" width="288" height="360"></a><div class="nom"><p class="grand">La Bibliothèque du Seigneur</p><p class="sous">Les guides Manor Lords · guides de joueur, non officiels</p><p class="par">par Hitmano</p></div></div>
+</header>
+<nav class="menu barre" aria-label="Navigation principale"><div class="large"><button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button><ul id="menu-site"><li><a href="index.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 11.5h3V21h5.7v-6h3.6v6h5.7v-9.5h3z" fill="currentColor" fill-rule="evenodd"/></svg><span>Accueil</span></span></a></li><li><a href="commencer.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2h2.500v1h13l-3.500 4.500L20 12H7v10H4.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Commencer</span></span></a></li><li><a href="guides.html" class="ici"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les guides</span></span></a></li><li><a href="cartes.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 6v15l6-3zM9.500 3l5.500 3v15l-5.500-3zM16.500 6 22 3v15l-5.500 3z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les cartes</span></span></a></li><li><a href="calculs.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM7 5v4h10V5zM7 11v2.500h2.500V11zM11 11v2.500h2.500V11zM15 11v2.500h2.500V11zM7 15v2.500h2.500V15zM11 15v2.500h2.500V15zM15 15v5h2.500v-5zM7 19v1.500h6.500V19z" fill="currentColor" fill-rule="evenodd"/></svg><span>Calculs</span></span></a></li><li><a href="mon-village.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21V12l5-4 3 2.500V21H7v-4H5v4zM10.500 21V9L17 3l6 6v12h-4v-6h-4v6z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mon village</span></span></a></li><li><a href="preparer-village.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 21.500l1.500-6.500L15 4.500l4.500 4.500L9 20zM16.500 3l1.500-1.500 4.500 4.500L21 7.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Prépare ton village</span></span></a></li><li><a href="index.html#nouveau"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4V2h2.500v2h5V2H17v2h4v18H3zM5 10v10h14V10zM7 12h4v3.500H7z" fill="currentColor" fill-rule="evenodd"/></svg><span>Quoi de neuf</span></span></a></li><li><a href="index.html#idees"><span class="fond" title="Propose tes idées"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a8 8 0 0 0-5 14.200c1 .8 1.500 1.500 1.500 2.800h7c0-1.300.5-2 1.500-2.800A8 8 0 0 0 12 1zM8.500 19h7v1.800h-7zM10 21.800h4v1.500h-4z" fill="currentColor" fill-rule="evenodd"/></svg><span class="mot">Idées</span></span></a></li></ul><p class="langue" role="group" aria-label="Langue"><b aria-current="true">FR</b><a href="en/scenarios-reglages.html" hreflang="en" lang="en" aria-label="English: read this page in English">EN</a></p><button type="button" class="v6-theme" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button></div></nav>
+<main class="large corps" id="contenu">
+<div class="gauche"><form class="recherche" role="search" id="recherche" action="guides.html"><label class="cache" for="mot">Chercher un mot dans les guides</label><input id="mot" name="mot" type="search" enterkeyhint="search" placeholder="Chercher un mot…" autocomplete="off"><button class="rouge" aria-label="Chercher"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.500 15.500l6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="trouves" id="trouves" role="status" hidden></div></form><section class="cadre familles" aria-labelledby="c-guides"><h2 id="c-guides"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les guides</span></h2><ul class="liste"><li><a href="guides.html#debuter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2h2.500v1h13l-3.500 4.500L20 12H7v10H4.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Pour débuter</span><b class="nb">8</b></a></li><li><a href="guides.html#village"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 11.5h3V21h5.7v-6h3.6v6h5.7v-9.5h3z" fill="currentColor" fill-rule="evenodd"/></svg><span>La vie du village</span><b class="nb">9</b></a></li><li><a href="guides.html#terre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 22v-7C5.500 15 2 11.500 2 5c6 0 9 3.500 10 8 1-4.500 4-8 10-8 0 6.500-3.500 10-9 10v7z" fill="currentColor" fill-rule="evenodd"/></svg><span>La terre et les ressources</span><b class="nb">7</b></a></li><li><a href="guides.html#domaine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6l1.800 4 4.200.5-3.100 2.900.8 4.200L12 15.500l-3.700 2.100.8-4.200L6 10.500l4.200-.5z" fill="currentColor" fill-rule="evenodd"/></svg><span>Faire grandir son domaine</span><b class="nb">6</b></a></li><li><a href="guides.html#guerre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La guerre</span><b class="nb">3</b></a></li><li><a href="guides.html#references"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les références</span><b class="nb">8</b></a></li><li><a href="guides.html#techniques"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.1 9.0L23.1 15.0L19.7 14.1L18.9 16.0L22.0 17.7L17.7 22.0L16.0 18.9L14.1 19.7L15.0 23.1L9.0 23.1L9.9 19.7L8.0 18.9L6.3 22.0L2.0 17.7L5.1 16.0L4.3 14.1L0.9 15.0L0.9 9.0L4.3 9.9L5.1 8.0L2.0 6.3L6.3 2.0L8.0 5.1L9.9 4.3L9.0 0.9L15.0 0.9L14.1 4.3L16.0 5.1L17.7 2.0L22.0 6.3L18.9 8.0L19.7 9.9zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les techniques de jeu</span><b class="nb">8</b></a></li></ul><p class="action"><a href="guides.html" class="rouge"><span aria-hidden="true">▶</span> Les 49 guides</a></p></section><section class="cadre outils plus" aria-labelledby="c-outils"><h2 id="c-outils"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 7.500 8 2l5.500 4-2.300 2.300L22 19l-3 3L8.300 11.200 6 13.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Outils du seigneur</span></h2><ul class="liste"><li><a href="preparer-village.html" title="Dessine ton village avant de le construire."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 21.500l1.500-6.500L15 4.500l4.500 4.500L9 20zM16.500 3l1.500-1.500 4.500 4.500L21 7.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Prépare ton village (bêta)</span></a></li><li><a href="mon-village.html" title="Ce que tes familles mangent, boivent et brûlent."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21V12l5-4 3 2.500V21H7v-4H5v4zM10.500 21V9L17 3l6 6v12h-4v-6h-4v6z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mon village</span></a></li><li><a href="remonter-une-chaine.html" title="« Je veux 40 pains : il me faut quoi ? »"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v8H2zM14 13h8v8h-8zM11 6h8v6h-2.500V8.500H11z" fill="currentColor" fill-rule="evenodd"/></svg><span>Remonter une chaîne</span></a></li><li><a href="remonter-une-chaine.html#affiche" title="Qui fabrique quoi, sur une page."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v20H3zM5.500 4.500v15h13v-15zM7 6h4.500v3.500H7zM12.500 6H17v3.500h-4.500zM7 11h10v2H7zM7 14.500h10v2H7z" fill="currentColor" fill-rule="evenodd"/></svg><span>L’affiche des chaînes</span></a></li><li><a href="tous-les-batiments.html" title="Une phrase chacun, avec le guide."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h4v3h2.500V2h3v3H16V2h4v8h-2v12h-4v-6h-4v6H6V10H4z" fill="currentColor" fill-rule="evenodd"/></svg><span>Tous les bâtiments</span></a></li><li><a href="bonus-regions-mercenaires.html" title="Bonus, affinités, unités et mercenaires."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.200l-6.100 3.400 1.400-6.800L2.200 9.100l6.900-.8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Bonus et mercenaires</span></a></li><li><a href="scenarios-reglages.html" title="Scénarios, réglages de partie, touches et mots du jeu."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 1h6l.6 3 2 1.100 2.900-1 3 5.200-2.300 2v2.400l2.300 2-3 5.200-2.900-1-2 1.100-.6 3H9l-.6-3-2-1.100-2.900 1-3-5.200 2.300-2v-2.400L.5 9.300l3-5.200 2.900 1 2-1.100zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Réglages et mots du jeu</span></a></li><li><a href="calculs.html" title="L’hiver, le calendrier, les chaînes."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM7 5v4h10V5zM7 11v2.500h2.500V11zM11 11v2.500h2.500V11zM15 11v2.500h2.500V11zM7 15v2.500h2.500V15zM11 15v2.500h2.500V15zM15 15v5h2.500v-5zM7 19v1.500h6.500V19z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les calculettes</span></a></li></ul></section><section class="cadre utiles plus" aria-labelledby="c-utiles"><div class="ecu"><img class="blason" src="images/v8/blason-petit.webp" alt="" width="288" height="360"></div><h2 id="c-utiles" class="petit"><span>Liens utiles</span></h2><ul class="liste"><li><a href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le Discord</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="https://www.facebook.com/groups/1539103088195350/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le groupe Facebook</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="faq.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La FAQ</span></a></li><li><a href="bugs-connus.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les bugs connus</span></a></li><li><a href="outils-joueurs.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les outils des joueurs</span></a></li></ul></section><section class="cadre astuces plus" aria-labelledby="c-astuces"><h2 id="c-astuces"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Astuces de survie</span></h2><ul class="liste coches"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte le bois par parcelle, pas par famille</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte la nourriture jusqu’au printemps</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une maison ne monte pas ? Lis la ligne rouge</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Garde l’impôt bas</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un danger arrive ? Mets en pause</span></li></ul><p class="suite"><a href="dix-conseils.html">Voir les 10 conseils</a></p></section></div>
+<div class="centre">
+<nav class="cadre fil" aria-label="Où suis-je"><a href="index.html">Accueil</a> › <span aria-current="page">Scénarios, réglages et mots du jeu</span></nav>
+<article class="cadre fiche">
+<div class="titre-peint"><img src="images/entete-commencer.jpg" alt="" width="2000" height="667"><div><p class="surtitre">AVANT DE COMMENCER</p><h1>Scénarios, réglages et mots du jeu</h1></div></div>
+<div class="reperes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 1h6l.6 3 2 1.100 2.900-1 3 5.200-2.300 2v2.400l2.300 2-3 5.200-2.900-1-2 1.100-.6 3H9l-.6-3-2-1.100-2.900 1-3-5.200 2.300-2v-2.400L.5 9.300l3-5.200 2.900 1 2-1.100zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" fill-rule="evenodd"/></svg><p>Écrit pour la version <b>0.8.117</b> du jeu</p></div>
+<section class="chapeau"><p class="devise">Choisis ton scénario, règle ta partie et retrouve les touches&nbsp;: une phrase pour chacun, et le guide qui en parle.</p></section>
+<div class="lecture v6-main" id="v6-main">
+<p class="k-note v6-note-version">Fiches pour la version <b>0.8.117</b>. Les noms français sont ceux de nos guides&nbsp;; le nom affiché dans le jeu peut être différent. Beaucoup de réglages viennent de sources de 2024&nbsp;: en cas de doute, l’écran du jeu a raison.</p>
+  <p class="v6-legende"><span class="m m-ok">✔ sûr</span> = notes officielles, wiki officiel ou plusieurs sources · <span class="m m-j">selon des joueurs</span> = un site ou des joueurs · <span class="m m-v">à confirmer</span> = une seule source, une source ancienne, ou des sources en désaccord</p>
+  <form class="v6-filtres" role="search" aria-label="Chercher un scénario, un réglage, un mot du jeu" onsubmit="return false">
+    <label class="v6-cherche"><span class="cache">Chercher un scénario, un réglage, un mot du jeu</span><input type="search" id="v6-bat-mot" enterkeyhint="search" placeholder="Un mot : pillards, saison, manette…" autocomplete="off"></label>
+    <div class="v6-familles" role="group" aria-label="Catégories">
+      <button type="button" class="v6-fam on" data-fam="" aria-pressed="true">Tous <small>57</small></button>
+      <button type="button" class="v6-fam" data-fam="scenarios" aria-pressed="false">Scénarios <small>5</small></button>
+      <button type="button" class="v6-fam" data-fam="reglages" aria-pressed="false">Réglages <small>19</small></button>
+      <button type="button" class="v6-fam" data-fam="commandes" aria-pressed="false">Commandes <small>7</small></button>
+      <button type="button" class="v6-fam" data-fam="plateformes" aria-pressed="false">Plateformes <small>7</small></button>
+      <button type="button" class="v6-fam" data-fam="mots" aria-pressed="false">Mots du jeu <small>19</small></button>
+    </div>
+  </form>
+  <p class="v6-compte" id="v6-bat-compte" data-mots="fiche|fiches" aria-live="polite">57 fiches</p>
+  <div class="v6-bats" id="v6-bats">
+      <article class="v6-bat" data-famille="scenarios" data-texte="l’essor vers la prospérité rise to prosperity le scénario pour bâtir tranquille. but : atteindre le niveau « grande ville » (large town), puis continuer librement. selon des joueurs, ni bandits ni seigneur adverse. le meilleur choix pour apprendre (notre avis).">
+        <div><h3>L’essor vers la prospérité <small>Rise to Prosperity</small></h3>
+        <p class="v6-bat-phrase">Le scénario pour bâtir tranquille.</p>
+        <p class="v6-bat-detail">But&nbsp;: atteindre le niveau «&nbsp;Grande ville&nbsp;» (Large Town), puis continuer librement. Selon des joueurs, ni bandits ni seigneur adverse. Le meilleur choix pour apprendre (notre avis).</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> nom et but / <span class="m m-j">selon des joueurs</span> sans combat</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-01.html"><b>1</b>Bien démarrer sa première année</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · gameleap.com et gamerant.com (2024) · after-strategy.com (28/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="scenarios" data-texte="restaurer la paix restoring the peace reprendre toutes les régions à un baron. but : conquérir toutes les régions. le baron tient des régions dès le départ. selon des joueurs, les pillards viennent tous les deux ans par défaut, et des armes sont offertes après 5 parcelles et un entrepôt, sauf en difficile.">
+        <div><h3>Restaurer la paix <small>Restoring the Peace</small></h3>
+        <p class="v6-bat-phrase">Reprendre toutes les régions à un baron.</p>
+        <p class="v6-bat-detail">But&nbsp;: conquérir toutes les régions. Le baron tient des régions dès le départ. Selon des joueurs, les pillards viennent tous les deux ans par défaut, et des armes sont offertes après 5 parcelles et un entrepôt, sauf en Difficile.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> nom et but / <span class="m m-j">selon des joueurs</span> pillards et armes</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-26.html"><b>26</b>La conquête&nbsp;: prendre un territoire</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · gameleap.com et gamerant.com (2024) · after-strategy.com (28/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="scenarios" data-texte="au bord du gouffre on the edge survivre à des attaques répétées. but : tenir contre toutes les attaques et atteindre le niveau « grande ville » (large town). selon des joueurs, plusieurs attaques peuvent tomber la même année. pour joueurs confirmés (notre avis).">
+        <div><h3>Au bord du gouffre <small>On the Edge</small></h3>
+        <p class="v6-bat-phrase">Survivre à des attaques répétées.</p>
+        <p class="v6-bat-detail">But&nbsp;: tenir contre toutes les attaques et atteindre le niveau «&nbsp;Grande ville&nbsp;» (Large Town). Selon des joueurs, plusieurs attaques peuvent tomber la même année. Pour joueurs confirmés (notre avis).</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> nom et but / <span class="m m-j">selon des joueurs</span> nombre d’attaques</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-29.html"><b>29</b>Les bandits</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel · gameleap.com et gamerant.com (2024) · after-strategy.com (28/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="scenarios" data-texte="un duel a duel toi contre un seul seigneur rival. ajouté par la mise à jour 5 (19/12/2025). but : vaincre ton rival. les règles précises ne sont pas confirmées.">
+        <div><h3>Un duel <small>A Duel</small></h3>
+        <p class="v6-bat-phrase">Toi contre un seul seigneur rival.</p>
+        <p class="v6-bat-detail">Ajouté par la mise à jour 5 (19/12/2025). But&nbsp;: vaincre ton rival. Les règles précises ne sont pas confirmées.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> il existe / <span class="m m-v">à confirmer</span> règles</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-26.html"><b>26</b>La conquête&nbsp;: prendre un territoire</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="scenarios" data-texte="royaume divisé fractured realm quatre seigneurs se disputent la carte. ajouté par la mise à jour 5 (19/12/2025). but : vaincre tous les rivaux. les règles précises ne sont pas confirmées.">
+        <div><h3>Royaume divisé <small>Fractured Realm</small></h3>
+        <p class="v6-bat-phrase">Quatre seigneurs se disputent la carte.</p>
+        <p class="v6-bat-detail">Ajouté par la mise à jour 5 (19/12/2025). But&nbsp;: vaincre tous les rivaux. Les règles précises ne sont pas confirmées.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> il existe / <span class="m m-v">à confirmer</span> règles</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="modèle de difficulté relaxing, default, challenging trois modèles qui remplissent les réglages à ta place. détente (relaxing), normal (default) ou difficile (challenging). chaque réglage reste modifiable ensuite.">
+        <div><h3>Modèle de difficulté <small>Relaxing, Default, Challenging</small></h3>
+        <p class="v6-bat-phrase">Trois modèles qui remplissent les réglages à ta place.</p>
+        <p class="v6-bat-detail">Détente (Relaxing), Normal (Default) ou Difficile (Challenging). Chaque réglage reste modifiable ensuite.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> modèles</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="objectif final end goal ce qui te fait gagner la partie. aucun (none), croissance (growth), domination ou conquête (conquest).">
+        <div><h3>Objectif final <small>End Goal</small></h3>
+        <p class="v6-bat-phrase">Ce qui te fait gagner la partie.</p>
+        <p class="v6-bat-detail">Aucun (None), Croissance (Growth), Domination ou Conquête (Conquest).</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="seigneurs sur la carte on-map lords le nombre de seigneurs adverses présents avec toi. de 0 à 3.">
+        <div><h3>Seigneurs sur la carte <small>On-map lords</small></h3>
+        <p class="v6-bat-phrase">Le nombre de seigneurs adverses présents avec toi.</p>
+        <p class="v6-bat-detail">De 0 à 3.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> de 0 à 3</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="adversaire hors carte off map adversary le baron, qui agit de loin. absent ou présent.">
+        <div><h3>Adversaire hors carte <small>Off Map Adversary</small></h3>
+        <p class="v6-bat-phrase">Le Baron, qui agit de loin.</p>
+        <p class="v6-bat-detail">Absent ou présent.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="agressivité de l’ia ai aggressiveness la façon dont l’adversaire t’attaque. réactive (reactive), équilibrée (balanced) ou agressive (aggressive).">
+        <div><h3>Agressivité de l’IA <small>AI Aggressiveness</small></h3>
+        <p class="v6-bat-phrase">La façon dont l’adversaire t’attaque.</p>
+        <p class="v6-bat-detail">Réactive (Reactive), équilibrée (Balanced) ou agressive (Aggressive).</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="fréquence des pillards raider frequency le temps entre deux raids. aucune (none), moyenne (medium) ou fréquente (frequent).">
+        <div><h3>Fréquence des pillards <small>Raider Frequency</small></h3>
+        <p class="v6-bat-phrase">Le temps entre deux raids.</p>
+        <p class="v6-bat-detail">Aucune (None), moyenne (Medium) ou fréquente (Frequent).</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="années sans pillards raider free years la paix du début de partie. 1, 2 ou 3 ans.">
+        <div><h3>Années sans pillards <small>Raider Free Years</small></h3>
+        <p class="v6-bat-phrase">La paix du début de partie.</p>
+        <p class="v6-bat-detail">1, 2 ou 3 ans.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="camps de bandits au départ initial bandit camps les camps déjà sur la carte quand tu commences. de 0 à 5.">
+        <div><h3>Camps de bandits au départ <small>Initial Bandit Camps</small></h3>
+        <p class="v6-bat-phrase">Les camps déjà sur la carte quand tu commences.</p>
+        <p class="v6-bat-detail">De 0 à 5.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="limite de nouveaux camps bandit camp spawn limit combien de camps peuvent revenir. 0, 3 ou 5.">
+        <div><h3>Limite de nouveaux camps <small>Bandit Camp Spawn Limit</small></h3>
+        <p class="v6-bat-phrase">Combien de camps peuvent revenir.</p>
+        <p class="v6-bat-detail">0, 3 ou 5.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="saison de départ starting season la saison du premier jour. printemps, été, automne, hiver ou au hasard (random).">
+        <div><h3>Saison de départ <small>Starting Season</small></h3>
+        <p class="v6-bat-phrase">La saison du premier jour.</p>
+        <p class="v6-bat-detail">Printemps, été, automne, hiver ou au hasard (Random).</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="provisions de départ starting supplies ce que tu as en stock le premier jour. rien (nothing), standard ou double.">
+        <div><h3>Provisions de départ <small>Starting Supplies</small></h3>
+        <p class="v6-bat-phrase">Ce que tu as en stock le premier jour.</p>
+        <p class="v6-bat-detail">Rien (Nothing), standard ou double.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="livraison d’armes armament delivery des armes offertes, ou pas. oui ou non.">
+        <div><h3>Livraison d’armes <small>Armament Delivery</small></h3>
+        <p class="v6-bat-phrase">Des armes offertes, ou pas.</p>
+        <p class="v6-bat-detail">Oui ou non.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="richesse régionale de départ l’argent de ta première région au départ. 50 dans la version 0.8.117, selon une seule source.">
+        <div><h3>Richesse régionale de départ</h3>
+        <p class="v6-bat-phrase">L’argent de ta première région au départ.</p>
+        <p class="v6-bat-detail">50 dans la version 0.8.117, selon une seule source.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> 50</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: after-strategy.com (28/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="impôt royal king’s tax ce que le roi prend dans ton trésor. aucun, normal ou double.">
+        <div><h3>Impôt royal <small>King’s Tax</small></h3>
+        <p class="v6-bat-phrase">Ce que le roi prend dans ton trésor.</p>
+        <p class="v6-bat-detail">Aucun, normal ou double.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="exigences des habitants residential requirements ce que les maisons demandent pour être contentes. tolérantes (tolerant), équilibrées (balanced) ou exigeantes (demanding).">
+        <div><h3>Exigences des habitants <small>Residential Requirements</small></h3>
+        <p class="v6-bat-phrase">Ce que les maisons demandent pour être contentes.</p>
+        <p class="v6-bat-detail">Tolérantes (Tolerant), équilibrées (Balanced) ou exigeantes (Demanding).</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="pénalités d’approbation approval penalty ce que coûte un manque à ton approbation. faibles (low), moyennes (medium) ou fortes (high).">
+        <div><h3>Pénalités d’approbation <small>Approval Penalty</small></h3>
+        <p class="v6-bat-phrase">Ce que coûte un manque à ton approbation.</p>
+        <p class="v6-bat-detail">Faibles (Low), moyennes (Medium) ou fortes (High).</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="pourrissement de la nourriture food spoilage la vitesse à laquelle tes réserves se perdent. aucun, 50 % plus lent, standard ou double.">
+        <div><h3>Pourrissement de la nourriture <small>Food Spoilage</small></h3>
+        <p class="v6-bat-phrase">La vitesse à laquelle tes réserves se perdent.</p>
+        <p class="v6-bat-detail">Aucun, 50&nbsp;% plus lent, standard ou double.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="placement des puits well placement où tu peux creuser un puits. libre, ou seulement sur l’eau souterraine.">
+        <div><h3>Placement des puits <small>Well Placement</small></h3>
+        <p class="v6-bat-phrase">Où tu peux creuser un puits.</p>
+        <p class="v6-bat-detail">Libre, ou seulement sur l’eau souterraine.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="reglages" data-texte="météo weather effects ce que la pluie et la sécheresse abîment. aucune (none), équilibrée (balanced) ou difficile (difficult).">
+        <div><h3>Météo <small>Weather Effects</small></h3>
+        <p class="v6-bat-phrase">Ce que la pluie et la sécheresse abîment.</p>
+        <p class="v6-bat-detail">Aucune (None), équilibrée (Balanced) ou difficile (Difficult).</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> valeurs</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main · gameleap.com (27/04/2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="commandes" data-texte="manette gamepad le jeu se joue aussi à la manette. prise en charge depuis la version officielle du 10/07/2026, améliorée le 16/08/2026. les pages qui disent « pas de manette » datent de 2024.">
+        <div><h3>Manette <small>gamepad</small></h3>
+        <p class="v6-bat-phrase">Le jeu se joue aussi à la manette.</p>
+        <p class="v6-bat-detail">Prise en charge depuis la version officielle du 10/07/2026, améliorée le 16/08/2026. Les pages qui disent «&nbsp;pas de manette&nbsp;» datent de 2024.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> prise en charge</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-05.html"><b>5</b>Comprendre le jeu et l’écran</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles (10/07/2026 et 16/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="commandes" data-texte="le temps espace, x, z mettre en pause, accélérer, ralentir. espace : pause. x : accélérer. z : ralentir (w sur un clavier azerty).">
+        <div><h3>Le temps <small>Espace, X, Z</small></h3>
+        <p class="v6-bat-phrase">Mettre en pause, accélérer, ralentir.</p>
+        <p class="v6-bat-detail">Espace&nbsp;: pause. X&nbsp;: accélérer. Z&nbsp;: ralentir (W sur un clavier AZERTY).</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> touches</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-34.html"><b>34</b>Les touches</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: listes de touches de joueurs (2024 à 09/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="commandes" data-texte="la caméra w a s d, f, g se déplacer, tourner, zoomer. w a s d pour bouger (z q s d sur un clavier azerty), la molette pour zoomer, t pour revenir au village. pour tourner, les sources ne sont pas d’accord : molette enfoncée, clic droit maintenu, ou f et g.">
+        <div><h3>La caméra <small>W A S D, F, G</small></h3>
+        <p class="v6-bat-phrase">Se déplacer, tourner, zoomer.</p>
+        <p class="v6-bat-detail">W A S D pour bouger (Z Q S D sur un clavier AZERTY), la molette pour zoomer, T pour revenir au village. Pour tourner, les sources ne sont pas d’accord&nbsp;: molette enfoncée, clic droit maintenu, ou F et G.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> touches / <span class="m m-v">à confirmer</span> tourner</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-34.html"><b>34</b>Les touches</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: listes de touches de joueurs (2024 à 09/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="commandes" data-texte="construire c, r, h ouvrir le menu, tracer une route, poser des maisons. c : menu de construction. r : route. h : parcelles pour les maisons.">
+        <div><h3>Construire <small>C, R, H</small></h3>
+        <p class="v6-bat-phrase">Ouvrir le menu, tracer une route, poser des maisons.</p>
+        <p class="v6-bat-detail">C&nbsp;: menu de construction. R&nbsp;: route. H&nbsp;: parcelles pour les maisons.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> touches</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-34.html"><b>34</b>Les touches</a> <a class="v6-guide" href="guide-13.html"><b>13</b>Tracer son village&nbsp;: parcelles, routes et marché</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: listes de touches de joueurs (2024 à 09/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="commandes" data-texte="carte et informations m, tab voir la carte du monde et les infos des bâtiments. m : carte du monde (peut-être la virgule sur un clavier azerty). tab maintenu : informations au-dessus des bâtiments.">
+        <div><h3>Carte et informations <small>M, Tab</small></h3>
+        <p class="v6-bat-phrase">Voir la carte du monde et les infos des bâtiments.</p>
+        <p class="v6-bat-detail">M&nbsp;: carte du monde (peut-être la virgule sur un clavier AZERTY). Tab maintenu&nbsp;: informations au-dessus des bâtiments.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> touches</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-34.html"><b>34</b>Les touches</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: listes de touches de joueurs (2024 à 09/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="commandes" data-texte="armée et groupes u, v, ctrl + 1 recruter, voir l’armée, créer un groupe. u : recrutement. v : armée. ctrl + 1 : créer un groupe, puis 1 pour le rappeler.">
+        <div><h3>Armée et groupes <small>U, V, Ctrl + 1</small></h3>
+        <p class="v6-bat-phrase">Recruter, voir l’armée, créer un groupe.</p>
+        <p class="v6-bat-detail">U&nbsp;: recrutement. V&nbsp;: armée. Ctrl + 1&nbsp;: créer un groupe, puis 1 pour le rappeler.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> une seule liste</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-34.html"><b>34</b>Les touches</a> <a class="v6-guide" href="guide-28.html"><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: shortcutposters.com (25/09/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="commandes" data-texte="changer les touches control settings presque toutes les touches se changent dans le menu. menu principal, puis options, puis contrôles. en cas de doute, c’est la liste du jeu qui a raison.">
+        <div><h3>Changer les touches <small>Control Settings</small></h3>
+        <p class="v6-bat-phrase">Presque toutes les touches se changent dans le menu.</p>
+        <p class="v6-bat-detail">Menu principal, puis Options, puis Contrôles. En cas de doute, c’est la liste du jeu qui a raison.</p>
+        <p class="v6-bat-marque"><span class="m m-j">selon des joueurs</span> chemin du menu</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-34.html"><b>34</b>Les touches</a> <a class="v6-guide" href="guide-05.html"><b>5</b>Comprendre le jeu et l’écran</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: shortcutposters.com (25/09/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="plateformes" data-texte="où jouer steam, gog, game pass sur pc, avec windows seulement. steam, gog et le microsoft store. aussi dans l’abonnement pc game pass depuis le 26/04/2024.">
+        <div><h3>Où jouer <small>Steam, GOG, Game Pass</small></h3>
+        <p class="v6-bat-phrase">Sur PC, avec Windows seulement.</p>
+        <p class="v6-bat-detail">Steam, GOG et le Microsoft Store. Aussi dans l’abonnement PC Game Pass depuis le 26/04/2024.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> plateformes</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: Xbox Wire (25/10/2023) · gog.com (30/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="plateformes" data-texte="version console xbox promise, mais sans date. le studio l’avait annoncée pour xbox en 2023. aucune date n’a été trouvée depuis.">
+        <div><h3>Version console <small>Xbox</small></h3>
+        <p class="v6-bat-phrase">Promise, mais sans date.</p>
+        <p class="v6-bat-detail">Le studio l’avait annoncée pour Xbox en 2023. Aucune date n’a été trouvée depuis.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> sortie</p>
+        <p class="v6-bat-src">Sources&nbsp;: Xbox Wire (25/10/2023) · after-strategy.com (24/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="plateformes" data-texte="version 1.0 1.0 aucune date annoncée. le jeu est encore en accès anticipé.">
+        <div><h3>Version 1.0 <small>1.0</small></h3>
+        <p class="v6-bat-phrase">Aucune date annoncée.</p>
+        <p class="v6-bat-detail">Le jeu est encore en accès anticipé.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> pas de date</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-44.html"><b>44</b>Les mises à jour en français</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: after-strategy.com (24/12/2026) · isitdoneyet.gg · spawningpoint.com</p></div>
+      </article>
+      <article class="v6-bat" data-famille="plateformes" data-texte="le jeu en français les textes sont en français. gog cite 19 langues. pour les voix, les sources ne sont pas d’accord : en anglais selon la page steam, aussi en français selon gog.">
+        <div><h3>Le jeu en français</h3>
+        <p class="v6-bat-phrase">Les textes sont en français.</p>
+        <p class="v6-bat-detail">GOG cite 19 langues. Pour les voix, les sources ne sont pas d’accord&nbsp;: en anglais selon la page Steam, aussi en français selon GOG.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> textes / <span class="m m-v">à confirmer</span> voix</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-05.html"><b>5</b>Comprendre le jeu et l’écran</a> <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: page Steam du jeu (10/12/2026) · gog.com (30/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="plateformes" data-texte="bande-son et livre d’images soundtrack, artbook deux ajouts gratuits annoncés sur gog. notés « bientôt », sans date.">
+        <div><h3>Bande-son et livre d’images <small>Soundtrack, Artbook</small></h3>
+        <p class="v6-bat-phrase">Deux ajouts gratuits annoncés sur GOG.</p>
+        <p class="v6-bat-detail">Notés «&nbsp;bientôt&nbsp;», sans date.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> une seule source</p>
+        <p class="v6-bat-src">Sources&nbsp;: gog.com (30/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="plateformes" data-texte="configuration du pc ce qu’il faut pour jouer confortablement. recommandé : windows 11 (64 bits), core i5-7600 ou ryzen 3 2200g, 12 go de mémoire, gtx 1060 6 go, rx 580 8 go ou arc a580 8 go, 15 go de disque. le minimum est dans la faq.">
+        <div><h3>Configuration du PC</h3>
+        <p class="v6-bat-phrase">Ce qu’il faut pour jouer confortablement.</p>
+        <p class="v6-bat-detail">Recommandé&nbsp;: Windows 11 (64 bits), Core i5-7600 ou Ryzen 3 2200G, 12 Go de mémoire, GTX 1060 6 Go, RX 580 8 Go ou Arc A580 8 Go, 15 Go de disque. Le minimum est dans <a href="faq.html">la FAQ</a>.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> page Steam</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-05.html"><b>5</b>Comprendre le jeu et l’écran</a> <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: page Steam du jeu (10/12/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="plateformes" data-texte="les mods mods retire-les avant une bêta ou une grosse mise à jour. le studio prévient qu’ils feront très probablement planter le jeu. sauvegarde ta partie avant.">
+        <div><h3>Les mods <small>mods</small></h3>
+        <p class="v6-bat-phrase">Retire-les avant une bêta ou une grosse mise à jour.</p>
+        <p class="v6-bat-detail">Le studio prévient qu’ils feront très probablement planter le jeu. Sauvegarde ta partie avant.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> conseil du studio</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="trésor et richesse régionale treasury, regional wealth deux porte-monnaie à ne pas confondre. la richesse régionale est l’argent des familles d’une région : elle y reste. le trésor est l’argent du seigneur, commun à toutes ses régions.">
+        <div><h3>Trésor et richesse régionale <small>Treasury, Regional Wealth</small></h3>
+        <p class="v6-bat-phrase">Deux porte-monnaie à ne pas confondre.</p>
+        <p class="v6-bat-detail">La richesse régionale est l’argent des familles d’une région&nbsp;: elle y reste. Le trésor est l’argent du seigneur, commun à toutes ses régions.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> principe</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a> <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles · wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="influence et faveur royale influence, king’s favor ce qui sert à revendiquer une région. l’influence vient du manoir, de l’église, des paliers du village, d’une très haute approbation, de la dîme et des camps de bandits détruits. une faveur royale remplace 1 000 d’influence. la façon de l’obtenir n’est pas publiée.">
+        <div><h3>Influence et faveur royale <small>Influence, King’s Favor</small></h3>
+        <p class="v6-bat-phrase">Ce qui sert à revendiquer une région.</p>
+        <p class="v6-bat-detail">L’influence vient du manoir, de l’église, des paliers du village, d’une très haute approbation, de la dîme et des camps de bandits détruits. Une faveur royale remplace 1 000 d’influence. La façon de l’obtenir n’est pas publiée.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> influence / <span class="m m-v">à confirmer</span> faveur royale</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a> <a class="v6-guide" href="guide-26.html"><b>26</b>La conquête&nbsp;: prendre un territoire</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles · wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="impôt foncier land tax une part de la richesse régionale passe dans ton trésor. il fait baisser l’approbation, même quand il n’y a rien à prélever.">
+        <div><h3>Impôt foncier <small>Land Tax</small></h3>
+        <p class="v6-bat-phrase">Une part de la richesse régionale passe dans ton trésor.</p>
+        <p class="v6-bat-detail">Il fait baisser l’approbation, même quand il n’y a rien à prélever.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> effet</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles · wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="dîme tithe une part de la nourriture des greniers, contre de l’influence. 1 nourriture donnée rapporte 2 d’influence depuis la mise à jour 5. elle ne se prend pas au marché.">
+        <div><h3>Dîme <small>Tithe</small></h3>
+        <p class="v6-bat-phrase">Une part de la nourriture des greniers, contre de l’influence.</p>
+        <p class="v6-bat-detail">1 nourriture donnée rapporte 2 d’influence depuis la mise à jour 5. Elle ne se prend pas au marché.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> effet</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mises à jour 4 et 5</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="paliers d’approbation liked, disliked, despised, reviled le nom que le jeu donne à ton approbation. vénéré, admiré, apprécié (liked), respecté, puis mal vu (disliked), méprisé (despised) et haï (reviled). sous « respecté », l’impôt foncier rapporte moins : −20 %, −50 %, puis rien.">
+        <div><h3>Paliers d’approbation <small>Liked, Disliked, Despised, Reviled</small></h3>
+        <p class="v6-bat-phrase">Le nom que le jeu donne à ton approbation.</p>
+        <p class="v6-bat-detail">Vénéré, Admiré, Apprécié (Liked), Respecté, puis Mal vu (Disliked), Méprisé (Despised) et Haï (Reviled). Sous «&nbsp;Respecté&nbsp;», l’impôt foncier rapporte moins&nbsp;: −20&nbsp;%, −50&nbsp;%, puis rien.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> paliers / <span class="m m-v">à confirmer</span> noms français et pourcentages</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-07.html"><b>7</b>Les habitants, les maisons et l’approbation</a> <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="tailles de village small, medium, large village, large town le rang de ton village, qui débloque les bonus. petit village (small village), village moyen, grand village, puis grande ville (large town). on choisit une origine à partir de « petit village ». pour monter, lis ce que demande l’infobulle : les seuils ont changé.">
+        <div><h3>Tailles de village <small>Small, Medium, Large Village, Large Town</small></h3>
+        <p class="v6-bat-phrase">Le rang de ton village, qui débloque les bonus.</p>
+        <p class="v6-bat-detail">Petit village (Small Village), village moyen, grand village, puis Grande ville (Large Town). On choisit une Origine à partir de «&nbsp;Petit village&nbsp;». Pour monter, lis ce que demande l’infobulle&nbsp;: les seuils ont changé.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> petit village / <span class="m m-v">à confirmer</span> seuils</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-23.html"><b>23</b>Le développement et les bonus</a> <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="postures de combat give ground, missile alert, balanced, stand your ground, push forward cinq façons de se battre pour une troupe. céder du terrain (give ground), vigilance aux projectiles (missile alert), équilibrée (balanced), tenir la position (stand your ground) et pousser en avant (push forward). une source de 2024.">
+        <div><h3>Postures de combat <small>Give Ground, Missile Alert, Balanced, Stand Your Ground, Push Forward</small></h3>
+        <p class="v6-bat-phrase">Cinq façons de se battre pour une troupe.</p>
+        <p class="v6-bat-detail">Céder du terrain (Give Ground), vigilance aux projectiles (Missile Alert), équilibrée (Balanced), tenir la position (Stand Your Ground) et pousser en avant (Push Forward). Une source de 2024.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> effets et noms français</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-28.html"><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</a> <a class="v6-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (2024), lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="ordres de bataille ce que tu peux demander à une troupe. marcher ou courir, mur de boucliers (pas en forêt), suivre les routes, autoriser le tir ami. pour les archers : tir risqué ou prudent, tir à volonté. selon des joueurs, un ordre permet aussi de s’étaler.">
+        <div><h3>Ordres de bataille</h3>
+        <p class="v6-bat-phrase">Ce que tu peux demander à une troupe.</p>
+        <p class="v6-bat-detail">Marcher ou courir, mur de boucliers (pas en forêt), suivre les routes, autoriser le tir ami. Pour les archers&nbsp;: tir risqué ou prudent, tir à volonté. Selon des joueurs, un ordre permet aussi de s’étaler.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> mur, routes, tir ami / <span class="m m-v">à confirmer</span> les autres</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-28.html"><b>28</b>L’armée&nbsp;: milice, armes et mercenaires</a> <a class="v6-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 7 et 0.8.117 · wiki officiel (2024)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="défi challenge la bataille qui décide d’une région contestée. un cercle de bataille apparaît dans la région visée. les règles ont été réécrites en mars et en juillet 2026. la durée et la règle exacte de victoire ne sont pas publiées.">
+        <div><h3>Défi <small>Challenge</small></h3>
+        <p class="v6-bat-phrase">La bataille qui décide d’une région contestée.</p>
+        <p class="v6-bat-detail">Un cercle de bataille apparaît dans la région visée. Les règles ont été réécrites en mars et en juillet 2026. La durée et la règle exacte de victoire ne sont pas publiées.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> il existe / <span class="m m-v">à confirmer</span> règle de victoire</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-26.html"><b>26</b>La conquête&nbsp;: prendre un territoire</a> <a class="v6-guide" href="guide-30.html"><b>30</b>Les batailles&nbsp;: tactiques et terrain</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mises à jour 6 et 7 (2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="animaux les bêtes qui travaillent et celles qu’on élève. au travail : bœufs, chevaux et mules. à l’élevage : moutons et agneaux, vaches et veaux, chèvres, cochons et poules. avec l’origine vogtland : le chien de chasse (hunting hound). l’hiver, les bêtes au pâturage mangent de l’aliment pour animaux.">
+        <div><h3>Animaux</h3>
+        <p class="v6-bat-phrase">Les bêtes qui travaillent et celles qu’on élève.</p>
+        <p class="v6-bat-detail">Au travail&nbsp;: bœufs, chevaux et mules. À l’élevage&nbsp;: moutons et agneaux, vaches et veaux, chèvres, cochons et poules. Avec l’Origine Vogtland&nbsp;: le chien de chasse (Hunting Hound). L’hiver, les bêtes au pâturage mangent de l’aliment pour animaux.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> élevage et aliment / <span class="m m-j">selon des joueurs</span> mules</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-18.html"><b>18</b>L’élevage&nbsp;: les bases</a> <a class="v6-guide" href="guide-19.html"><b>19</b>Bœufs, chevaux et transport</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="gisements resources ce que la terre d’une région peut donner. fer ou sel, pierre des champs, argile, baies ou champignons, petit gibier ou banc de poissons, gros gibier, eau souterraine et terre fertile. une couronne marque un gisement riche.">
+        <div><h3>Gisements <small>Resources</small></h3>
+        <p class="v6-bat-phrase">Ce que la terre d’une région peut donner.</p>
+        <p class="v6-bat-detail">Fer ou sel, pierre des champs, argile, baies ou champignons, petit gibier ou banc de poissons, gros gibier, eau souterraine et terre fertile. Une couronne marque un gisement riche.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> paires / <span class="m m-j">selon des joueurs</span> gros gibier</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-46.html"><b>46</b>Les ressources</a> <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="améliorations liées à un bonus elles demandent le bon bonus. smallholding (parcelle), hunting hound (camp de chasse), tight-sealing (charbonnière), zeidler’s hut (cabane du forestier), butcher’s gantry (boucher), cobbled threshing floor (ferme) et stone-lined pit (tas de fumier).">
+        <div><h3>Améliorations liées à un bonus</h3>
+        <p class="v6-bat-phrase">Elles demandent le bon bonus.</p>
+        <p class="v6-bat-detail">Smallholding (parcelle), Hunting Hound (camp de chasse), Tight-Sealing (charbonnière), Zeidler’s Hut (cabane du forestier), Butcher’s Gantry (boucher), Cobbled Threshing Floor (ferme) et Stone-Lined Pit (tas de fumier).</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> noms / <span class="m m-v">à confirmer</span> coûts</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-23.html"><b>23</b>Le développement et les bonus</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles · wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="améliorations de bâtiments des versions plus grandes ou plus solides. grand grenier, grand entrepôt, petite écurie, puits en pierre, petite et grande église en pierre, jardin d’herbes de la cabane de cueilleur. la station de labour de la ferme vient d’une source de 2025 : elle a peut-être disparu.">
+        <div><h3>Améliorations de bâtiments</h3>
+        <p class="v6-bat-phrase">Des versions plus grandes ou plus solides.</p>
+        <p class="v6-bat-detail">Grand grenier, grand entrepôt, petite écurie, puits en pierre, petite et grande église en pierre, jardin d’herbes de la cabane de cueilleur. La station de labour de la ferme vient d’une source de 2025&nbsp;: elle a peut-être disparu.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> grande église / <span class="m m-v">à confirmer</span> les autres</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles · wiki officiel, lu de seconde main</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="basse-cour et palais bailey area, palace la place et le cœur de ton château. la basse-cour est la surface où poser les modules du manoir ; ton rang en fixe la limite. le palais est le bâtiment principal, en bois puis en pierre.">
+        <div><h3>Basse-cour et palais <small>Bailey Area, Palace</small></h3>
+        <p class="v6-bat-phrase">La place et le cœur de ton château.</p>
+        <p class="v6-bat-detail">La basse-cour est la surface où poser les modules du manoir&nbsp;; ton rang en fixe la limite. Le palais est le bâtiment principal, en bois puis en pierre.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> principe</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-25.html"><b>25</b>Le manoir&nbsp;: le château et la défense du domaine</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="métiers et rôles des noms que tu verras sur tes familles. bâtisseurs professionnels (chantier de construction), collecteurs de fumier (tas de fumier), guides de bœufs (poteau d’attache), fossoyeurs (église et fosse commune) et marchand de bétail (livestock trader). la charrette à bœufs (ox cart) porte le bois aux chantiers.">
+        <div><h3>Métiers et rôles</h3>
+        <p class="v6-bat-phrase">Des noms que tu verras sur tes familles.</p>
+        <p class="v6-bat-detail">Bâtisseurs professionnels (chantier de construction), collecteurs de fumier (tas de fumier), guides de bœufs (poteau d’attache), fossoyeurs (église et fosse commune) et marchand de bétail (Livestock Trader). La charrette à bœufs (Ox Cart) porte le bois aux chantiers.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> bâtisseurs, fumier, bétail / <span class="m m-v">à confirmer</span> les autres</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> <a class="v6-guide" href="guide-40.html"><b>40</b>Les techniques de jeu&nbsp;: répartir les familles selon la saison</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="mots du commerce minor trade, major trade ce qu’il faut savoir avant de vendre. petit commerce : se vend sans route commerciale. grand commerce : il faut payer la route une fois. surplus voulu : le stock que tu gardes. tarif : la taxe d’importation, 10 depuis la mise à jour 5. le marchand libre (free merchant) passe seul ; le marchand de route (trade route merchant) vient pour un bien précis.">
+        <div><h3>Mots du commerce <small>Minor Trade, Major Trade</small></h3>
+        <p class="v6-bat-phrase">Ce qu’il faut savoir avant de vendre.</p>
+        <p class="v6-bat-detail">Petit commerce&nbsp;: se vend sans route commerciale. Grand commerce&nbsp;: il faut payer la route une fois. Surplus voulu&nbsp;: le stock que tu gardes. Tarif&nbsp;: la taxe d’importation, 10 depuis la mise à jour 5. Le marchand libre (Free Merchant) passe seul&nbsp;; le marchand de route (Trade Route Merchant) vient pour un bien précis.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> tarif / <span class="m m-j">selon des joueurs</span> le reste</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-22.html"><b>22</b>Le commerce et l’argent</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) · guides-factory.com</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="filtres et surplus des étals overstock choisir ce qui est stocké et vendu. les filtres disent quels biens un entrepôt ou un poste de commerce accepte. le surplus aux étals (overstock) fait déposer plus que le nécessaire, au marché et à la taverne.">
+        <div><h3>Filtres et surplus des étals <small>Overstock</small></h3>
+        <p class="v6-bat-phrase">Choisir ce qui est stocké et vendu.</p>
+        <p class="v6-bat-detail">Les filtres disent quels biens un entrepôt ou un poste de commerce accepte. Le surplus aux étals (Overstock) fait déposer plus que le nécessaire, au marché et à la taverne.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> ils existent</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-14.html"><b>14</b>Bien placer le marché, les puits et les entrepôts</a> <a class="v6-guide" href="guide-42.html"><b>42</b>Les techniques de jeu&nbsp;: le marché bien rempli</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026)</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="autres marchandises des biens peu connus, ou peut-être partis. aliment pour animaux : fait avec de l’avoine à la ferme d’élevage. gerbes : la récolte avant le battage. gravats : une pierre qui se vend. teintures : l’atelier de teinturier a peut-être disparu du jeu.">
+        <div><h3>Autres marchandises</h3>
+        <p class="v6-bat-phrase">Des biens peu connus, ou peut-être partis.</p>
+        <p class="v6-bat-detail">Aliment pour animaux&nbsp;: fait avec de l’avoine à la ferme d’élevage. Gerbes&nbsp;: la récolte avant le battage. Gravats&nbsp;: une pierre qui se vend. Teintures&nbsp;: l’atelier de teinturier a peut-être disparu du jeu.</p>
+        <p class="v6-bat-marque"><span class="m m-ok">✔ sûr</span> aliment / <span class="m m-v">à confirmer</span> les autres</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-46.html"><b>46</b>Les ressources</a> <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · listes de joueurs</p></div>
+      </article>
+      <article class="v6-bat" data-famille="mots" data-texte="les trois camps de colons ce que tu emportes dans une nouvelle région. modeste (250 de trésor), moyen (500) ou abondant (750), avec 5 familles à chaque fois. les prix datent d’avril 2025.">
+        <div><h3>Les trois camps de colons</h3>
+        <p class="v6-bat-phrase">Ce que tu emportes dans une nouvelle région.</p>
+        <p class="v6-bat-detail">Modeste (250 de trésor), moyen (500) ou abondant (750), avec 5 familles à chaque fois. Les prix datent d’avril 2025.</p>
+        <p class="v6-bat-marque"><span class="m m-v">à confirmer</span> prix et noms</p>
+        <p class="v6-bat-guides">Les guides&nbsp;: <a class="v6-guide" href="guide-24.html"><b>24</b>Le manoir&nbsp;: les impôts et l’influence</a> <a class="v6-guide" href="guide-27.html"><b>27</b>La conquête&nbsp;: gérer plusieurs régions</a></p>
+        <p class="v6-bat-src">Sources&nbsp;: wiki officiel (22/04/2025), lu de seconde main</p></div>
+      </article>
+  </div>
+  <p class="v6-rien" id="v6-bat-rien" hidden>Aucune fiche ne correspond. Essaie un autre mot.</p>
+  <p class="v6-note">Pour aller plus loin&nbsp;: <a class="v6-guide" href="guide-06.html"><b>6</b>Choisir sa partie&nbsp;: réglages, carte, emplacement, origine</a> <a class="v6-guide" href="guide-34.html"><b>34</b>Les touches</a> <a class="v6-guide" href="guide-45.html"><b>45</b>Les problèmes techniques</a></p>
+  <p class="v6-retour"><a class="bouton" href="guides.html">Retour aux guides</a></p>
+</div>
+</article>
+</div>
+
+</main>
+<footer class="pied"><div class="large"><p>Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse. Ces guides ne sont liés ni à l’un ni à l’autre.</p><p>Illustrations créées avec une IA.</p><p>© 2026 Hitmano · gratuit · sans compte · sans publicité · version 0.8.117 du jeu · <a href="vie-privee.html" class="lien-prive">Vie privée</a> · <a href="index.html#contact">Nous contacter</a></p><p class="aussi"><a href="https://wiki.hoodedhorse.com/Manor_Lords/">Le wiki du jeu</a> · Aussi par Hitmano : <a href="https://guide.defilade.xperium.be/">Defilade</a> · <a href="https://guide.starrupture.xperium.be/">StarRupture</a></p></div></footer>
+<script src="v8-guides.js?v=1" defer></script>
+<script src="v8-site.js?v=1" defer></script>
+<script src="compteur.js" defer></script>
+<script src="ajouts-v6.js?v=3" defer></script>
+<script src="menu.js?v=1" defer></script>
+</body>
+</html>

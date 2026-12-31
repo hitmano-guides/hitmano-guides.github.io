@@ -14,7 +14,7 @@
 <link rel="preload" href="polices/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem("hitmano-theme")==="clair")document.documentElement.classList.add("clair")}catch(e){}</script>
-<link rel="stylesheet" href="v8-pages.css?v=2">
+<link rel="stylesheet" href="v8-pages.css?v=3">
 <link rel="stylesheet" href="v8-site.css?v=2">
 </head>
 <body class="v8 guide interieur large-page p-tous-les-batiments">
@@ -26,7 +26,7 @@
 </header>
 <nav class="menu barre" aria-label="Navigation principale"><div class="large"><button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-site">Menu</button><ul id="menu-site"><li><a href="index.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 11.5h3V21h5.7v-6h3.6v6h5.7v-9.5h3z" fill="currentColor" fill-rule="evenodd"/></svg><span>Accueil</span></span></a></li><li><a href="commencer.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2h2.500v1h13l-3.500 4.500L20 12H7v10H4.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Commencer</span></span></a></li><li><a href="guides.html" class="ici"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les guides</span></span></a></li><li><a href="cartes.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 6v15l6-3zM9.500 3l5.500 3v15l-5.500-3zM16.500 6 22 3v15l-5.500 3z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les cartes</span></span></a></li><li><a href="calculs.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM7 5v4h10V5zM7 11v2.500h2.500V11zM11 11v2.500h2.500V11zM15 11v2.500h2.500V11zM7 15v2.500h2.500V15zM11 15v2.500h2.500V15zM15 15v5h2.500v-5zM7 19v1.500h6.500V19z" fill="currentColor" fill-rule="evenodd"/></svg><span>Calculs</span></span></a></li><li><a href="mon-village.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21V12l5-4 3 2.500V21H7v-4H5v4zM10.500 21V9L17 3l6 6v12h-4v-6h-4v6z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mon village</span></span></a></li><li><a href="preparer-village.html"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 21.500l1.500-6.500L15 4.500l4.500 4.500L9 20zM16.500 3l1.500-1.500 4.500 4.500L21 7.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Prépare ton village</span></span></a></li><li><a href="index.html#nouveau"><span class="fond"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4V2h2.500v2h5V2H17v2h4v18H3zM5 10v10h14V10zM7 12h4v3.500H7z" fill="currentColor" fill-rule="evenodd"/></svg><span>Quoi de neuf</span></span></a></li><li><a href="index.html#idees"><span class="fond" title="Propose tes idées"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a8 8 0 0 0-5 14.200c1 .8 1.500 1.500 1.500 2.800h7c0-1.300.5-2 1.500-2.800A8 8 0 0 0 12 1zM8.500 19h7v1.800h-7zM10 21.800h4v1.500h-4z" fill="currentColor" fill-rule="evenodd"/></svg><span class="mot">Idées</span></span></a></li></ul><p class="langue" role="group" aria-label="Langue"><b aria-current="true">FR</b><a href="en/tous-les-batiments.html" hreflang="en" lang="en" aria-label="English: read this page in English">EN</a></p><button type="button" class="v6-theme" data-theme aria-pressed="false" aria-label="Mode clair" title="Mode clair"><span aria-hidden="true">☀</span></button></div></nav>
 <main class="large corps" id="contenu">
-<div class="gauche"><form class="recherche" role="search" id="recherche" action="guides.html"><label class="cache" for="mot">Chercher un mot dans les guides</label><input id="mot" name="mot" type="search" enterkeyhint="search" placeholder="Chercher un mot…" autocomplete="off"><button class="rouge" aria-label="Chercher"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.500 15.500l6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="trouves" id="trouves" role="status" hidden></div></form><section class="cadre familles" aria-labelledby="c-guides"><h2 id="c-guides"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les guides</span></h2><ul class="liste"><li><a href="guides.html#debuter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2h2.500v1h13l-3.500 4.500L20 12H7v10H4.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Pour débuter</span><b class="nb">8</b></a></li><li><a href="guides.html#village"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 11.5h3V21h5.7v-6h3.6v6h5.7v-9.5h3z" fill="currentColor" fill-rule="evenodd"/></svg><span>La vie du village</span><b class="nb">9</b></a></li><li><a href="guides.html#terre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 22v-7C5.500 15 2 11.500 2 5c6 0 9 3.500 10 8 1-4.500 4-8 10-8 0 6.500-3.500 10-9 10v7z" fill="currentColor" fill-rule="evenodd"/></svg><span>La terre et les ressources</span><b class="nb">7</b></a></li><li><a href="guides.html#domaine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6l1.800 4 4.200.5-3.100 2.900.8 4.200L12 15.500l-3.700 2.100.8-4.200L6 10.500l4.200-.5z" fill="currentColor" fill-rule="evenodd"/></svg><span>Faire grandir son domaine</span><b class="nb">6</b></a></li><li><a href="guides.html#guerre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La guerre</span><b class="nb">3</b></a></li><li><a href="guides.html#references"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les références</span><b class="nb">8</b></a></li><li><a href="guides.html#techniques"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.1 9.0L23.1 15.0L19.7 14.1L18.9 16.0L22.0 17.7L17.7 22.0L16.0 18.9L14.1 19.7L15.0 23.1L9.0 23.1L9.9 19.7L8.0 18.9L6.3 22.0L2.0 17.7L5.1 16.0L4.3 14.1L0.9 15.0L0.9 9.0L4.3 9.9L5.1 8.0L2.0 6.3L6.3 2.0L8.0 5.1L9.9 4.3L9.0 0.9L15.0 0.9L14.1 4.3L16.0 5.1L17.7 2.0L22.0 6.3L18.9 8.0L19.7 9.9zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les techniques de jeu</span><b class="nb">8</b></a></li></ul><p class="action"><a href="guides.html" class="rouge"><span aria-hidden="true">▶</span> Les 49 guides</a></p></section><section class="cadre outils plus" aria-labelledby="c-outils"><h2 id="c-outils"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 7.500 8 2l5.500 4-2.300 2.300L22 19l-3 3L8.300 11.200 6 13.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Outils du seigneur</span></h2><ul class="liste"><li><a href="preparer-village.html" title="Dessine ton village avant de le construire."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 21.500l1.500-6.500L15 4.500l4.500 4.500L9 20zM16.500 3l1.500-1.500 4.500 4.500L21 7.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Prépare ton village (bêta)</span></a></li><li><a href="mon-village.html" title="Ce que tes familles mangent, boivent et brûlent."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21V12l5-4 3 2.500V21H7v-4H5v4zM10.500 21V9L17 3l6 6v12h-4v-6h-4v6z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mon village</span></a></li><li><a href="remonter-une-chaine.html" title="« Je veux 40 pains : il me faut quoi ? »"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v8H2zM14 13h8v8h-8zM11 6h8v6h-2.500V8.500H11z" fill="currentColor" fill-rule="evenodd"/></svg><span>Remonter une chaîne</span></a></li><li><a href="remonter-une-chaine.html#affiche" title="Qui fabrique quoi, sur une page."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v20H3zM5.500 4.500v15h13v-15zM7 6h4.500v3.500H7zM12.500 6H17v3.500h-4.500zM7 11h10v2H7zM7 14.500h10v2H7z" fill="currentColor" fill-rule="evenodd"/></svg><span>L’affiche des chaînes</span></a></li><li><a href="tous-les-batiments.html" title="Une phrase chacun, avec le guide."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h4v3h2.500V2h3v3H16V2h4v8h-2v12h-4v-6h-4v6H6V10H4z" fill="currentColor" fill-rule="evenodd"/></svg><span>Tous les bâtiments</span></a></li><li><a href="bonus-regions-mercenaires.html" title="Bonus, affinités, unités et mercenaires."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.200l-6.100 3.400 1.400-6.800L2.200 9.100l6.900-.8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Bonus et mercenaires</span></a></li><li><a href="calculs.html" title="L’hiver, le calendrier, les chaînes."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM7 5v4h10V5zM7 11v2.500h2.500V11zM11 11v2.500h2.500V11zM15 11v2.500h2.500V11zM7 15v2.500h2.500V15zM11 15v2.500h2.500V15zM15 15v5h2.500v-5zM7 19v1.500h6.500V19z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les calculettes</span></a></li></ul></section><section class="cadre utiles plus" aria-labelledby="c-utiles"><div class="ecu"><img class="blason" src="images/v8/blason-petit.webp" alt="" width="288" height="360"></div><h2 id="c-utiles" class="petit"><span>Liens utiles</span></h2><ul class="liste"><li><a href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le Discord</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="https://www.facebook.com/groups/1539103088195350/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le groupe Facebook</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="faq.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La FAQ</span></a></li><li><a href="bugs-connus.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les bugs connus</span></a></li><li><a href="outils-joueurs.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les outils des joueurs</span></a></li></ul></section><section class="cadre astuces plus" aria-labelledby="c-astuces"><h2 id="c-astuces"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Astuces de survie</span></h2><ul class="liste coches"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte le bois par parcelle, pas par famille</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte la nourriture jusqu’au printemps</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une maison ne monte pas ? Lis la ligne rouge</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Garde l’impôt bas</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un danger arrive ? Mets en pause</span></li></ul><p class="suite"><a href="dix-conseils.html">Voir les 10 conseils</a></p></section></div>
+<div class="gauche"><form class="recherche" role="search" id="recherche" action="guides.html"><label class="cache" for="mot">Chercher un mot dans les guides</label><input id="mot" name="mot" type="search" enterkeyhint="search" placeholder="Chercher un mot…" autocomplete="off"><button class="rouge" aria-label="Chercher"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.500 15.500l6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="trouves" id="trouves" role="status" hidden></div></form><section class="cadre familles" aria-labelledby="c-guides"><h2 id="c-guides"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les guides</span></h2><ul class="liste"><li><a href="guides.html#debuter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2h2.500v1h13l-3.500 4.500L20 12H7v10H4.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Pour débuter</span><b class="nb">8</b></a></li><li><a href="guides.html#village"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1.5 11.5h3V21h5.7v-6h3.6v6h5.7v-9.5h3z" fill="currentColor" fill-rule="evenodd"/></svg><span>La vie du village</span><b class="nb">9</b></a></li><li><a href="guides.html#terre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 22v-7C5.500 15 2 11.500 2 5c6 0 9 3.500 10 8 1-4.500 4-8 10-8 0 6.500-3.500 10-9 10v7z" fill="currentColor" fill-rule="evenodd"/></svg><span>La terre et les ressources</span><b class="nb">7</b></a></li><li><a href="guides.html#domaine"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6l1.800 4 4.200.5-3.100 2.900.8 4.200L12 15.500l-3.700 2.100.8-4.200L6 10.500l4.200-.5z" fill="currentColor" fill-rule="evenodd"/></svg><span>Faire grandir son domaine</span><b class="nb">6</b></a></li><li><a href="guides.html#guerre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La guerre</span><b class="nb">3</b></a></li><li><a href="guides.html#references"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6C8 4 5 4 1.500 5v14c3.500-1 6.500-1 9.500 1zM13 6c3-2 6-2 9.500-1v14c-3.500-1-6.500-1-9.500 1z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les références</span><b class="nb">8</b></a></li><li><a href="guides.html#techniques"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.1 9.0L23.1 15.0L19.7 14.1L18.9 16.0L22.0 17.7L17.7 22.0L16.0 18.9L14.1 19.7L15.0 23.1L9.0 23.1L9.9 19.7L8.0 18.9L6.3 22.0L2.0 17.7L5.1 16.0L4.3 14.1L0.9 15.0L0.9 9.0L4.3 9.9L5.1 8.0L2.0 6.3L6.3 2.0L8.0 5.1L9.9 4.3L9.0 0.9L15.0 0.9L14.1 4.3L16.0 5.1L17.7 2.0L22.0 6.3L18.9 8.0L19.7 9.9zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les techniques de jeu</span><b class="nb">8</b></a></li></ul><p class="action"><a href="guides.html" class="rouge"><span aria-hidden="true">▶</span> Les 49 guides</a></p></section><section class="cadre outils plus" aria-labelledby="c-outils"><h2 id="c-outils"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 7.500 8 2l5.500 4-2.300 2.300L22 19l-3 3L8.300 11.200 6 13.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Outils du seigneur</span></h2><ul class="liste"><li><a href="preparer-village.html" title="Dessine ton village avant de le construire."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 21.500l1.500-6.500L15 4.500l4.500 4.500L9 20zM16.500 3l1.500-1.500 4.500 4.500L21 7.500z" fill="currentColor" fill-rule="evenodd"/></svg><span>Prépare ton village (bêta)</span></a></li><li><a href="mon-village.html" title="Ce que tes familles mangent, boivent et brûlent."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21V12l5-4 3 2.500V21H7v-4H5v4zM10.500 21V9L17 3l6 6v12h-4v-6h-4v6z" fill="currentColor" fill-rule="evenodd"/></svg><span>Mon village</span></a></li><li><a href="remonter-une-chaine.html" title="« Je veux 40 pains : il me faut quoi ? »"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v8H2zM14 13h8v8h-8zM11 6h8v6h-2.500V8.500H11z" fill="currentColor" fill-rule="evenodd"/></svg><span>Remonter une chaîne</span></a></li><li><a href="remonter-une-chaine.html#affiche" title="Qui fabrique quoi, sur une page."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2h18v20H3zM5.500 4.500v15h13v-15zM7 6h4.500v3.500H7zM12.500 6H17v3.500h-4.500zM7 11h10v2H7zM7 14.500h10v2H7z" fill="currentColor" fill-rule="evenodd"/></svg><span>L’affiche des chaînes</span></a></li><li><a href="tous-les-batiments.html" title="Une phrase chacun, avec le guide."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h4v3h2.500V2h3v3H16V2h4v8h-2v12h-4v-6h-4v6H6V10H4z" fill="currentColor" fill-rule="evenodd"/></svg><span>Tous les bâtiments</span></a></li><li><a href="bonus-regions-mercenaires.html" title="Bonus, affinités, unités et mercenaires."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.200l-6.100 3.400 1.400-6.800L2.200 9.100l6.900-.8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Bonus et mercenaires</span></a></li><li><a href="scenarios-reglages.html" title="Scénarios, réglages de partie, touches et mots du jeu."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 1h6l.6 3 2 1.100 2.900-1 3 5.200-2.300 2v2.400l2.300 2-3 5.200-2.900-1-2 1.100-.6 3H9l-.6-3-2-1.100-2.900 1-3-5.200 2.300-2v-2.400L.5 9.300l3-5.200 2.900 1 2-1.100zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="currentColor" fill-rule="evenodd"/></svg><span>Réglages et mots du jeu</span></a></li><li><a href="calculs.html" title="L’hiver, le calendrier, les chaînes."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20H4zM7 5v4h10V5zM7 11v2.500h2.500V11zM11 11v2.500h2.500V11zM15 11v2.500h2.500V11zM7 15v2.500h2.500V15zM11 15v2.500h2.500V15zM15 15v5h2.500v-5zM7 19v1.500h6.500V19z" fill="currentColor" fill-rule="evenodd"/></svg><span>Les calculettes</span></a></li></ul></section><section class="cadre utiles plus" aria-labelledby="c-utiles"><div class="ecu"><img class="blason" src="images/v8/blason-petit.webp" alt="" width="288" height="360"></div><h2 id="c-utiles" class="petit"><span>Liens utiles</span></h2><ul class="liste"><li><a href="https://discord.gg/vHXv4cjCWf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le Discord</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="https://www.facebook.com/groups/1539103088195350/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rejoins le groupe Facebook</span><span class="cache"> (nouvel onglet)</span></a></li><li><a href="faq.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>La FAQ</span></a></li><li><a href="bugs-connus.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les bugs connus</span></a></li><li><a href="outils-joueurs.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les outils des joueurs</span></a></li></ul></section><section class="cadre astuces plus" aria-labelledby="c-astuces"><h2 id="c-astuces"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l12.500 12.500M21 3 8.500 15.500M5 13.500l5.500 5.500M19 13.500 13.500 19M7 17l-4 4M17 17l4 4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Astuces de survie</span></h2><ul class="liste coches"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte le bois par parcelle, pas par famille</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Compte la nourriture jusqu’au printemps</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une maison ne monte pas ? Lis la ligne rouge</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Garde l’impôt bas</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Un danger arrive ? Mets en pause</span></li></ul><p class="suite"><a href="dix-conseils.html">Voir les 10 conseils</a></p></section></div>
 <div class="centre">
 <nav class="cadre fil" aria-label="Où suis-je"><a href="index.html">Accueil</a> › <span aria-current="page">Tous les bâtiments, une phrase chacun</span></nav>
 <article class="cadre fiche">
@@ -34,7 +34,7 @@
 <div class="reperes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h4v3h2.500V2h3v3H16V2h4v8h-2v12h-4v-6h-4v6H6V10H4z" fill="currentColor" fill-rule="evenodd"/></svg><p>Écrit pour la version <b>0.8.117</b> du jeu</p></div>
 <section class="chapeau"><p class="devise">Cherche un bâtiment ou choisis une catégorie&nbsp;: à quoi il sert, ce qu’il produit, et le guide qui en parle.</p></section>
 <div class="lecture v6-main" id="v6-main">
-<p class="k-note v6-note-version">Fiches pour la version <b>0.8.117</b>. Les noms français sont ceux de nos guides&nbsp;; le nom affiché dans le jeu en français peut être différent. Les coûts ne sont donnés que quand une source les publie.</p>
+<p class="k-note v6-note-version">Fiches pour la version <b>0.8.117</b>. Les noms français sont ceux de nos guides&nbsp;; le nom affiché dans le jeu en français peut être différent. Les coûts ne sont donnés que quand une source les publie. Les images sont des illustrations&nbsp;; la forme dans le jeu peut être différente. «&nbsp;Forme à confirmer&nbsp;»&nbsp;: nous n’avons pas trouvé à quoi ce bâtiment ressemble dans le jeu.</p>
   <p class="v6-legende"><span class="m m-ok">✔ sûr</span> = notes officielles ou wiki officiel · <span class="m m-j">selon des joueurs</span> = un site ou des joueurs · <span class="m m-v">non publié</span> = chiffre non publié, ou sources anciennes ou en désaccord</p>
   <form class="v6-filtres" role="search" aria-label="Chercher un bâtiment" onsubmit="return false">
     <label class="v6-cherche"><span class="cache">Chercher un bâtiment</span><input type="search" id="v6-bat-mot" enterkeyhint="search" placeholder="Un mot : pain, fer, laine, puits…" autocomplete="off"></label>
@@ -55,7 +55,7 @@
   <p class="v6-compte" id="v6-bat-compte" aria-live="polite">68 bâtiments</p>
   <div class="v6-bats" id="v6-bats">
       <article class="v6-bat" data-famille="bois" data-texte="camp de bûcherons logging camp il coupe les arbres et en fait des troncs pour construire. produit des troncs, pas du bois de chauffage. jusqu’à 3 bœufs depuis la mise à jour 8. il s’arrête de travailler si le stock de bois de la région est plein.">
-        <span class="ico v6-bat-ico" style="background-position:0% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/bucherons.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Camp de bûcherons <small>Logging camp</small></h3>
         <p class="v6-bat-phrase">Il coupe les arbres et en fait des troncs pour construire.</p>
         <p class="v6-bat-detail">Produit des troncs, pas du bois de chauffage. Jusqu’à 3 bœufs depuis la mise à jour 8. Il s’arrête de travailler si le stock de bois de la région est plein.</p>
@@ -64,7 +64,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="bois" data-texte="cabane du fendeur / de bûcheron woodcutter’s lodge elle fait le bois de chauffage que brûlent les maisons. produit du bois de chauffage. elle s’arrête quand le stock est plein ou à la limite de production.">
-        
+        <figure class="f-image"><img src="images/batiments/fendeur.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Cabane du fendeur / de bûcheron <small>Woodcutter’s lodge</small></h3>
         <p class="v6-bat-phrase">Elle fait le bois de chauffage que brûlent les maisons.</p>
         <p class="v6-bat-detail">Produit du bois de chauffage. Elle s’arrête quand le stock est plein ou à la limite de production.</p>
@@ -73,7 +73,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="bois" data-texte="scierie sawpit elle scie les troncs en planches. 1 tronc → 5 planches. efficacité +20 % avec la perk foresterie expérimentée.">
-        <span class="ico v6-bat-ico" style="background-position:20% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/scierie.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Scierie <small>Sawpit</small></h3>
         <p class="v6-bat-phrase">Elle scie les troncs en planches.</p>
         <p class="v6-bat-detail">1 tronc → 5 planches <span class="m m-j">selon des joueurs</span>. Efficacité +20 % avec le bonus Foresterie expérimentée.</p>
@@ -82,7 +82,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="bois" data-texte="cabane du forestier forester’s hut elle plante des arbres pour que la forêt se reconstitue. plante des arbres (densité −66 % depuis 0.8.117). 3 familles depuis màj 8.">
-        
+        <figure class="f-image"><img src="images/batiments/forestier.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Cabane du forestier <small>Forester’s hut</small></h3>
         <p class="v6-bat-phrase">Elle plante des arbres pour que la forêt se reconstitue.</p>
         <p class="v6-bat-detail">Plante des arbres (densité −66 % depuis la 0.8.117). 3 familles depuis la mise à jour 8.</p>
@@ -91,7 +91,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="bois" data-texte="cabane du zeidler / apiculteur des bois zeidler’s hut la cabane du forestier peut devenir une cabane d’apiculteur de forêt (bonus apiculture des bois). ruches en forêt au printemps et en été ; récolte du miel et de la cire en automne.">
-        
+        <figure class="f-image"><img src="images/batiments/zeidler.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Cabane du zeidler / apiculteur des bois <small>Zeidler’s hut</small></h3>
         <p class="v6-bat-phrase">La cabane du forestier peut devenir une cabane d’apiculteur de forêt (bonus Apiculture des bois).</p>
         <p class="v6-bat-detail">Ruches en forêt au printemps et en été ; récolte du miel et de la cire en automne.</p>
@@ -100,7 +100,7 @@
         <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="bois" data-texte="charbonnière charcoal kiln elle double le bois de chauffage en le transformant en charbon. 1 bois de chauffage → 2 charbons. plafond de stock 1 000. +25 % avec foresterie expérimentée.">
-        
+        <figure class="f-image"><img src="images/batiments/charbonniere.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Charbonnière <small>Charcoal kiln</small></h3>
         <p class="v6-bat-phrase">Elle double le bois de chauffage en le transformant en charbon.</p>
         <p class="v6-bat-detail">1 bois de chauffage → 2 charbons. Plafond de stock 1&nbsp;000 <span class="m m-v">non publié</span>. +25 % avec Foresterie expérimentée.</p>
@@ -109,7 +109,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="camp de ramasseurs de pierre stone gatherer camp il extrait la pierre d'un gisement de pierre. produit de la pierre. 4 familles ; stock d’environ 50.">
-        <span class="ico v6-bat-ico" style="background-position:40% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/ramasseurs.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Camp de ramasseurs de pierre <small>Stone gatherer camp</small></h3>
         <p class="v6-bat-phrase">Il extrait la pierre d’un gisement de pierre.</p>
         <p class="v6-bat-detail">Produit de la pierre. 4 familles ; stock d’environ 50.</p>
@@ -118,7 +118,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · wiki officiel (2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="carrière quarry elle sort de la pierre brute d'un gisement de pierre. ajoutée par la mise à jour 5. coût : 2 troncs + 6 planches (non confirmé en 0.8.117). familles : non publiées.">
-        
+        <figure class="f-image"><img src="images/batiments/carriere.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Carrière <small>Quarry</small></h3>
         <p class="v6-bat-phrase">Elle sort de la pierre brute d’un gisement de pierre.</p>
         <p class="v6-bat-detail">Ajoutée par la mise à jour 5. Coût&nbsp;: 2 troncs + 6 planches (Non confirmé en 0.8.117). Familles&nbsp;: non publiées.</p>
@@ -127,7 +127,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) et bêta 0.8.046 (01/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="fosse de mine mining pit elle sort le minerai de fer, l'argile ou le sel d'un gisement. produit : minerai, argile ou sel selon le gisement. entretien en outils. 4 familles.">
-        <span class="ico v6-bat-ico" style="background-position:60% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/fosse-de-mine.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Fosse de mine <small>Mining pit</small></h3>
         <p class="v6-bat-phrase">Elle sort le minerai de fer, l’argile ou le sel d’un gisement.</p>
         <p class="v6-bat-detail">Produit : minerai, argile ou sel selon le gisement. Entretien en outils. 4 familles.</p>
@@ -136,7 +136,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a></p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="mine profonde deep mine une fosse sur gisement riche, améliorée, qui ne s'épuise plus. amélioration d'une fosse (ancien bonus « deep mining » ; comment l’obtenir en 0.8.117 : non confirmé). un joueur parle d’un rendement « plus que triplé » (août 2026, version 0.8.090).">
-        <span class="ico v6-bat-ico" style="background-position:60% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/mine-profonde.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Mine profonde <small>Deep mine</small></h3>
         <p class="v6-bat-phrase">Une fosse sur gisement riche, améliorée, qui ne s’épuise plus.</p>
         <p class="v6-bat-detail">Amélioration d’une fosse (ancien bonus « Deep Mining »&nbsp;; comment l’obtenir en 0.8.117&nbsp;: Non confirmé). Un joueur parle d’un rendement « plus que triplé » (août 2026, version 0.8.090).</p>
@@ -145,7 +145,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="tailleur de pierre stonemason’s station il taille la pierre brute en pierre taillée. 1 pierre brute → 1 pierre taillée.">
-        
+        <figure class="f-image"><img src="images/batiments/tailleur-de-pierre.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Tailleur de pierre <small>Stonemason’s station</small></h3>
         <p class="v6-bat-phrase">Il taille la pierre brute en pierre taillée.</p>
         <p class="v6-bat-detail">1 pierre brute → 1 pierre taillée.</p>
@@ -154,7 +154,7 @@
         <p class="v6-bat-src">Sources&nbsp;: citybuilder.tools</p></div>
       </article>
       <article class="v6-bat" data-famille="pierre-et-mines" data-texte="four à chaux lime kiln il fabrique du mortier : 1 moellon → 2 mortiers. ajouté par la mise à jour 5. coût et familles : non confirmé.">
-        
+        <figure class="f-image"><img src="images/batiments/four-a-chaux.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Four à chaux <small>Lime kiln</small></h3>
         <p class="v6-bat-phrase">Il fabrique du mortier&nbsp;: 1 moellon → 2 mortiers.</p>
         <p class="v6-bat-detail">Ajouté par la mise à jour 5. Coût et familles&nbsp;: Non confirmé. Le nom français du moellon et du mortier dans le jeu&nbsp;: Non confirmé.</p>
@@ -163,7 +163,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)&nbsp;; note de la bêta du 23/12/2026, chiffre de la version actuelle</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="bas fourneau bloomery il fond le minerai pour faire des lingots de fer. 1 minerai → 1 lingot. besoin : combustible + outils d'entretien. 2 familles.">
-        <span class="ico v6-bat-ico" style="background-position:80% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/bas-fourneau.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Bas fourneau <small>Bloomery</small></h3>
         <p class="v6-bat-phrase">Il fond le minerai pour faire des lingots de fer.</p>
         <p class="v6-bat-detail">1 minerai → 1 lingot. Besoin : combustible + outils d’entretien. 2 familles.</p>
@@ -172,7 +172,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="forge smithy elle fabrique les outils à partir des lingots. 1 lingot → 1 outil. combustible + entretien. 2 familles.">
-        <span class="ico v6-bat-ico" style="background-position:100% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/forge.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Forge <small>Smithy</small></h3>
         <p class="v6-bat-phrase">Elle fabrique les outils à partir des lingots.</p>
         <p class="v6-bat-detail">1 lingot → 1 outil <span class="m m-j">selon des joueurs</span>. Combustible + entretien. 2 familles.</p>
@@ -181,7 +181,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel (08/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="four à tuiles clay furnace il cuit l'argile en tuiles. 1 argile → 1 tuile. combustible, pas d'entretien. 3 familles depuis màj 8 (5 avant).">
-        
+        <figure class="f-image"><img src="images/batiments/four-a-tuiles.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Four à tuiles <small>Clay furnace</small></h3>
         <p class="v6-bat-phrase">Il cuit l’argile en tuiles.</p>
         <p class="v6-bat-detail">1 argile → 1 tuile. Combustible, pas d’entretien. 3 familles depuis la mise à jour 8 (5 avant).</p>
@@ -190,7 +190,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · notes officielles, mise à jour 8 (27/08/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="malterie malthouse elle fait germer l'orge pour la brasserie. 1 orge → 1 malt. combustible. 2 familles.">
-        
+        <figure class="f-image"><img src="images/batiments/malterie.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Malterie <small>Malthouse</small></h3>
         <p class="v6-bat-phrase">Elle fait germer l’orge pour la brasserie.</p>
         <p class="v6-bat-detail">1 orge → 1 malt. Combustible. 2 familles.</p>
@@ -199,7 +199,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="tannerie tannery elle transforme les peaux en cuir. 1 peau → 1 cuir. ni combustible ni entretien. 3 familles.">
-        <span class="ico v6-bat-ico" style="background-position:80% 100.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/tannerie.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Tannerie <small>Tannery</small></h3>
         <p class="v6-bat-phrase">Elle transforme les peaux en cuir.</p>
         <p class="v6-bat-detail">1 peau → 1 cuir. Ni combustible ni entretien. 3 familles.</p>
@@ -208,7 +208,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/10/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="tisserand weaver’s workshop il file la laine et tisse le lin. 1 laine → 1 fil ; 1 lin → 1 toile. 3 familles.">
-        <span class="ico v6-bat-ico" style="background-position:100% 100.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/tisserand.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Tisserand <small>Weaver’s workshop</small></h3>
         <p class="v6-bat-phrase">Il file la laine et tisse le lin.</p>
         <p class="v6-bat-detail">1 laine → 1 fil ; 1 lin → 1 toile. 3 familles.</p>
@@ -217,7 +217,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel (15/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="chantier de construction construction yard il stocke les matériaux et les livre aux chantiers ; il bâtit plus vite quand il est entretenu. construction +50 % si bien entretenu ; charrette à bœufs pour le bois ; « constructions avancées » exigent des bâtisseurs affectés ici. coût non publié.">
-        
+        <figure class="f-image"><img src="images/batiments/chantier.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Chantier de construction <small>Construction Yard</small></h3>
         <p class="v6-bat-phrase">Il stocke les matériaux et les livre aux chantiers ; il bâtit plus vite quand il est entretenu.</p>
         <p class="v6-bat-detail">Construction +50 % si bien entretenu ; charrette à bœufs pour le bois ; « constructions avancées » exigent des bâtisseurs affectés ici. Coût non publié.</p>
@@ -226,7 +226,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="industrie" data-texte="tas de fumier dunghill des familles y ramassent le fumier et fabriquent de l'engrais. fumier des animaux de pâture → engrais. épandage en été sur jachère ; effet d’environ 2 ans. c’est le seul endroit où stocker le fumier. coût non publié.">
-        
+        <figure class="f-image"><img src="images/batiments/fumier.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Tas de fumier <small>Dunghill</small></h3>
         <p class="v6-bat-phrase">Des familles y ramassent le fumier et fabriquent de l’engrais.</p>
         <p class="v6-bat-detail">Fumier des animaux de pâture → engrais. Épandage en été sur jachère ; effet d’environ 2 ans. C’est le seul endroit où stocker le fumier. Coût non publié.</p>
@@ -235,7 +235,7 @@
         <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="champ field l'espace où l'on cultive blé, seigle, lin, orge ou avoine. cultures d'hiver : blé, seigle ; de printemps : lin, orge, avoine. rotation toujours active (0.8.110+). récolte en automne.">
-        
+        <figure class="f-image"><img src="images/batiments/champ.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Champ <small>Field</small></h3>
         <p class="v6-bat-phrase">L’espace où l’on cultive blé, seigle, lin, orge ou avoine.</p>
         <p class="v6-bat-detail">Cultures d’hiver : blé, seigle ; de printemps : lin, orge, avoine. Rotation toujours active (0.8.110+). Récolte en automne.</p>
@@ -244,7 +244,7 @@
         <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="ferme farmhouse les familles y travaillent les champs : labour, semis, récolte, battage. 8 familles ; stock d’environ 1 200 récoltes. amélioration « aire de battage pavée » (battage +15 %).">
-        <span class="ico v6-bat-ico" style="background-position:0% 66.667%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/ferme.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Ferme <small>Farmhouse</small></h3>
         <p class="v6-bat-phrase">Les familles y travaillent les champs : labour, semis, récolte, battage.</p>
         <p class="v6-bat-detail">8 familles ; stock d’environ 1&nbsp;200 récoltes. Amélioration « aire de battage pavée » (battage +15 %).</p>
@@ -253,7 +253,7 @@
         <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="pâturage pasture l'espace où paissent moutons, vaches, bœufs. animaux de pâture : fumier ; l'hiver, aliment pour animaux obligatoire. capacité +20 % avec la perk pratique pastorale.">
-        
+        <figure class="f-image"><img src="images/batiments/paturage.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Pâturage <small>Pasture</small></h3>
         <p class="v6-bat-phrase">L’espace où paissent moutons, vaches, bœufs.</p>
         <p class="v6-bat-detail">Animaux de pâture : fumier ; l’hiver, aliment pour animaux obligatoire. Capacité +20 % avec le bonus Pratique pastorale.</p>
@@ -262,7 +262,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="ferme d’élevage livestock farm, ancienne bergerie elle récolte la laine, fait l'aliment pour animaux et s'occupe du bétail. avoine → aliment pour animaux (rapport 1 pour 2). 3 familles.">
-        
+        <figure class="f-image"><img src="images/batiments/ferme-elevage.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Ferme d’élevage <small>Livestock farm, ancienne bergerie</small></h3>
         <p class="v6-bat-phrase">Elle récolte la laine, fait l’aliment pour animaux et s’occupe du bétail.</p>
         <p class="v6-bat-detail">Avoine → aliment pour animaux (rapport 1 pour 2). 3 familles.</p>
@@ -271,7 +271,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="poste de bétail livestock trading post on y achète et vend des animaux. 4 places de pâture, 2 places d'écurie.">
-        
+        <figure class="f-image"><img src="images/batiments/poste-betail.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Poste de bétail <small>Livestock trading post</small></h3>
         <p class="v6-bat-phrase">On y achète et vend des animaux.</p>
         <p class="v6-bat-detail">4 places de pâture, 2 places d’écurie.</p>
@@ -280,7 +280,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="camp de chasse hunting camp il chasse le gibier : viande et fourrures. limite de chasse réglable. stock 12 + 36 garde-manger.">
-        <span class="ico v6-bat-ico" style="background-position:40% 100.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/chasse.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Camp de chasse <small>Hunting camp</small></h3>
         <p class="v6-bat-phrase">Il chasse le gibier : viande et fourrures.</p>
         <p class="v6-bat-detail">Limite de chasse réglable. Stock 12 + 36 garde-manger.</p>
@@ -289,7 +289,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="cabane de pêcheur fishing hut elle pêche carpes et anguilles dans les points de pêche. 15 emplacements de pêche par point depuis 0.8.117 ; pêche possible l'hiver avec la perk pisciculture.">
-        <span class="ico v6-bat-ico" style="background-position:60% 100.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/pecheur.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Cabane de pêcheur <small>Fishing hut</small></h3>
         <p class="v6-bat-phrase">Elle pêche carpes et anguilles dans les points de pêche.</p>
         <p class="v6-bat-detail">15 emplacements de pêche par point depuis la 0.8.117 ; pêche possible l’hiver avec le bonus Pisciculture.</p>
@@ -298,7 +298,7 @@
         <p class="v6-bat-src">Sources&nbsp;: annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="cabane de cueilleur forager hut elle cueille baies et champignons ; amélioration : jardin d'herbes. baies, champignons ; herbes avec l'amélioration. 4 familles.">
-        
+        <figure class="f-image"><img src="images/batiments/cueilleur.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Cabane de cueilleur <small>Forager hut</small></h3>
         <p class="v6-bat-phrase">Elle cueille baies et champignons ; amélioration : jardin d’herbes.</p>
         <p class="v6-bat-detail">Baies, champignons ; herbes avec l’amélioration. 4 familles.</p>
@@ -307,7 +307,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="rucher apiary il produit du miel ; saisonnier depuis màj 8. miel. limite de ruchers par région. extension d'arrière-cour depuis la mise à jour 5.">
-        <span class="ico v6-bat-ico" style="background-position:20% 100.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/rucher.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Rucher <small>Apiary</small></h3>
         <p class="v6-bat-phrase">Il produit du miel ; saisonnier depuis la mise à jour 8.</p>
         <p class="v6-bat-detail">Miel. Limite de ruchers par région. Extension d’arrière-cour depuis la mise à jour 5.</p>
@@ -316,7 +316,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mises à jour 5 (19/12/2025) et 8 (27/08/2026) · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="potager vegetable garden une cour derrière la maison qui donne des légumes. un seul légume par cour : betteraves, carottes ou choux. à labourer et semer de nouveau après chaque récolte. une seule extension par parcelle ; dès le niveau 1. le coût de plantation dépend de la taille de la cour.">
-        
+        <figure class="f-image"><img src="images/batiments/potager.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Potager <small>Vegetable garden</small></h3>
         <p class="v6-bat-phrase">Une cour derrière la maison qui donne des légumes.</p>
         <p class="v6-bat-detail">Un seul légume par cour&nbsp;: betteraves, carottes ou choux. À labourer et semer de nouveau après chaque récolte. Une seule extension par parcelle&nbsp;; dès le niveau 1. Le coût de plantation dépend de la taille de la cour.</p>
@@ -325,7 +325,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) · wiki officiel · <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a></p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="verger orchard une cour plantée d’arbres fruitiers, à planter tôt. coings, pommes ou poires. une récolte par an, en septembre. pleine production après 2 ans (coings), 3 ans (pommes) ou 4 ans (poires) ; avant, la récolte est réduite. une seule extension par parcelle ; dès le niveau 1.">
-        
+        <figure class="f-image"><img src="images/batiments/verger.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Verger <small>Orchard</small></h3>
         <p class="v6-bat-phrase">Une cour plantée d’arbres fruitiers, à planter tôt.</p>
         <p class="v6-bat-detail">Coings, pommes ou poires. Une récolte par an, en septembre. Pleine production après 2 ans (coings), 3 ans (pommes) ou 4 ans (poires)&nbsp;; avant, la récolte est réduite. Une seule extension par parcelle&nbsp;; dès le niveau 1.</p>
@@ -334,7 +334,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) · wiki officiel · <a class="v6-guide" href="guide-17.html"><b>17</b>Potagers, vergers et ruchers</a></p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="poulailler chicken coop une petite extension qui donne des œufs et du poulet. sans pâturage. selon le wiki officiel (page non relue depuis la mise à jour 8) : 1 œuf tous les 35 jours et 1 poulet tous les 140 jours. vitesse relevée de 15 % par la mise à jour 8. aucun œuf si la parcelle est détruite ou inoccupée.">
-        
+        <figure class="f-image"><img src="images/batiments/poulailler.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Poulailler <small>Chicken coop</small></h3>
         <p class="v6-bat-phrase">Une petite extension qui donne des œufs et du poulet.</p>
         <p class="v6-bat-detail">Sans pâturage. Selon le wiki officiel (page non relue depuis la mise à jour 8)&nbsp;: 1 œuf tous les 35 jours et 1 poulet tous les 140 jours. Vitesse relevée de 15&nbsp;% par la mise à jour 8. Aucun œuf si la parcelle est détruite ou inoccupée.</p>
@@ -343,7 +343,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mises à jour 7 (10/07/2026) et 8 (27/08/2026) · wiki officiel</p></div>
       </article>
       <article class="v6-bat" data-famille="agriculture-et-elevage" data-texte="enclos à animaux animal pen une extension pour élever des chèvres ou des porcs, sans pâturage. selon le wiki officiel (page non relue depuis la mise à jour 8) : les chèvres donnent 1 lait tous les 49 jours, puis 2 viandes de chèvre et 2 peaux tous les 147 jours ; les porcs donnent 2 viandes de porc tous les 56 jours. la mise à jour 8 a allongé le temps des porcs de 30 %.">
-        
+        <figure class="f-image"><img src="images/batiments/enclos.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Enclos à animaux <small>Animal pen</small></h3>
         <p class="v6-bat-phrase">Une extension pour élever des chèvres ou des porcs, sans pâturage.</p>
         <p class="v6-bat-detail">Selon le wiki officiel (page non relue depuis la mise à jour 8)&nbsp;: les chèvres donnent 1 lait tous les 49 jours, puis 2 viandes de chèvre et 2 peaux tous les 147 jours&nbsp;; les porcs donnent 2 viandes de porc tous les 56 jours. La mise à jour 8 a allongé le temps des porcs de 30&nbsp;%.</p>
@@ -352,7 +352,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mises à jour 5 (19/12/2025) et 8 (27/08/2026) · wiki officiel</p></div>
       </article>
       <article class="v6-bat" data-famille="nourriture" data-texte="moulin à vent windmill il moud le grain en farine ; meilleur loin des arbres et des bâtiments. 1 grain → 1 farine. 3 familles.">
-        <span class="ico v6-bat-ico" style="background-position:20% 66.667%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/moulin.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Moulin à vent <small>Windmill</small></h3>
         <p class="v6-bat-phrase">Il moud le grain en farine ; meilleur loin des arbres et des bâtiments.</p>
         <p class="v6-bat-detail">1 grain → 1 farine. 3 familles.</p>
@@ -361,7 +361,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · citybuilder.tools</p></div>
       </article>
       <article class="v6-bat" data-famille="nourriture" data-texte="four communal communal oven il cuit la farine en pain. 1 farine → 2 pains (seigle : 1).">
-        <span class="ico v6-bat-ico" style="background-position:40% 66.667%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/four-communal.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Four communal <small>Communal oven</small></h3>
         <p class="v6-bat-phrase">Il cuit la farine en pain.</p>
         <p class="v6-bat-detail">1 farine → 2 pains (seigle : 1).</p>
@@ -370,7 +370,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-08.html"><b>8</b>La nourriture&nbsp;: repas et boissons</a> · <a class="v6-guide" href="guide-10.html"><b>10</b>Les ateliers&nbsp;: les chaînes de production</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="grenier granary il garde la nourriture et monte des étals au marché. stock d’environ 500 (grand grenier : environ 2 500). chaque grenier ne sert que ses propres étals (mise à jour 5). 3 familles.">
-        <span class="ico v6-bat-ico" style="background-position:60% 0.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/grenier.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Grenier <small>Granary</small></h3>
         <p class="v6-bat-phrase">Il garde la nourriture et monte des étals au marché.</p>
         <p class="v6-bat-detail">Stock d’environ 500 (grand grenier : environ 2&nbsp;500). Chaque grenier ne sert que ses propres étals (mise à jour 5). 3 familles.</p>
@@ -379,7 +379,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="entrepôt storehouse il garde ce qui n'est pas de la nourriture ; réglable par filtres. stock d’environ 250 (grand entrepôt : environ 2 500). 3 familles.">
-        <span class="ico v6-bat-ico" style="background-position:40% 0.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/entrepot.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Entrepôt <small>Storehouse</small></h3>
         <p class="v6-bat-phrase">Il garde ce qui n’est pas de la nourriture ; réglable par filtres.</p>
         <p class="v6-bat-detail">Stock d’environ 250 (grand entrepôt : environ 2&nbsp;500). 3 familles.</p>
@@ -388,7 +388,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="poste de mules pack station il échange des marchandises avec une autre région qu'on possède. 20 marchandises par trajet.">
-        
+        <figure class="f-image"><img src="images/batiments/poste-mules.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Poste de mules <small>Pack station</small></h3>
         <p class="v6-bat-phrase">Il échange des marchandises avec une autre région qu’on possède.</p>
         <p class="v6-bat-detail">20 marchandises par trajet.</p>
@@ -397,7 +397,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="poteau d’attache hitching post on y commande bœufs et chevaux ; ses familles guident les bœufs. 1 place d'écurie ; amélioration petite écurie.">
-        
+        <figure class="f-image"><img src="images/batiments/poteau-attache.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Poteau d’attache <small>Hitching post</small></h3>
         <p class="v6-bat-phrase">On y commande bœufs et chevaux ; ses familles guident les bœufs.</p>
         <p class="v6-bat-detail">1 place d’écurie ; amélioration petite écurie.</p>
@@ -406,7 +406,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="abri à charrettes à bras handcart shelter il abrite les charrettes à bras de l'entrepôt ou du grenier. 2 places niveau 1, 6 niveau 2 (🔎).">
-        
+        <figure class="f-image"><img src="images/batiments/abri-charrettes.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Abri à charrettes à bras <small>Handcart shelter</small></h3>
         <p class="v6-bat-phrase">Il abrite les charrettes à bras de l’entrepôt ou du grenier.</p>
         <p class="v6-bat-detail">2 places niveau 1, 6 niveau 2 (<span class="m m-v">non publié</span>).</p>
@@ -415,7 +415,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="routes et tentes de sans-abri roads, homeless tents les routes accélèrent tout ; les tentes accueillent les arrivants sans logement. —">
-        
+        <figure class="f-image"><img src="images/batiments/routes-tentes.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Routes et tentes de sans-abri <small>Roads, homeless tents</small></h3>
         <p class="v6-bat-phrase">Les routes accélèrent tout ; les tentes accueillent les arrivants sans logement.</p>
         <p class="v6-bat-detail">—</p>
@@ -424,7 +424,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="stockage-et-transport" data-texte="pont bridge il fait passer la route par-dessus l’eau. il se trace avec l’outil route. un pont démoli peut être refait au même endroit. de petits ponts apparaissent aussi sur les ruisseaux.">
-        
+        <figure class="f-image"><img src="images/batiments/pont.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Pont <small>Bridge</small></h3>
         <p class="v6-bat-phrase">Il fait passer la route par-dessus l’eau.</p>
         <p class="v6-bat-detail">Il se trace avec l’outil route. Un pont démoli peut être refait au même endroit. De petits ponts apparaissent aussi sur les ruisseaux.</p>
@@ -433,7 +433,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles (10/01/2025, 19/12/2025, 18/03/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="habitation-et-vie" data-texte="parcelle de bourgeois burgage plot on y loge des familles ; elle reçoit une extension de cour et monte de niveau (1 à 4). niveau 4 ajouté le 21/09/2026 (0.8.104). niveaux : coûts en bois, planches, tuiles, richesse. combustible : par parcelle.">
-        <span class="ico v6-bat-ico" style="background-position:80% 0.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/parcelle.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Parcelle de bourgeois <small>Burgage plot</small></h3>
         <p class="v6-bat-phrase">On y loge des familles ; elle reçoit une extension de cour et monte de niveau (1 à 4).</p>
         <p class="v6-bat-detail">Niveau 4 ajouté le 21/09/2026 (0.8.104). Niveaux : coûts en bois, planches, tuiles, richesse. Combustible : par parcelle.</p>
@@ -442,7 +442,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel (Burgage plot) · relu 05/12/2026</p></div>
       </article>
       <article class="v6-bat" data-famille="habitation-et-vie" data-texte="puits well il donne l'eau et aide à lutter contre le feu ; le puits de pierre est une amélioration. coût : environ 1 tronc. l’eau souterraine dépend des réglages.">
-        <span class="ico v6-bat-ico" style="background-position:0% 0.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/puits.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Puits <small>Well</small></h3>
         <p class="v6-bat-phrase">Il donne l’eau et aide à lutter contre le feu ; le puits de pierre est une amélioration.</p>
         <p class="v6-bat-detail">Coût : environ 1 tronc. L’eau souterraine dépend des réglages.</p>
@@ -451,7 +451,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="habitation-et-vie" data-texte="place du marché marketplace c'est là que les familles tiennent leurs étals ; un bon rapport offre/demande garde l'approbation haute. stock d’un étal : environ 20 (50 selon un autre site : les sources ne sont pas d’accord).">
-        <span class="ico v6-bat-ico" style="background-position:20% 0.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/marche.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Place du marché <small>Marketplace</small></h3>
         <p class="v6-bat-phrase">C’est là que les familles tiennent leurs étals ; un bon rapport offre/demande garde l’approbation haute.</p>
         <p class="v6-bat-detail">Stock d’un étal : environ 20 (50 selon un autre site : les sources ne sont pas d’accord).</p>
@@ -460,7 +460,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="habitation-et-vie" data-texte="taverne / petite taverne small tavern elle donne le divertissement de niveau 1 et sert la bière. besoin d'au moins un travailleur et de bière. elle garde les boissons comme un grenier (mise à jour 6).">
-        <span class="ico v6-bat-ico" style="background-position:80% 66.667%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/taverne.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Taverne / petite taverne <small>Small tavern</small></h3>
         <p class="v6-bat-phrase">Elle donne le divertissement de niveau 1 et sert la bière.</p>
         <p class="v6-bat-detail">Besoin d’au moins un travailleur et de bière. Elle garde les boissons comme un grenier (mise à jour 6).</p>
@@ -469,7 +469,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a> · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="habitation-et-vie" data-texte="église en bois wooden church elle satisfait la foi, bénit la terre des morts ; ses ouvriers enterrent. amélioration : petite église en pierre ; grande église en pierre depuis màj 8. donne 100 d’influence (mise à jour 8) ✅.">
-        
+        <figure class="f-image"><img src="images/batiments/eglise.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Église en bois <small>Wooden church</small></h3>
         <p class="v6-bat-phrase">Elle satisfait la foi, bénit la terre des morts ; ses ouvriers enterrent.</p>
         <p class="v6-bat-detail">Amélioration : petite église en pierre ; grande église en pierre depuis la mise à jour 8. Donne 100 d’influence (mise à jour 8) <span class="m m-ok">✔ sûr</span>.</p>
@@ -478,7 +478,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="habitation-et-vie" data-texte="fosse commune corpse pit pour enterrer les pillards. —">
-        
+        <figure class="f-image"><img src="images/batiments/fosse-commune.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Fosse commune <small>Corpse pit</small></h3>
         <p class="v6-bat-phrase">Pour enterrer les pillards.</p>
         <p class="v6-bat-detail">—</p>
@@ -487,7 +487,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="habitation-et-vie" data-texte="sanctuaire shrine un élément décoratif cité par des joueurs. non confirmé : son coût, son effet et son nom dans le jeu en français.">
-        
+        <figure class="f-image"><img src="images/batiments/sanctuaire.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Sanctuaire <small>Shrine</small></h3>
         <p class="v6-bat-phrase">Un élément décoratif cité par des joueurs.</p>
         <p class="v6-bat-detail">Non confirmé&nbsp;: son coût, son effet et son nom dans le jeu en français.</p>
@@ -495,7 +495,7 @@
         <p class="v6-bat-src">Sources&nbsp;: sites de joueurs (juillet 2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="commerce" data-texte="poste de commerce trading post il échange des biens contre de la richesse régionale avec d'autres régions. 4 familles ; stock d’environ 500 ; filtres de stockage ajoutés (màj 8).">
-        
+        <figure class="f-image"><img src="images/batiments/poste-commerce.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Poste de commerce <small>Trading post</small></h3>
         <p class="v6-bat-phrase">Il échange des biens contre de la richesse régionale avec d’autres régions.</p>
         <p class="v6-bat-detail">4 familles ; stock d’environ 500 ; filtres de stockage ajoutés (mise à jour 8).</p>
@@ -504,7 +504,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="commerce" data-texte="étal de marché market stall étal monté par une famille ; c'est ainsi que les habitants reçoivent leur nourriture. stock par étal : voir « place du marché ».">
-        <span class="ico v6-bat-ico" style="background-position:20% 0.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/etal.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Étal de marché <small>Market stall</small></h3>
         <p class="v6-bat-phrase">Étal monté par une famille ; c’est ainsi que les habitants reçoivent leur nourriture.</p>
         <p class="v6-bat-detail">Stock par étal : voir « Place du marché ».</p>
@@ -513,7 +513,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="administration-et-defense" data-texte="manoir manor le centre du pouvoir : impôts, influence, suite de soldats. 100 d’influence depuis la mise à jour 8 (250 avant). un seul par région. combustible.">
-        <span class="ico v6-bat-ico" style="background-position:100% 0.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/manoir.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Manoir <small>Manor</small></h3>
         <p class="v6-bat-phrase">Le centre du pouvoir : impôts, influence, suite de soldats.</p>
         <p class="v6-bat-detail">100 d’influence depuis la mise à jour 8 (250 avant). Un seul par région. Combustible.</p>
@@ -522,7 +522,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026) · <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="administration-et-defense" data-texte="murs, tours, tour de garnison, porte château les modules du château. 2 niveaux : bois puis pierre depuis màj 5. tour extérieure niveau 1 = 4 grumes (màj 8). pas de murs de ville dans le jeu.">
-        
+        <figure class="f-image"><img src="images/batiments/murs.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Murs, tours, tour de garnison, porte <small>château</small></h3>
         <p class="v6-bat-phrase">Les modules du château.</p>
         <p class="v6-bat-detail">2 niveaux : bois puis pierre depuis la mise à jour 5. Tour extérieure niveau 1 = 4 grumes (mise à jour 8). Pas de murs de ville dans le jeu.</p>
@@ -531,7 +531,7 @@
         <p class="v6-bat-src">Sources&nbsp;: nos recherches · notes officielles, mise à jour 5 (19/12/2025) · notes officielles, mise à jour 8 (27/08/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="administration-et-defense" data-texte="camp de colons settlers camp il fonde une nouvelle région conquise. il faut au moins 250 de trésor.">
-        
+        <figure class="f-image"><img src="images/batiments/camp-colons.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Camp de colons <small>Settlers camp</small></h3>
         <p class="v6-bat-phrase">Il fonde une nouvelle région conquise.</p>
         <p class="v6-bat-detail">Il faut au moins 250 de trésor.</p>
@@ -540,7 +540,7 @@
         <p class="v6-bat-src">Sources&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a></p></div>
       </article>
       <article class="v6-bat" data-famille="administration-et-defense" data-texte="plates-formes de mur wall platforms des chemins de ronde à créneaux où placer des soldats. elles s’ajoutent morceau par morceau sur les murs. leur niveau est limité par le type de mur. les soldats y montent par des échelles.">
-        
+        <figure class="f-image"><img src="images/batiments/plates-formes.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Plates-formes de mur <small>Wall platforms</small></h3>
         <p class="v6-bat-phrase">Des chemins de ronde à créneaux où placer des soldats.</p>
         <p class="v6-bat-detail">Elles s’ajoutent morceau par morceau sur les murs. Leur niveau est limité par le type de mur. Les soldats y montent par des échelles.</p>
@@ -549,7 +549,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025)</p></div>
       </article>
       <article class="v6-bat" data-famille="administration-et-defense" data-texte="point de ralliement rally point le drapeau où ta milice se rassemble. les hommes passent chez eux prendre leur équipement puis rejoignent le drapeau. il se pose aussi sur les champs, les pâtures et les routes.">
-        
+        <figure class="f-image"><img src="images/batiments/ralliement.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Point de ralliement <small>Rally point</small></h3>
         <p class="v6-bat-phrase">Le drapeau où ta milice se rassemble.</p>
         <p class="v6-bat-detail">Les hommes passent chez eux prendre leur équipement puis rejoignent le drapeau. Il se pose aussi sur les champs, les pâtures et les routes.</p>
@@ -558,7 +558,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles (2024 et mise à jour 7, 10/07/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="administration-et-defense" data-texte="bureau des impôts tax office un module proposé dans le planificateur du manoir. aucune source ne dit ce qu’il fait (non confirmé).">
-        
+        <figure class="f-image"><img src="images/batiments/impots.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Bureau des impôts <small>Tax office</small></h3>
         <p class="v6-bat-phrase">Un module proposé dans le planificateur du manoir.</p>
         <p class="v6-bat-detail">Aucune source ne dit ce qu’il fait (Non confirmé).</p>
@@ -567,7 +567,7 @@
         <p class="v6-bat-src">Sources&nbsp;: guides-factory.com (01/12/2026, version 0.8.117)</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="tailleur tailor’s shop il fait vêtements et gambisons. 1 fil ou toile → 1 vêtement.">
-        <span class="ico v6-bat-ico" style="background-position:100% 100.000%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/tailleur.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Tailleur <small>Tailor’s shop</small></h3>
         <p class="v6-bat-phrase">Il fait vêtements et gambisons.</p>
         <p class="v6-bat-detail">1 fil ou toile → 1 vêtement.</p>
@@ -576,7 +576,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="cordonnier cobbler’s shop il fait les chaussures (parcelle niveau 3). 1 cuir → 1 paire de chaussures.">
-        
+        <figure class="f-image"><img src="images/batiments/cordonnier.webp" alt="" width="400" height="400" loading="lazy"></figure>
         <div><h3>Cordonnier <small>Cobbler’s shop</small></h3>
         <p class="v6-bat-phrase">Il fait les chaussures (parcelle niveau 3).</p>
         <p class="v6-bat-detail">1 cuir → 1 paire de chaussures.</p>
@@ -585,7 +585,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 5 (19/12/2025) · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="atelier de forgeron blacksmith’s workshop il fait armes et pièces de fer. lingots → armes (rapports en désaccord).">
-        <span class="ico v6-bat-ico" style="background-position:100% 33.333%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/forgeron.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Atelier de forgeron <small>Blacksmith’s workshop</small></h3>
         <p class="v6-bat-phrase">Il fait armes et pièces de fer.</p>
         <p class="v6-bat-detail">Lingots → armes (rapports en désaccord).</p>
@@ -594,7 +594,7 @@
         <p class="v6-bat-src">Sources&nbsp;: nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="armurerie armorer’s shop elle fait casques, mailles et plates. casque : 2 lingots ; cotte de mailles : 3 ; armure de plates : 6.">
-        
+        <figure class="f-image"><img src="images/batiments/armurerie.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Armurerie <small>Armorer’s shop</small></h3>
         <p class="v6-bat-phrase">Elle fait casques, mailles et plates.</p>
         <p class="v6-bat-detail">Casque : 2 lingots ; cotte de mailles : 3 ; armure de plates : 6.</p>
@@ -603,7 +603,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · manorlordsguide.com</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="menuisier joiner’s shop il fabrique des boucliers et des pièces de bois. 2 planches → 1 grand bouclier ; 1 ou 2 planches → 1 petit bouclier ; 2 planches → 1 pièce de bois.">
-        
+        <figure class="f-image"><img src="images/batiments/menuisier.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Menuisier <small>Joiner’s shop</small></h3>
         <p class="v6-bat-phrase">Il fabrique des boucliers et des pièces de bois.</p>
         <p class="v6-bat-detail">2 planches → 1 grand bouclier <span class="m m-j">selon des joueurs</span> ; 1 ou 2 planches → 1 petit bouclier <span class="m m-v">non confirmé</span> ; 2 planches → 1 pièce de bois <span class="m m-j">selon des joueurs</span>.</p>
@@ -612,7 +612,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · nos recherches</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="fabricant d’arcs bowyer’s shop il fait arcs et arbalètes. 1 planche → 1 arc de guerre ; 1 planche + 1 pièce de fer → 1 arbalète.">
-        
+        <figure class="f-image"><img src="images/batiments/arcs.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Fabricant d’arcs <small>Bowyer’s shop</small></h3>
         <p class="v6-bat-phrase">Il fait arcs et arbalètes.</p>
         <p class="v6-bat-detail">1 planche → 1 arc de guerre&nbsp;; 1 planche + 1 pièce de fer → 1 arbalète.</p>
@@ -621,7 +621,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="boucher butcher’s shop il fait viande et saucisses ; amélioration butcher's gantry (+20 %). 1 porc + 1 sel → 2 saucisses.">
-        
+        <figure class="f-image"><img src="images/batiments/boucher.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Boucher <small>Butcher’s shop</small></h3>
         <p class="v6-bat-phrase">Il fait viande et saucisses ; amélioration Butcher’s Gantry (+20 %).</p>
         <p class="v6-bat-detail">1 porc + 1 sel → 2 saucisses.</p>
@@ -630,7 +630,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · annonce officielle 0.8.117 (31/10/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="brasserie brewery elle fait bière, cidre et hydromel. 1 malt → 1 bière ; pommes « 4:1 » ; miel « 1:1 ».">
-        <span class="ico v6-bat-ico" style="background-position:60% 66.667%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/brasserie.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Brasserie <small>Brewery</small></h3>
         <p class="v6-bat-phrase">Elle fait bière, cidre et hydromel.</p>
         <p class="v6-bat-detail">1 malt → 1 bière ; pommes « 4:1 » ; miel « 1:1 ».</p>
@@ -639,7 +639,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · notes officielles, mises à jour 7 (10/07/2026) et 8 (27/08/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="boulangerie bakery elle cuit le pain (parcelle niveau 3 depuis màj 6). 1 farine de blé → 4 pains.">
-        <span class="ico v6-bat-ico" style="background-position:40% 66.667%" aria-hidden="true"></span>
+        <figure class="f-image"><img src="images/batiments/boulangerie.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Boulangerie <small>Bakery</small></h3>
         <p class="v6-bat-phrase">Elle cuit le pain (parcelle niveau 3 depuis la mise à jour 6).</p>
         <p class="v6-bat-detail">1 farine de blé → 4 pains.</p>
@@ -648,7 +648,7 @@
         <p class="v6-bat-src">Sources&nbsp;: wiki officiel · notes officielles, mise à jour 6 (18/03/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="fromager cheesemonger il fait le fromage (parcelle niveau 3). 1 lait + 1 sel → 2 fromages.">
-        
+        <figure class="f-image"><img src="images/batiments/fromager.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Fromager <small>Cheesemonger</small></h3>
         <p class="v6-bat-phrase">Il fait le fromage (parcelle niveau 3).</p>
         <p class="v6-bat-detail">1 lait + 1 sel → 2 fromages.</p>
@@ -657,7 +657,7 @@
         <p class="v6-bat-src">Sources&nbsp;: notes officielles, mise à jour 8 (27/08/2026)</p></div>
       </article>
       <article class="v6-bat" data-famille="artisans" data-texte="poissonnier fishmonger il fume le poisson (0.8.117). poisson + sel → poisson fumé.">
-        
+        <figure class="f-image"><img src="images/batiments/poissonnier.webp" alt="" width="400" height="400" loading="lazy"><figcaption>forme à confirmer</figcaption></figure>
         <div><h3>Poissonnier <small>Fishmonger</small></h3>
         <p class="v6-bat-phrase">Il fume le poisson (0.8.117).</p>
         <p class="v6-bat-detail">Poisson + sel → poisson fumé.</p>
@@ -667,6 +667,7 @@
       </article>
   </div>
   <p class="v6-rien" id="v6-bat-rien" hidden>Aucun bâtiment ne correspond. Essaie un autre mot.</p>
+  <aside class="v6-attention" role="note" id="noms-anciens"><b>Noms vus dans une ancienne version (0.8.048), non confirmés aujourd’hui</b>&nbsp;: <span>Grange</span>, <span>Garde-manger</span>, <span>Parc à charrettes</span>, <span>Étang de pêche</span>, <span>Poteau de route</span>, <span>Camp d’entraînement</span>, <span>Camp d’entraînement de milice</span>, <span>Champ de tir à l’arc</span>, <span>Petite maison de ville</span>.</aside>
   <aside class="v6-attention" role="note"><b>Pas dans le jeu</b> (pour ne rien te promettre à tort)&nbsp;: les murs de ville, le camp de siège.</aside>
   <p class="v6-note">Tout le détail, fiche par fiche&nbsp;: <a class="v6-guide" href="guide-31.html"><b>31</b>Tous les bâtiments, fiche par fiche</a>. Les artisans d’arrière-cour&nbsp;: <a class="v6-guide" href="guide-11.html"><b>11</b>Les ateliers&nbsp;: les artisans et les métiers d’arrière-cour</a>.</p>
   <p class="v6-retour"><a class="bouton" href="guides.html">Retour aux guides</a></p>
@@ -675,7 +676,7 @@
 </div>
 
 </main>
-<footer class="pied"><div class="large"><p>Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse. Ces guides ne sont liés ni à l’un ni à l’autre.</p><p>Illustrations créées avec une IA.</p><p>© 2026 Hitmano · gratuit · sans compte · sans publicité · version 0.8.117 du jeu · <a href="vie-privee.html" class="lien-prive">Vie privée</a> · <a href="index.html#contact">Nous contacter</a></p><p class="aussi">Aussi par Hitmano : <a href="https://guide.defilade.xperium.be/">Defilade</a> · <a href="https://guide.starrupture.xperium.be/">StarRupture</a></p></div></footer>
+<footer class="pied"><div class="large"><p>Guides de joueur, non officiels. Manor Lords est un jeu de Slavic Magic, édité par Hooded Horse. Ces guides ne sont liés ni à l’un ni à l’autre.</p><p>Illustrations créées avec une IA.</p><p>© 2026 Hitmano · gratuit · sans compte · sans publicité · version 0.8.117 du jeu · <a href="vie-privee.html" class="lien-prive">Vie privée</a> · <a href="index.html#contact">Nous contacter</a></p><p class="aussi"><a href="https://wiki.hoodedhorse.com/Manor_Lords/">Le wiki du jeu</a> · Aussi par Hitmano : <a href="https://guide.defilade.xperium.be/">Defilade</a> · <a href="https://guide.starrupture.xperium.be/">StarRupture</a></p></div></footer>
 <script src="v8-guides.js?v=1" defer></script>
 <script src="v8-site.js?v=1" defer></script>
 <script src="compteur.js" defer></script>

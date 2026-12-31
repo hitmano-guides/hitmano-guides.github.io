@@ -458,3 +458,23 @@ html.clair .lecture .k-attention,html.clair .lecture .k-attention b{color:#7a1f1
 .cadre.note-page{padding:14px 20px}.lecture .v6-limites-calc .v6-verifie{padding:4px 12px}
 .lecture .affiche-vue{display:block;margin:12px 0 4px;border:1px solid #5b4d34;cursor:zoom-in}.lecture .affiche-vue:hover,.lecture .affiche-vue:focus-visible{border-color:var(--or)}.lecture .affiche-vue img{display:block;width:100%;height:auto;margin:0;border:0}.vers-affiche{margin:8px 0 0}.lecture #affiche .gris{color:var(--texte);text-decoration:none}.lecture #affiche .gris:hover{color:#fff}html.clair .lecture #affiche .gris{color:#2b1e12}html.clair .lecture #affiche .gris:hover{color:#4c0f0c}
 @media print{.affiche .action,.vers-affiche{display:none}}
+
+/* Mise à jour du 31/12/2026 : images des fiches et cartes vues de dessus */
+.v6-bat>div{flex:1;min-width:0}
+.f-image{flex:none;width:128px;margin:0}.f-image img{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--bord);background:#0b0503}
+.f-image figcaption{margin-top:4px;font-size:.9375rem;line-height:1.25;font-style:italic;color:var(--doux);text-align:center}
+.f-embleme{width:96px}.f-embleme img{background:#000}
+.lecture .v6-bat h3{overflow-wrap:anywhere}
+.chapeau .c-vignettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}
+.chapeau .c-vignettes a{display:block;padding:0}.c-mini{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#c9b48c}
+.c-mini img,.c-mini svg,.c-vue img,.c-vue svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.c-mini-nom{display:flex;gap:7px;padding:8px 10px}.chapeau .c-vignettes a:focus-visible{border-color:var(--or)}
+.c-carte{margin:26px auto 0;max-width:760px}.c-vue{position:relative;aspect-ratio:1;overflow:hidden;background:#c9b48c}
+.c-nom text{font:700 19.5px Georgia,"Times New Roman",serif;fill:#3d2b17}.c-inconnu text{font-weight:400;font-style:italic;font-size:17.5px}
+.c-carte figcaption{margin-top:10px;font-size:1rem;color:var(--doux)}
+.c-carte .c-regions{margin:8px 0 0;padding-left:0}.c-regions li{margin:0 0 4px}
+@media (max-width:1200px){.v6-bats:has(.f-image){grid-template-columns:1fr}}
+@media (max-width:760px){.c-nom{transform:scale(1.28)}}
+@media (max-width:520px){.f-image{width:96px}.f-embleme{width:80px}.v6-bat{gap:12px}.chapeau .c-vignettes{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+html.clair .lecture .m-ok{color:#174d23}html.clair .lecture .m-j{color:#573508}html.clair .lecture .m-v{color:#74200d}
+.lecture code{overflow-wrap:anywhere;white-space:normal}

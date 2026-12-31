@@ -26,7 +26,7 @@
   100%{filter:drop-shadow(0 0 6px rgba(241,198,107,.75)) brightness(1.14);transform:none}}
 .serie.lumiere .serie-arbre .feuille:not(.prete) svg{animation:none;filter:none}
 
-/* ================= 2 bis. L'ARBRE DES FAMILLES VIVANT : LA VIDÉO DE SOLO PAR-DESSUS LA PEINTURE (grand écran) ================= */
+/* ================= 2 bis. L'ARBRE DES FAMILLES VIVANT : LA VIDÉO PAR-DESSUS LA PEINTURE (grand écran) ================= */
 .sv-arbre-video{display:none}
 @media (min-width:1101px){
   .fa-bloc.peint .sv-arbre-video{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
@@ -35,7 +35,7 @@
   body.v5-feu .fa-bloc.peint.sv-arbre-ok .sv-arbre-video{opacity:1}
 }
 
-/* ================= 2 ter. L'EN-TÊTE VIVANT : LA VIDÉO DE SOLO POSÉE EXACTEMENT SUR LA PEINTURE ALLUMÉE ================= */
+/* ================= 2 ter. L'EN-TÊTE VIVANT : LA VIDÉO POSÉE EXACTEMENT SUR LA PEINTURE ALLUMÉE ================= */
 /* place et taille calculées par v14.js ; la vidéo apparaît en fondu quand la lumière a fini de monter dans l'arbre */
 .sv-bandeau{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
